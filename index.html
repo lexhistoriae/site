@@ -124,7 +124,7 @@ footer ul{list-style:none;margin:0;padding:0;font-size:16px;line-height:1.55}
   <div><h4>KANAL</h4><ul>
    <li><a href="https://www.youtube.com/@lexhistoriae">youtube.com/@lexhistoriae</a></li>
    <li><a href="https://www.youtube.com/@lexhistoriaekesit">youtube.com/@lexhistoriaekesit</a></li><li><a href="https://podbee.com/podcast/tarihte-acaib-ve-garaib">Tarihte Acâib ve Garâib · Podbee</a></li><li><a href="https://independent.academia.edu/mustafabbozkurt">Academia.edu</a></li><li><a href="https://www.instagram.com/lexhistoriaeig">Instagram · @lexhistoriaeig</a></li><li><a href="https://x.com/lexhistoriae">X · @lexhistoriae</a></li><li><a href="mailto:info@lexhistoriae.com">info@lexhistoriae.com</a></li></ul></div>
-  <div><h4><a href="#hakkinda" style="color:inherit">BU KATALOG HAKKINDA</a></h4><p style="margin:0;font-size:15px;line-height:1.45">Künyeler videoların açıklamalarındaki kaynakçalardan olduğu gibi, tarihler ve alıntılar videoların altyazılarından alınır. Yeni videolarla güncellenir.</p><p class="muted" id="upd" style="margin-top:8px"></p></div>
+  <div><h4><a href="#hakkinda" style="color:inherit">BU KATALOG HAKKINDA</a></h4><p style="margin:0;font-size:15px;line-height:1.45">Künyeler videoların açıklamalarındaki kaynakçalardan alınıp Chicago biçimine getirilir; tarihler ve alıntılar videoların altyazılarından alınır. Yeni videolarla güncellenir.</p><p class="muted" id="upd" style="margin-top:8px"></p></div>
  </div>
 </footer>
 
@@ -150,8 +150,10 @@ function hlRe(q){
   return new RegExp(`(${ws.map(part).join("|")})`,"giu");
 }
 const hl = (text,re) => re ? esc(text).replace(re,"<mark>$1</mark>") : esc(text);
+const fk = (text,re) => hl(text,re).replace(/\*([^*<>]+?)\*/g,"<i>$1</i>");
+const plain = t => String(t).replace(/\*/g,"");
 
-let HS=null, V=[], BYID={}, ALLS=[], ALLE=[], WORKS=[], WBY={}, METIN=null, Q="";
+let HS=null, KU={}, V=[], BYID={}, ALLS=[], ALLE=[], WORKS=[], WBY={}, METIN=null, Q="";
 
 async function getJSON(url, onp){
   const r = await fetch(url); const rd = r.body.getReader(); let n=0, chunks=[];
@@ -214,14 +216,14 @@ function kunye(h){
   const same=nm.length?WORKS.filter(o=>o!==w&&[...o.nm].some(n=>w.nm.has(n))):[];
   const co={}; uses.forEach(s=>s.v.s.forEach(o=>{ if(o.w!==w) co[o.w.h]=(co[o.w.h]||0)+1; }));
   const coL=Object.entries(co).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([k,n])=>[WBY[k],n]);
-  const wl=(o,extra)=>`<a class="row" href="#kunye-${o.h}" style="text-decoration:none;grid-template-columns:72px minmax(0,1fr)"><span class="t" style="white-space:normal;padding-top:3px">${esc(o.type.toUpperCase())}</span><span>${esc(o.raw)}${extra||""}</span></a>`;
+  const wl=(o,extra)=>`<a class="row" href="#kunye-${o.h}" style="text-decoration:none;grid-template-columns:72px minmax(0,1fr)"><span class="t" style="white-space:normal;padding-top:3px">${esc(o.type.toUpperCase())}</span><span>${fk(o.raw)}${extra||""}</span></a>`;
   return `<p class="muted"><a href="#kaynaklar">Kaynaklar</a> › ${esc(w.type)}</p>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:30px;align-items:start">
    <div class="card" style="display:flex;flex-direction:column;gap:12px">
     <div class="chips" style="margin:0"><span class="chip" style="cursor:default;background:var(--ink);color:var(--paper)">${esc(w.type)}</span><span class="chip" style="cursor:default">${esc(w.kind)}</span>${w.y?`<span class="chip" style="cursor:default">${w.y}</span>`:""}</div>
-    <p style="margin:0;font-size:clamp(21px,2.4vw,28px);line-height:1.3">${esc(w.raw)}${w.note?` <span class="muted">${esc(w.note)}</span>`:""}</p>
+    <p style="margin:0;font-size:clamp(21px,2.4vw,28px);line-height:1.3">${fk(w.raw)}${w.note?` <span class="muted">${esc(w.note)}</span>`:""}</p>
     ${w.url?`<a href="${esc(w.url)}" class="af" style="font-size:15px">Bağlantıyı aç →</a>`:""}
-    <p class="muted" style="margin:0">Künye videonun açıklamasındaki haliyle.</p>
+    <p class="muted" style="margin:0">Künye Chicago biçimindedir.</p>
    </div>
    <div>
     <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:8px 0">${[[uses.length,"videoda kaynak"],[nm.length?w.mc:"—","yazarın adı anılıyor"],[nm.length?same.length:"—","aynı yazardan eser"]].map(([n,l])=>`<div><div class="af" style="font-size:34px;color:var(--red);line-height:1">${n}</div><div style="font-size:14px">${l}</div></div>`).join("")}</div>
@@ -231,7 +233,6 @@ function kunye(h){
   <div class="sec">GEÇTİĞİ VİDEOLAR</div>
   ${uses.map(s=>`<div class="card" style="margin-bottom:18px">
     <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><a class="af" href="#${vh(s.v.id)}" style="font-size:20px;text-decoration:none;line-height:1.15">${esc(s.v.t)}</a><span class="muted">${fdate(s.v.d)} · ${esc(s.kind)}${s.group?` · ${esc(s.group)}`:""}</span></div>
-    ${s.raw!==w.raw?`<p style="font-size:15px;margin:6px 0 0"><span class="muted">Bu videodaki yazımı:</span> ${esc(s.raw)}</p>`:""}
     ${s.m&&s.m.length?(s.mc>3?`<div class="said">Yazarın adı bu videoda ${s.mc} yerde geçiyor: ${s.m.map(x=>`<a class="t" href="${yt(s.v.id,x[0])}">▶ ${mmss(x[0])}</a>`).join(" ")}</div>`:s.m.map(x=>`<div class="said"><a class="t" href="${yt(s.v.id,x[0])}">▶ ${mmss(x[0])}</a> “${esc(x[1])}”</div>`).join("")):`<p class="muted" style="margin:6px 0 0">Yazarın adı bu videonun altyazısında geçmiyor.</p>`}
    </div>`).join("")}
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:30px;align-items:start">
@@ -241,14 +242,14 @@ function kunye(h){
 }
 function srcItem(s,vid,re){
   const m = s.m&&s.m.length ? (s.mc>3 ? `<div class="said">Yazarın adı videoda ${s.mc} yerde geçiyor: ${s.m.map(x=>`<a class="t" href="${yt(vid,x[0])}">▶ ${mmss(x[0])}</a>`).join(" ")}</div>` : s.m.map(x=>`<div class="said"><a class="t" href="${yt(vid,x[0])}">▶ ${mmss(x[0])}</a> “${hl(x[1],re)}”</div>`).join("")) : "";
-  return `<div class="row"><span class="t" style="white-space:normal;padding-top:3px">${esc(s.type.toUpperCase())}</span><div><div style="line-height:1.38">${hl(s.raw,re)}${s.note?` <span class="muted">${esc(s.note)}</span>`:""}${s.url&&s.type!=="Web"?` <a href="${esc(s.url)}">bağlantı</a>`:""}${s.type==="Web"?` <a href="${esc(s.url)}">aç</a>`:""} <a class="t" href="#kunye-${s.w.h}" style="font-size:12px">AYRINTI${s.w.uses.length>1?` · ${s.w.uses.length} VİDEO`:""} →</a></div>${m}</div></div>`;
+  return `<div class="row"><span class="t" style="white-space:normal;padding-top:3px">${esc(s.type.toUpperCase())}</span><div><div style="line-height:1.38">${fk(s.raw,re)}${s.note?` <span class="muted">${esc(s.note)}</span>`:""}${s.url&&s.type!=="Web"?` <a href="${esc(s.url)}">bağlantı</a>`:""}${s.type==="Web"?` <a href="${esc(s.url)}">aç</a>`:""} <a class="t" href="#kunye-${s.w.h}" style="font-size:12px">AYRINTI${s.w.uses.length>1?` · ${s.w.uses.length} VİDEO`:""} →</a></div>${m}</div></div>`;
 }
 function video(id){
   const i=V.findIndex(v=>v.id===id); if(i<0) return `<p class="loading">Video bulunamadı.</p>`;
   const v=V[i];
   const kinds=[...new Set(v.s.map(s=>s.kind))];
   const bib = kinds.map(k=>{ const ss=v.s.filter(s=>s.kind===k); const gs=[...new Set(ss.map(s=>s.group||""))];
-    return `<div class="sec">${k.toUpperCase()} · AÇIKLAMADAKİ GİBİ</div>`+gs.map(g=>(g?`<div class="af" style="font-size:15px;margin:12px 0 2px">${esc(g)}</div>`:"")+ss.filter(s=>(s.group||"")===g).map(s=>srcItem(s,v.id)).join("")).join("");}).join("") || `<div class="sec">KAYNAKÇA</div><p class="muted">Bu videonun açıklamasında kaynakça yok.</p>`;
+    return `<div class="sec">${k.toUpperCase()}</div>`+gs.map(g=>(g?`<div class="af" style="font-size:15px;margin:12px 0 2px">${esc(g)}</div>`:"")+ss.filter(s=>(s.group||"")===g).map(s=>srcItem(s,v.id)).join("")).join("");}).join("") || `<div class="sec">KAYNAKÇA</div><p class="muted">Bu videonun açıklamasında kaynakça yok.</p>`;
   const ev=[...v.ev].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
   return `<p class="muted"><a href="#videolar">Videolar</a> › ${fdate(v.d)}</p>
   <h1 class="af" style="margin:0 0 ${v.p?"8px":"18px"};font-size:clamp(30px,4.6vw,54px);line-height:1.02">${esc(v.t)}</h1>
@@ -276,16 +277,16 @@ const yearOf = s => { const m=[...s.raw.matchAll(/\b(1[5-9]\d\d|20[0-2]\d)\b/g)]
 function kaynaklar(){
   const re=hlRe(KF.q), fq=fold(KF.q);
   let L=WORKS.filter(s=>(KF.type==="Hepsi"||s.type===KF.type)&&(KF.kind==="Hepsi"||s.kind===KF.kind)&&(!fq||fq.split(/\s+/).every(w=>s.key.includes(w))));
-  if(KF.sort==="yazar") L.sort((a,b)=>a.raw.localeCompare(b.raw,"tr")); else if(KF.sort==="yil") L.sort((a,b)=>(b.y||0)-(a.y||0)); else L.sort((a,b)=>b.v.d.localeCompare(a.v.d));
+  if(KF.sort==="yazar") L.sort((a,b)=>plain(a.raw).replace(/^[“"‘…\s]+/,"").localeCompare(plain(b.raw).replace(/^[“"‘…\s]+/,""),"tr")); else if(KF.sort==="yil") L.sort((a,b)=>(b.y||0)-(a.y||0)); else L.sort((a,b)=>b.v.d.localeCompare(a.v.d));
   const types=["Hepsi","Kitap","Makale","Kitap bölümü","Tez","Web"].filter(t=>t==="Hepsi"||WORKS.some(s=>s.type===t));
   const dec={}; WORKS.forEach(s=>{if(s.y){const d=Math.floor(s.y/10)*10; if(d>=1850) dec[d]=(dec[d]||0)+1;}}); const dk=Object.keys(dec).map(Number).sort((a,b)=>a-b); const mx=Math.max(...Object.values(dec));
-  return head("KAYNAKLAR",`Videoların açıklamalarında geçen ${WORKS.length} eser, künyeleri olduğu gibi. Bir esere tıklayınca geçtiği bütün videolar ve anıldığı dakikalar açılır.`)+`
+  return head("KAYNAKLAR",`Videoların açıklamalarında geçen ${WORKS.length} eser, künyeleri Chicago biçiminde. Bir esere tıklayınca geçtiği bütün videolar ve anıldığı dakikalar açılır.`)+`
   <form class="s" id="kf" style="max-width:560px"><input id="kfq" type="search" value="${esc(KF.q)}" placeholder="Eser, yazar, yayınevi ya da video" aria-label="Künyelerde ara" style="width:100%"><button>SÜZ</button></form>
   <div class="chips">${types.map(t=>`<button class="chip" data-kt="${t}" aria-pressed="${KF.type===t}">${t} · ${t==="Hepsi"?WORKS.length:WORKS.filter(s=>s.type===t).length}</button>`).join("")}</div>
   <div class="chips">${["Hepsi","Kaynakça","İleri okuma"].map(t=>`<button class="chip" data-kk="${t}" aria-pressed="${KF.kind===t}">${t}</button>`).join("")}
    <label style="display:flex;align-items:center;gap:6px;margin-left:auto">Sırala <select id="ks" style="min-height:40px;border:2px solid var(--ink);background:var(--card)"><option value="yazar"${KF.sort==="yazar"?" selected":""}>Yazara göre</option><option value="yil"${KF.sort==="yil"?" selected":""}>Baskı yılına göre</option><option value="video"${KF.sort==="video"?" selected":""}>Video tarihine göre</option></select></label></div>
   <p class="muted">${L.length} eser</p>
-  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))">${L.slice(0,KF.n).map(s=>`<a class="card fis" href="#kunye-${s.h}" style="text-decoration:none;display:flex;flex-direction:column"><div class="hd"><span>${esc(s.type.toUpperCase())}${s.kind==="İleri okuma"?" · İLERİ OKUMA":""}</span><span>${s.y||""}</span></div><p style="flex:1">${hl(s.raw,re)}${s.note?` <span class="muted">${esc(s.note)}</span>`:""}</p><p style="font-size:15px;border-top:1px solid rgba(20,17,13,.35);padding-top:6px"><span class="af" style="font-size:14px">${esc(s.uses[0].v.t)}</span>${s.uses.length>1?` <span style="color:var(--red);font-weight:700">+ ${s.uses.length-1} video daha</span>`:""}${s.mc?` · <span class="muted">adı ${s.mc} yerde anılıyor</span>`:""}</p><span class="af" style="font-size:13px;color:var(--red);align-self:flex-end">AYRINTI →</span></a>`).join("")}</div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))">${L.slice(0,KF.n).map(s=>`<a class="card fis" href="#kunye-${s.h}" style="text-decoration:none;display:flex;flex-direction:column"><div class="hd"><span>${esc(s.type.toUpperCase())}${s.kind==="İleri okuma"?" · İLERİ OKUMA":""}</span><span>${s.y||""}</span></div><p style="flex:1">${fk(s.raw,re)}${s.note?` <span class="muted">${esc(s.note)}</span>`:""}</p><p style="font-size:15px;border-top:1px solid rgba(20,17,13,.35);padding-top:6px"><span class="af" style="font-size:14px">${esc(s.uses[0].v.t)}</span>${s.uses.length>1?` <span style="color:var(--red);font-weight:700">+ ${s.uses.length-1} video daha</span>`:""}${s.mc?` · <span class="muted">adı ${s.mc} yerde anılıyor</span>`:""}</p><span class="af" style="font-size:13px;color:var(--red);align-self:flex-end">AYRINTI →</span></a>`).join("")}</div>
   ${L.length>KF.n?`<button class="more" id="kmore">Daha fazla göster (${L.length-KF.n})</button>`:""}
   <div class="sec">KÜNYELER HANGİ YILLARDAN?</div>
   <div style="overflow-x:auto"><div style="min-width:560px;display:grid;grid-template-columns:repeat(${dk.length},minmax(0,1fr));gap:5px;align-items:end;height:200px;border-bottom:2px solid var(--ink)">${dk.map(d=>`<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%"><span style="font-size:12px;font-weight:700">${dec[d]}</span><div style="width:100%;height:${dec[d]/mx*150}px;background:${d>=1990?"var(--red)":"var(--ink)"}"></div><span style="font-size:11px">${d}</span></div>`).join("")}</div></div>
@@ -351,7 +352,7 @@ function ara(){
   const has = s => { const f=fold(s); return ws.every(w=>f.includes(w)); };
   const R={Videolar:V.filter(v=>has(v.t)).map(v=>`<a class="row" style="text-decoration:none" href="#${vh(v.id)}"><span class="muted">${fdate(v.d).replace(/ \d{4}$/,"")}</span><b>${hl(v.t,re)}</b></a>`),
     Bölümler:V.flatMap(v=>v.ch.filter(c=>has(c[1])).map(c=>`<div class="row"><a class="t" href="${yt(v.id,c[0])}">▶ ${mmss(c[0])}</a><div>${hl(c[1],re)}<div class="muted"><a href="#${vh(v.id)}">${esc(v.t)}</a></div></div></div>`)),
-    Künyeler:WORKS.filter(s=>has(s.raw)).map(s=>`<a class="row" href="#kunye-${s.h}" style="text-decoration:none"><span class="t" style="white-space:normal">${esc(s.type.toUpperCase())}</span><div>${hl(s.raw,re)}<div class="muted">${esc(s.uses[0].v.t)}${s.uses.length>1?` + ${s.uses.length-1} video`:""}</div></div></a>`),
+    Künyeler:WORKS.filter(s=>has(s.raw)).map(s=>`<a class="row" href="#kunye-${s.h}" style="text-decoration:none"><span class="t" style="white-space:normal">${esc(s.type.toUpperCase())}</span><div>${fk(s.raw,re)}<div class="muted">${esc(s.uses[0].v.t)}${s.uses.length>1?` + ${s.uses.length-1} video`:""}</div></div></a>`),
     "Tarihli anmalar":ALLE.filter(e=>has(e.text)||ws.every(w=>String(e.y).includes(w))).map(e=>`<div class="row"><a class="t" href="${yt(e.v.id,e.t)}">▶ ${mmss(e.t)}</a><div>“${hl(e.text,re)}”<div class="muted">${e.y<0?"MÖ "+(-e.y):e.y} · <a href="#${vh(e.v.id)}">${esc(e.v.t)}</a></div></div></div>`)};
   let said=null;
   if(METIN){ said=[]; for(const v of V){ const cs=METIN[v.id]; if(!cs) continue; for(const c of cs){ if(has(c[1])) said.push(`<div class="row"><a class="t" href="${yt(v.id,c[0])}">▶ ${mmss(c[0])}</a><div>“${hl(c[1],re)}”<div class="muted"><a href="#${vh(v.id)}">${esc(v.t)}</a></div></div></div>`);}} R["Videoda söylenenler"]=said; }
@@ -430,7 +431,7 @@ function hakkinda(){
   <div class="sec">BU KATALOG</div>
   <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:10px 0;margin-bottom:18px">${[[nv,"video"],[nk,"eser"],[nch,"bölüm"],[ne,"tarihli anma"]].map(([n,l])=>`<div><div class="af" style="font-size:clamp(24px,4vw,40px);color:var(--red);line-height:1">${n}</div><div style="font-size:14px">${l}</div></div>`).join("")}</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px">
-   <div><div class="af" style="font-size:18px;margin-bottom:6px">Künyeler</div><p style="margin:0">Videoların YouTube açıklamalarındaki kaynakça ve ileri okuma listelerinden, yazıldıkları gibi alınır. Yazarın adı videoda geçiyorsa geçtiği cümle ve dakika künyenin altına eklenir.</p></div>
+   <div><div class="af" style="font-size:18px;margin-bottom:6px">Künyeler</div><p style="margin:0">Videoların YouTube açıklamalarındaki kaynakça ve ileri okuma listelerinden alınır, Chicago biçimine getirilir; eksik bilgiler katalog ve yayınevi kayıtlarından teyit edilerek tamamlanır. Yazarın adı videoda geçiyorsa geçtiği cümle ve dakika künyenin altına eklenir.</p></div>
    <div><div class="af" style="font-size:18px;margin-bottom:6px">Bölümler ve tarihler</div><p style="margin:0">Bölümler açıklamadaki zaman damgalarından gelir. Kronolojideki tarihler ve cümleler videoların altyazılarından, söylendiği saniyeyle çıkarılır; cümleler değiştirilmez.</p></div>
    <div><div class="af" style="font-size:18px;margin-bottom:6px">Güncelleme</div><p style="margin:0">Yeni videolar yayımlandıkça katalog güncellenir. Şahıslar, konular, mekânlar ve konuklar elle kontrol edildikten sonra eklenir.</p></div>
   </div>
@@ -472,7 +473,7 @@ function route(){
   $("#hs").style.visibility = key==="giris" ? "hidden" : "";
   const app=$("#app");
   app.innerHTML = key==="giris"?giris():key==="videolar"?videolar():key==="video"?video(unvh(h)):key==="kunye"?kunye(h.slice(6)):key==="kaynaklar"?kaynaklar():key==="kronoloji"?kronoloji():key==="ara"?ara():key==="hakkinda"?hakkinda():key==="hilalshow"?hilalshow():hazir(key);
-  document.title = (key==="giris"?"":(key==="video"?(BYID[unvh(h)]?.t||"Video"):key==="hakkinda"?"Hakkında":key==="hilalshow"?"HilalShow":key==="kunye"?(WBY[h.slice(6)]?.raw.slice(0,60)||"Künye"):key[0].toUpperCase()+key.slice(1))+" · ")+"Lex Historiae Kaynakları";
+  document.title = (key==="giris"?"":(key==="video"?(BYID[unvh(h)]?.t||"Video"):key==="hakkinda"?"Hakkında":key==="hilalshow"?"HilalShow":key==="kunye"?(plain(WBY[h.slice(6)]?.raw||"Künye").slice(0,60)):key[0].toUpperCase()+key.slice(1))+" · ")+"Lex Historiae Kaynakları";
 }
 function rerender(keepScroll){ const y=scrollY; route(); if(keepScroll) scrollTo(0,y); }
 function doSearch(q){ Q=q; AF.type="Hepsi"; $("#hq").value=q; if(location.hash==="#ara") rerender(); else location.hash="ara"; loadMetin(); }
@@ -508,10 +509,13 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{ if(e.target.id==="ks"){ KF.sort=e.target.value; rerender(true);} });
 
-Promise.all([getJSON("data.json", n=>{ $("#ld").textContent=`Katalog yükleniyor… ${Math.round(n/1024)} KB`; }), fetch("donem.json").then(r=>r.json()).catch(()=>({})), fetch("hilal.json").then(r=>r.json()).catch(()=>null)]).then(([d,P,H])=>{ HS=H;
+Promise.all([getJSON("data.json", n=>{ $("#ld").textContent=`Katalog yükleniyor… ${Math.round(n/1024)} KB`; }), fetch("donem.json").then(r=>r.json()).catch(()=>({})), fetch("hilal.json").then(r=>r.json()).catch(()=>null), fetch("kunye.json").then(r=>r.json()).catch(()=>({}))]).then(([d,P,H,KUj])=>{ HS=H; KU=KUj;
   d.forEach(v=>{ if(P[v.id]) v.p=P[v.id]; });
-  V=d; V.forEach(v=>{ BYID[v.id]=v; v.s.forEach(s=>{ s.v=v; s.y=yearOf(s); s.key=fold(s.raw+" "+v.t); ALLS.push(s); }); v.ev.forEach(e=>ALLE.push({y:e[0],t:e[1],text:e[2],v})); });
-  ALLS.forEach(s=>{ const k=fold(s.raw).replace(/[^a-z0-9]/g,""); let h=5381; for(const c of k) h=((h*33)^c.charCodeAt(0))>>>0; h=h.toString(36);
+  V=d; V.forEach(v=>{ BYID[v.id]=v;
+    v.s=v.s.filter(s=>{ const K=fold(s.raw).replace(/[^a-z0-9]/g,""), r=KU[K]; s.orig=s.raw; s.okey=K; if(!r) return true; if(r.x) return false;
+      const t=r.m?KU[r.m]:r; if(r.m) s.okey=r.m; if(t&&t.c){ s.raw=t.c; s.type=t.t; } return true; });
+    v.s.forEach(s=>{ s.v=v; s.y=yearOf(s); s.key=fold(s.raw+" "+v.t); ALLS.push(s); }); v.ev.forEach(e=>ALLE.push({y:e[0],t:e[1],text:e[2],v})); });
+  ALLS.forEach(s=>{ const k=s.okey; let h=5381; for(const c of k) h=((h*33)^c.charCodeAt(0))>>>0; h=h.toString(36);
     while(WBY[h]&&WBY[h].k!==k) h+="x"; let w=WBY[h]; if(!w){ w=WBY[h]={k,h,raw:s.raw,type:s.type,kind:s.kind,y:s.y,note:s.note,url:s.url,nm:new Set(),uses:[],v:s.v}; WORKS.push(w); }
     if(s.kind==="Kaynakça") w.kind="Kaynakça"; (s.nm||[]).forEach(n=>w.nm.add(n)); w.uses.push(s); s.w=w; });
   WORKS.forEach(w=>{ w.key=fold(w.raw+" "+w.uses.map(s=>s.v.t).join(" ")); w.mc=w.uses.reduce((a,s)=>a+(s.mc||0),0); });
