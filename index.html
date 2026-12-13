@@ -73,9 +73,11 @@ form.s button{font-family:"Alfa Slab One",Rockwell,serif;border:0;background:var
  form.s{width:100%} form.s input{width:100%;flex:1}
 }
 @media (max-width:760px){ .chips.sc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;-webkit-overflow-scrolling:touch} .chips.sc::-webkit-scrollbar{display:none} .chips.sc>*{flex:0 0 auto} }
-.secki{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-@media(max-width:1000px){.secki{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.secki{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:0 6px 12px 0;scrollbar-width:none}.secki::-webkit-scrollbar{display:none}.secki>a{flex:0 0 78%;scroll-snap-align:start}}
+.secki{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.card.sk{display:flex;flex-direction:column;gap:8px;padding:12px}
+.card.sk .skt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+@media(max-width:1200px){.secki{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.secki{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:0 6px 12px 0;scrollbar-width:none}.secki::-webkit-scrollbar{display:none}.secki>*{flex:0 0 78%;scroll-snap-align:start}}
 .icindekiler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px}
 @media(max-width:1000px){.icindekiler{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}}
 .icindekiler a{display:flex;align-items:center;gap:10px;min-height:46px;border-bottom:1px solid rgba(20,17,13,.35);text-decoration:none;color:var(--ink)}
@@ -85,24 +87,23 @@ form.s button{font-family:"Alfa Slab One",Rockwell,serif;border:0;background:var
 .icindekiler a em{font-size:15px;color:var(--red);white-space:nowrap}
 .icindekiler a:hover b{color:var(--red)}
 @media(max-width:760px){.icindekiler{grid-template-columns:1fr}.icindekiler a b{font-size:17px}.icindekiler a em{font-size:14px}}
-.arsiv{position:absolute;right:max(40px,4vw);top:22px;z-index:2;display:block;padding:5px;background:#f2e6c4;color:var(--red);transform:rotate(-5deg);text-decoration:none;
- -webkit-mask:radial-gradient(circle,transparent 3px,#000 3.4px) -6px -6px/12px 12px,linear-gradient(#000 0 0) padding-box;-webkit-mask-composite:source-over;mask:radial-gradient(circle,transparent 3px,#000 3.4px) -6px -6px/12px 12px,linear-gradient(#000 0 0) padding-box;mask-composite:add}
-.arsiv>span{display:block;border:2px solid var(--red);padding:6px 14px 5px;text-align:center;position:relative}
-.arsiv b{display:block;font:400 30px/1 "Alfa Slab One",Rockwell,serif;letter-spacing:.06em}
-.arsiv small{display:block;font:italic 11px/1 "Old Standard TT",serif;color:var(--ink);letter-spacing:.12em;margin-top:3px}
-.arsiv:after{content:"";position:absolute;left:-30px;top:8px;width:58px;height:58px;border:2px solid rgba(20,17,13,.55);border-radius:50%;
- background:repeating-linear-gradient(0deg,transparent 0 7px,rgba(20,17,13,.45) 7px 8.5px);-webkit-mask:radial-gradient(circle,#000 60%,transparent 61%);transform:rotate(12deg)}
-.arsiv:hover{transform:rotate(0) scale(1.04)}
+.arsiv{position:absolute;right:max(36px,3.4vw);top:16px;z-index:2;display:block;color:#f2654a;text-decoration:none;transform:rotate(-7deg);
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 2.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/220px 120px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 2.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/220px 120px}
+.arsiv>span{display:block;border:3px solid currentColor;border-radius:6px;padding:3px;}
+.arsiv>span>span{display:block;border:1.5px solid currentColor;border-radius:3px;padding:5px 16px 4px;text-align:center}
+.arsiv b{display:block;font:400 34px/1 "Alfa Slab One",Rockwell,serif;letter-spacing:.12em;margin-right:-.12em}
+.arsiv small{display:block;font:700 10px/1 "Old Standard TT",serif;letter-spacing:.32em;margin-top:5px;border-top:1.5px solid currentColor;padding-top:4px}
+.arsiv:hover{color:#ff7a5c}
 @media(max-width:1000px) and (min-width:761px){.arsiv{display:none}}
-@media(max-width:1250px) and (min-width:1001px){.arsiv{top:8px;right:24px;transform:rotate(-5deg) scale(.72);transform-origin:top right}}
-@media(max-width:760px){.arsiv{right:12px;top:11px;padding:3px}.arsiv>span{padding:3px 7px 2px;border-width:1.5px}.arsiv b{font-size:15px}.arsiv small{display:none}.arsiv:after{width:30px;height:30px;left:-16px;top:4px}}
+@media(max-width:1250px) and (min-width:1001px){.arsiv{top:10px;right:22px;transform:rotate(-7deg) scale(.72);transform-origin:top right}}
+@media(max-width:760px){.arsiv{right:12px;top:12px}.arsiv>span{border-width:2px;padding:2px}.arsiv>span>span{padding:3px 7px 2px;border-width:1px}.arsiv b{font-size:16px;letter-spacing:.08em}.arsiv small{display:none}}
 @media(min-width:761px){nav.main{gap:2px 0} nav.main a{padding:8px 7px} nav.main a.hs{margin:0 4px 0 8px}}
 @media(min-width:761px) and (max-width:1340px){nav.main a{font-size:13.5px;padding:6px 5px}}
 @media(max-width:760px){nav.main a{order:9} nav.main a[href="#giris"]{order:1} nav.main a[href="#videolar"]{order:2} nav.main a.hs{order:3}}
 </style>
 <header>
  <div class="band">
-  <a class="arsiv" href="#giris" aria-label="Lex Historiae Arşiv, ana sayfa"><span><b>ARŞİV</b><small>LEX HISTORIAE</small></span></a>
+  <a class="arsiv" href="#giris" aria-label="Lex Historiae Arşiv, ana sayfa"><span><span><b>ARŞİV</b><small>LEX HISTORIAE · 2021</small></span></span></a>
   <img class="mask" src="maskot.webp" alt="Lex Historiae maskotu" width="168" height="168">
   <div class="wrap">
    <a class="home" href="#giris" aria-label="Ana sayfa"><img class="logo" src="logo.webp" alt="Lex Historiae" width="241" height="70"></a>
@@ -229,31 +230,7 @@ function giris(){
     <div style="aspect-ratio:16/9;${thumb(v.id)}display:flex;align-items:center;justify-content:center"><span style="width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px">▶</span></div>
     <span class="af" style="font-size:22px;line-height:1.15">${esc(v.t)}</span><span class="muted">${v.ch.length} bölüm · ${v.s.length} künye · ${v.ev.length} tarihli anma</span></a>
   </div>
-  <div class="sec">SİTENİN BÖLÜMLERİ</div>
-  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))">${gates.map(([t,h,c,n,s])=>`<a href="${h}" ${s?'aria-disabled="true" tabindex="-1"':""} style="${s?"opacity:.45;pointer-events:none;":""}background:${c};border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:16px 18px;text-decoration:none;min-height:110px;display:flex;flex-direction:column;gap:6px"><span class="af" style="font-size:26px;line-height:1">${t}</span><span class="af" style="font-size:15px;color:var(--red)">${n}</span></a>`).join("")}</div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;align-items:start">
-   <div><div class="sec">ÖNCEKİ VİDEOLAR</div>${V.slice(1,6).map(x=>`<a class="row" href="#${vh(x.id)}" style="text-decoration:none"><span class="muted">${fdate(x.d)}</span><b>${esc(x.t)}</b></a>`).join("")}<p><a class="af" href="#videolar" style="text-decoration:none">Bütün videolar →</a></p></div>
-   <div><div class="sec">ARŞİVDEN BİR AN</div><div style="background:var(--ink);color:var(--card);padding:18px 20px;box-shadow:6px 6px 0 var(--red)"><div class="af" style="font-size:28px;line-height:1.1">${esc(rc[1])}</div><div class="muted" style="margin-top:8px">${esc(rv.t)} · ${mmss(rc[0])}</div><a href="${yt(rv.id,rc[0])}" class="af" style="display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-size:15px;padding:0 14px;background:var(--paper);color:var(--ink);text-decoration:none">▶ O ana git</a><div style="font-size:14px;margin-top:10px;opacity:.75">Her açılışta arşivden rastgele bir bölüm.</div></div></div>
-  </div>`;
-}
-function giris2(){
-  const v=V[0], nk=ALLS.length, ne=ALLE.length;
-  const withCh = V.filter(x=>x.ch.length>3); const rv = withCh[Math.floor(Math.random()*withCh.length)];
-  const rc = rv.ch[1+Math.floor(Math.random()*(rv.ch.length-2))];
-  const gates=[["VİDEOLAR","#videolar",PAPER.videolar,`${V.length} video`],["KAYNAKLAR","#kaynaklar",PAPER.kaynaklar,`${WORKS.length} eser`],["KRONOLOJİ","#kronoloji",PAPER.kronoloji,`${V.filter(v=>v.p).length} video, ${ne} tarihli anma`],["KONULAR","#konular",PAPER.konular,`${KN.konular.length} konu`],["ŞAHISLAR","#sahislar",PAPER.sahislar,DZOK?`${DZ.filter(x=>x.t==="P").length} kişi`:"kişiler"],["MEKÂNLAR","#mekanlar",PAPER.mekanlar,DZOK?`${DZ.filter(x=>x.t==="M").length} yer`:"yerler"],["KONUKLAR","#konuklar",PAPER.konuklar,KG.length?`${KG.length} konuk`:"konuklar"],["HİLALSHOW","#hilalshow",PAPER.hilalshow,`${HS?HS.oneriler.length:""} öneri`],["HAKKINDA","#hakkinda",PAPER.hakkinda,"kanal ve katalog"]];
-  return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;align-items:center">
-   <div style="display:flex;flex-direction:column;gap:16px">
-    <h1 class="af" style="margin:0;font-size:clamp(32px,5vw,56px);line-height:1.02">Videolarda geçen her kitap, kişi, yer ve tarih — dakikasıyla.</h1>
-    <form class="s" id="bs" role="search"><input id="bq" type="search" placeholder="Eser, kişi, yer, yıl ya da konu ara" aria-label="Ara" style="width:100%;font-size:22px;padding:12px 14px"><button style="font-size:20px;padding:0 20px">ARA</button></form>
-    <div class="chips"><span class="muted" style="align-self:center">Örnek:</span>${["Harran","Kara Veba","Frazer","1453","İskenderiye"].map(q=>`<button class="chip" data-q="${q}">${q}</button>`).join("")}</div>
-   </div>
-   <a href="#${vh(v.id)}" class="card" style="text-decoration:none;display:flex;flex-direction:column;gap:10px">
-    <span class="af" style="font-size:14px;color:var(--red)">SON VİDEO · ${fdate(v.d).toLocaleUpperCase("tr")}</span>
-    <div style="aspect-ratio:16/9;${thumb(v.id)}display:flex;align-items:center;justify-content:center"><span style="width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px">▶</span></div>
-    <span class="af" style="font-size:22px;line-height:1.15">${esc(v.t)}</span><span class="muted">${v.ch.length} bölüm · ${v.s.length} künye · ${v.ev.length} tarihli anma</span></a>
-  </div>
-  <div class="sec" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><span>EDİTÖRÜN SEÇKİSİ</span><span class="muted" style="font:italic 15px 'Old Standard TT',serif">Mustafa B. Bozkurt’un seçtikleri</span></div>
-  <div class="secki">${SECKI.map(([id,not])=>{ const x=BYID[id]; if(!x) return ""; return `<a href="#${vh(x.id)}" class="card" style="text-decoration:none;display:flex;flex-direction:column;gap:8px;padding:12px"><div style="aspect-ratio:16/9;${thumb(x.id)}"></div><span class="af" style="font-size:18px;line-height:1.15">${esc(x.t)}</span>${not?`<span style="font-size:16px;font-style:italic">“${esc(not)}”</span>`:`<span class="muted" style="font-size:14px;border-top:1px dashed rgba(20,17,13,.4);padding-top:6px">— buraya senin bir cümlen gelir —</span>`}</a>`; }).join("")}</div>
+  ${seckiHTML()}
   <div class="sec">SİTENİN BÖLÜMLERİ</div>
   <div class="icindekiler">${gates.map(([t,h,c,n])=>`<a href="${h}"><i style="background:${c}"></i><b>${({"VİDEOLAR":"Videolar","KAYNAKLAR":"Kaynaklar","KRONOLOJİ":"Kronoloji","KONULAR":"Konular","ŞAHISLAR":"Şahıslar","MEKÂNLAR":"Mekânlar","KONUKLAR":"Konuklar","HİLALSHOW":"HilalShow","HAKKINDA":"Hakkında"})[t]||t}</b><span class="dots"></span><em>${h==="#kronoloji"?`${ne} tarihli anma`:n}</em></a>`).join("")}</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;align-items:start">
@@ -261,7 +238,16 @@ function giris2(){
    <div><div class="sec">ARŞİVDEN BİR AN</div><div style="background:var(--ink);color:var(--card);padding:18px 20px;box-shadow:6px 6px 0 var(--red)"><div class="af" style="font-size:28px;line-height:1.1">${esc(rc[1])}</div><div class="muted" style="margin-top:8px">${esc(rv.t)} · ${mmss(rc[0])}</div><a href="${yt(rv.id,rc[0])}" class="af" style="display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-size:15px;padding:0 14px;background:var(--paper);color:var(--ink);text-decoration:none">▶ O ana git</a><div style="font-size:14px;margin-top:10px;opacity:.75">Her açılışta arşivden rastgele bir bölüm.</div></div></div>
   </div>`;
 }
-const SECKI=[["QUY8e22-gng",""],["hihSmqNl8wQ",""],["8MckqyQ18Lk",""],["HCxRmIW4if0",""]];
+let SK=null;
+function seckiHTML(){
+  if(!SK||!SK.hafta||!SK.hafta.length) return "";
+  const T0=new Date(SK.bas+"T00:00:00+03:00").getTime(), n=SK.hafta.length, w=Math.floor((Date.now()-T0)/(7*864e5)), H=SK.hafta[((w%n)+n)%n];
+  const lab=(t,c)=>`<span class="af" style="font-size:12px;letter-spacing:.06em;color:${c||"var(--red)"}">${t}</span>`;
+  const vc=([id,not],tag)=>{ const x=BYID[id]; if(!x) return ""; return `<a href="#${vh(x.id)}" class="card sk" style="text-decoration:none">${lab(tag)}<div style="aspect-ratio:16/9;${thumb(x.id)}"></div><span class="af skt" style="font-size:17px;line-height:1.15">${esc(x.t.replace(/^🔴\s*(canlı\s*\|\s*)?/i,""))}</span><span style="font-size:15px;line-height:1.35">${esc(not)}</span></a>`; };
+  const pc=([t,not,au])=>`<div class="card sk">${lab("PODBEE · ACÂİB VE GARÂİB","#7a3e8e")}<div style="aspect-ratio:16/9;background:#1d1830 url('${SK.podbee.img}') center/contain no-repeat"></div><span class="af skt" style="font-size:17px;line-height:1.15">${esc(t)}</span><span style="font-size:15px;line-height:1.35">${esc(not)}</span><audio controls preload="none" src="${au}" style="width:100%;height:36px;margin-top:auto"></audio><a href="${SK.podbee.link}" target="_blank" rel="noopener" class="muted" style="font-size:13px">Bütün bölümler ↗</a></div>`;
+  return `<div class="sec" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><span>EDİTÖRÜN SEÇKİSİ</span><span class="muted" style="font:italic 15px 'Old Standard TT',serif">Bu haftanın seçkisi · her pazartesi yenilenir</span></div>
+  <div class="secki">${vc(H.v[0],"VİDEO")}${pc(H.p[0])}${vc(H.b,"BİZBİZE")}${pc(H.p[1])}${vc(H.v[1],"VİDEO")}</div>`;
+}
 let VF={y:"Hepsi",sr:"Hepsi",bib:false,q:"",n:24};
 function videolar(){
   const years=[...new Set(V.map(v=>v.d.slice(0,4)))];
@@ -632,7 +618,7 @@ function route(){
   $("#hs").style.visibility = key==="giris" ? "hidden" : "";
   const app=$("#app");
   if(!DETOK&&/^(video|kunye|kronoloji|ara)$/.test(key)){ app.innerHTML=`<p class="loading">Ayrıntılar yükleniyor…</p>`; document.title="Lex Historiae | Arşiv"; return; }
-  app.innerHTML = h==="numune"?giris2():key==="giris"?giris():key==="videolar"?videolar():key==="video"?video(unvh(h)):key==="kunye"?kunye(h.slice(6)):key==="kaynaklar"?kaynaklar():key==="kronoloji"?kronoloji():key==="ara"?ara():key==="hakkinda"?hakkinda():key==="hilalshow"?hilalshow():key==="konular"?konular():key==="konu"?konu(h.slice(5)):key==="sahislar"?dizinListe("P"):key==="mekanlar"?dizinListe("M"):key==="ad"?dizinAd(h.slice(3)):key==="konuklar"?konuklar():key==="konuk"?konukSayfa(h.slice(6)):hazir(key);
+  app.innerHTML = (key==="giris"||h==="numune")?giris():key==="videolar"?videolar():key==="video"?video(unvh(h)):key==="kunye"?kunye(h.slice(6)):key==="kaynaklar"?kaynaklar():key==="kronoloji"?kronoloji():key==="ara"?ara():key==="hakkinda"?hakkinda():key==="hilalshow"?hilalshow():key==="konular"?konular():key==="konu"?konu(h.slice(5)):key==="sahislar"?dizinListe("P"):key==="mekanlar"?dizinListe("M"):key==="ad"?dizinAd(h.slice(3)):key==="konuklar"?konuklar():key==="konuk"?konukSayfa(h.slice(6)):hazir(key);
   document.title = (key==="giris"?"":(key==="video"?(BYID[unvh(h)]?.t||"Video"):key==="hakkinda"?"Hakkında":key==="hilalshow"?"HilalShow":key==="kunye"?(plain(WBY[h.slice(6)]?.raw||"Künye").slice(0,60)):key==="konu"?KAD(h.slice(5)):key==="ad"?(DZBY[h.slice(3)]?.ad||"Dizin"):key==="konuk"?(KGBY[h.slice(6)]?.ad||"Konuk"):key==="sahislar"?"Şahıslar":key==="mekanlar"?"Mekânlar":key[0].toLocaleUpperCase("tr")+key.slice(1))+" · ")+"Lex Historiae | Arşiv";
 }
 const NEEDDET=/^#(video-|kunye-|kronoloji|ara)/;
@@ -684,7 +670,7 @@ document.addEventListener("click",e=>{
 document.addEventListener("change",e=>{ if(e.target.id==="ks"){ KF.sort=e.target.value; rerender(true);} if(e.target.id==="kk"){ KF.konu=e.target.value; KF.n=30; rerender(true);} });
 
 const H0=location.hash; const DETP=NEEDDET.test(H0)?fetch("detay.json").then(r=>r.json()):null; const DZP=/^#(sahislar|mekanlar|ad-)/.test(H0)?fetch("dizin.json").then(r=>r.json()):null;
-Promise.all([getJSON("data.json", n=>{ $("#ld").textContent=`Katalog yükleniyor… ${Math.round(n/1024)} KB`; }), fetch("donem.json").then(r=>r.json()).catch(()=>({})), fetch("hilal.json").then(r=>r.json()).catch(()=>null), fetch("kunye.json").then(r=>r.json()).catch(()=>({})), fetch("konu.json").then(r=>r.json()).catch(()=>({konular:[],v:{}})), fetch("konuk.json").then(r=>r.json()).catch(()=>[]), fetch("seri.json").then(r=>r.json()).catch(()=>({ad:{}}))]).then(([d,P,H,KUj,KNj,KGj,SRj])=>{ SERI=SRj.ad||{}; HS=H; KU=KUj; KN=KNj; KG=KGj; KG.forEach(g=>{ KGBY[g.id]=g; g.v.forEach(vid=>(VKG[vid]=VKG[vid]||[]).push(g)); }); loadDizin();
+Promise.all([getJSON("data.json", n=>{ $("#ld").textContent=`Katalog yükleniyor… ${Math.round(n/1024)} KB`; }), fetch("donem.json").then(r=>r.json()).catch(()=>({})), fetch("hilal.json").then(r=>r.json()).catch(()=>null), fetch("kunye.json").then(r=>r.json()).catch(()=>({})), fetch("konu.json").then(r=>r.json()).catch(()=>({konular:[],v:{}})), fetch("konuk.json").then(r=>r.json()).catch(()=>[]), fetch("seri.json").then(r=>r.json()).catch(()=>({ad:{}})), fetch("secki.json").then(r=>r.json()).catch(()=>null)]).then(([d,P,H,KUj,KNj,KGj,SRj,SKj])=>{ SERI=SRj.ad||{}; SK=SKj; HS=H; KU=KUj; KN=KNj; KG=KGj; KG.forEach(g=>{ KGBY[g.id]=g; g.v.forEach(vid=>(VKG[vid]=VKG[vid]||[]).push(g)); }); loadDizin();
   d.forEach(v=>{ if(P[v.id]) v.p=P[v.id]; v.k=KN.v[v.id]||[]; });
   V=d; V.forEach(v=>{ BYID[v.id]=v; v.in=[]; v.sr=v.sr||[]; v.s.forEach((s,j)=>s.i=j);
     v.s=v.s.filter(s=>{ const K=fold(s.raw).replace(/[^a-z0-9]/g,""), r=KU[K]; s.orig=s.raw; s.okey=K; if(!r) return true; if(r.x) return false;
