@@ -88,6 +88,8 @@ form.s button{font-family:"Alfa Slab One",Rockwell,serif;border:0;background:var
 @media(max-width:760px){.etk{grid-template-columns:76px minmax(0,1fr);row-gap:8px}.etk-d b.r{font-size:19px}.etk-l{grid-column:2;justify-self:start;padding:8px 10px;margin-top:-4px}}
 @media(max-width:760px){ .head p{text-align:left!important;max-width:none!important} button.dec{height:36px!important;font-size:12px!important} .kr-dec{gap:4px!important} }
 @media(max-width:760px){ .band::after{content:"";position:absolute;right:0;top:70px;width:44px;height:60px;background:linear-gradient(to right,rgba(0,0,0,0),var(--paper) 75%);pointer-events:none;z-index:3} }
+a.hsl{display:inline-flex;align-items:center;min-height:40px;padding:4px 10px;border:1.5px solid rgba(20,17,13,.35);text-decoration:none;line-height:1.2}
+a.hsl:hover{border-color:var(--ink)}
 .card.sk{display:flex;flex-direction:column;gap:8px;padding:12px}
 .card.sk .skt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 @media(max-width:1200px){.secki{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -357,7 +359,7 @@ function video(id){
   ${(()=>{ const L=(VDZ[v.id]||[]).map(x=>[x,x.v.find(a=>a[0]===v.id)[1]]).sort((a,b)=>b[1]-a[1]); const row=(t,lab)=>{ const A=L.filter(([x])=>x.t===t); return A.length?`<div class="chips" style="margin:0 0 10px"><span class="muted" style="align-self:center">${lab}:</span>${A.slice(0,24).map(([x,n])=>`<a class="chip" href="#ad-${x.id}" style="text-decoration:none">${esc(x.ad)}${n>1?` · ${n}`:""}</a>`).join("")}${A.length>24?`<span class="muted" style="align-self:center">+${A.length-24}</span>`:""}</div>`:""; }; const kn=v.k.length?`<div class="chips" style="margin:0 0 10px"><span class="muted" style="align-self:center">Konular:</span>${v.k.map(k=>`<a class="chip" href="#konu-${k}" style="text-decoration:none">${esc(KAD(k))}</a>`).join("")}</div>`:""; const kg=(VKG[v.id]||[]).length?`<div class="chips" style="margin:0 0 10px"><span class="muted" style="align-self:center">Konuklar:</span>${VKG[v.id].map(g=>`<a class="chip" href="#konuk-${g.id}" style="text-decoration:none">${esc(g.ad)}</a>`).join("")}</div>`:""; const sr=v.sr.filter(k=>SERI[k]).length?`<div class="chips" style="margin:0 0 10px"><span class="muted" style="align-self:center">Seri:</span>${v.sr.filter(k=>SERI[k]).map(k=>`<button class="chip" data-vsg="${k}">${esc(SERI[k])}</button>`).join("")}</div>`:""; const r=sr+kg+kn+row("P","Kişiler")+row("M","Yerler"); return r?`<div id="s-ad" style="margin-top:30px"><div class="sec">ETİKETLER</div>${r}</div>`:""; })()}
   <div style="display:flex;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap">${V[i+1]?`<a class="af" href="#${vh(V[i+1].id)}" style="text-decoration:none">← ${esc(V[i+1].t)}</a>`:"<span></span>"}${V[i-1]?`<a class="af" href="#${vh(V[i-1].id)}" style="text-decoration:none;text-align:right">${esc(V[i-1].t)} →</a>`:""}</div>`;
 }
-let KF={q:"",type:"Hepsi",kind:"Hepsi",konu:"Hepsi",sort:"yazar",n:30};
+let KF={q:"",type:"Hepsi",kind:"Hepsi",konu:"Hepsi",sort:"yazar",n:15};
 let KN={konular:[],v:{}}; const KAD=id=>(KN.konular.find(k=>k.id===id)||{}).ad||id; const KIX=id=>{const i=KN.konular.findIndex(k=>k.id===id); return i<0?99:i;};
 const yearOf = s => { const m=[...s.raw.matchAll(/\b(1[5-9]\d\d|20[0-2]\d)\b/g)].map(x=>+x[1]).filter(y=>y<=2026); return m.length?Math.max(...m):null; };
 function kaynaklar(){
@@ -631,7 +633,7 @@ function hilalshow(){
      <div class="af" style="font-size:21px;line-height:1.1">${esc(x.ad)}</div>
      ${x.kim?`<div style="font-style:italic">${esc(x.kim)}</div>`:""}
      <p style="margin:0;font-size:16px;line-height:1.4;flex:1">${esc(x.not)}</p>
-     <div style="border-top:1px solid rgba(20,17,13,.35);padding-top:6px;display:flex;flex-wrap:wrap;gap:4px 12px">${x.an.map(([id,t])=>`<a class="t" href="${yt(id,t)}" style="white-space:normal">${t==null?"▶ açıklamada":"▶ "+mmss(t)} · ${BYID[id]?(EP.has(id)?fdate(BYID[id].d).replace(/^\d+ /,""):esc(BYID[id].t.replace(/\s*\[[^\]]*\]/g,"").slice(0,48))):""}</a>`).join("")}</div>
+     <div style="border-top:1px solid rgba(20,17,13,.35);padding-top:6px;display:flex;flex-wrap:wrap;gap:6px 8px">${x.an.map(([id,t])=>`<a class="t hsl" href="${yt(id,t)}" style="white-space:normal">${t==null?"▶ açıklamada":"▶ "+mmss(t)} · ${BYID[id]?(EP.has(id)?fdate(BYID[id].d).replace(/^\d+ /,""):esc(BYID[id].t.replace(/\s*\[[^\]]*\]/g,"").slice(0,48))):""}</a>`).join("")}</div>
     </div>`;}).join("")}</div>
   ${F.length>HF.n?`<button class="more" id="hmore">Daha fazla göster (${F.length-HF.n})</button>`:""}
   <p class="muted">Görüşler videolarda söylendiği gibi özetlenmiştir; ▶ bağlantısı konuşulan ana gider. Videonun kaynakçasındaki eserler burada değil, Kaynaklar’dadır. Etkinlik tarihleri yayın dönemine aittir.</p>
@@ -673,7 +675,7 @@ document.addEventListener("submit",e=>{
   const f=e.target;
   if(f.id==="bs"){e.preventDefault(); doSearch($("#bq").value);}
   if(f.id==="vf"){e.preventDefault(); VF.q=$("#vfq").value; VF.n=24; rerender(true);}
-  if(f.id==="kf"){e.preventDefault(); KF.q=$("#kfq").value; KF.n=30; rerender(true);}
+  if(f.id==="kf"){e.preventDefault(); KF.q=$("#kfq").value; KF.n=15; rerender(true);}
   if(f.id==="df"){e.preventDefault(); const T=location.hash==="#mekanlar"?"M":"P"; DF[T].q=$("#dfq").value; DF[T].n=60; rerender(true);}
 });
 document.addEventListener("click",e=>{
@@ -687,9 +689,9 @@ document.addEventListener("click",e=>{
     if(navigator.share) navigator.share({title:v.t,url}).catch(()=>{}); else if(navigator.clipboard) navigator.clipboard.writeText(url).then(ok).catch(()=>{ b.nextElementSibling.textContent=url; }); else b.nextElementSibling.textContent=url; }
   else if(b.id==="vbib"){ VF.bib=!VF.bib; rerender(true); }
   else if(b.id==="vmore"){ VF.n+=24; rerender(true); }
-  else if(b.dataset.kt){ KF.type=b.dataset.kt; KF.n=30; rerender(true); }
-  else if(b.dataset.kk){ KF.kind=b.dataset.kk; KF.n=30; rerender(true); }
-  else if(b.id==="kmore"){ KF.n+=30; rerender(true); }
+  else if(b.dataset.kt){ KF.type=b.dataset.kt; KF.n=15; rerender(true); }
+  else if(b.dataset.kk){ KF.kind=b.dataset.kk; KF.n=15; rerender(true); }
+  else if(b.id==="kmore"){ KF.n+=15; rerender(true); }
   else if(b.dataset.ds){ const T=location.hash==="#mekanlar"?"M":"P"; DF[T].sort=b.dataset.ds; rerender(true); }
   else if(b.id==="dmore"){ const T=location.hash==="#mekanlar"?"M":"P"; DF[T].n+=60; rerender(true); }
   else if(b.dataset.dec){ const y=+b.dataset.dec; if(ALLE.some(x=>Math.floor(x.y/10)*10===y)){ KR.sel=y; rerender(true); if(innerWidth<900) $("#kr-l").scrollIntoView({behavior:"smooth"}); } }
@@ -700,10 +702,10 @@ document.addEventListener("click",e=>{
   else if(b.dataset.ht){ HF.tur=b.dataset.ht; HF.n=20; rerender(true); }
   else if(b.dataset.hg){ HF.gorus=b.dataset.hg; HF.n=20; rerender(true); }
   else if(b.dataset.af){ AF.type=b.dataset.af; rerender(true); }
-  else if(b.dataset.konuk){ KF.konu=b.dataset.konuk; KF.n=30; location.hash="kaynaklar"; }
+  else if(b.dataset.konuk){ KF.konu=b.dataset.konuk; KF.n=15; location.hash="kaynaklar"; }
   else if(b.dataset.jump){ document.getElementById(b.dataset.jump)?.scrollIntoView({behavior:"smooth"}); }
 });
-document.addEventListener("change",e=>{ if(e.target.id==="ks"){ KF.sort=e.target.value; rerender(true);} if(e.target.id==="kk"){ KF.konu=e.target.value; KF.n=30; rerender(true);} });
+document.addEventListener("change",e=>{ if(e.target.id==="ks"){ KF.sort=e.target.value; rerender(true);} if(e.target.id==="kk"){ KF.konu=e.target.value; KF.n=15; rerender(true);} });
 
 const H0=location.hash; const DETP=NEEDDET.test(H0)?fetch("detay.json").then(r=>r.json()):null; const DZP=/^#(sahislar|mekanlar|ad-)/.test(H0)?fetch("dizin.json").then(r=>r.json()):null;
 Promise.all([getJSON("data.json", n=>{ $("#ld").textContent=`Katalog yükleniyor… ${Math.round(n/1024)} KB`; }), fetch("donem.json").then(r=>r.json()).catch(()=>({})), fetch("hilal.json").then(r=>r.json()).catch(()=>null), fetch("kunye.json").then(r=>r.json()).catch(()=>({})), fetch("konu.json").then(r=>r.json()).catch(()=>({konular:[],v:{}})), fetch("konuk.json").then(r=>r.json()).catch(()=>[]), fetch("seri.json").then(r=>r.json()).catch(()=>({ad:{}})), fetch("secki.json").then(r=>r.json()).catch(()=>null), fetch("etkinlik.json").then(r=>r.json()).catch(()=>[])]).then(([d,P,H,KUj,KNj,KGj,SRj,SKj,ETj])=>{ SERI=SRj.ad||{}; SK=SKj; ET=ETj||[]; HS=H; KU=KUj; KN=KNj; KG=KGj; KG.forEach(g=>{ KGBY[g.id]=g; g.v.forEach(vid=>(VKG[vid]=VKG[vid]||[]).push(g)); }); loadDizin();
