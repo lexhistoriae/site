@@ -72,12 +72,13 @@ form.s button{font-family:"Alfa Slab One",Rockwell,serif;border:0;background:var
  .sub .tag{display:none}
  form.s{width:100%} form.s input{width:100%;flex:1}
 }
+@media (max-width:760px){ .chips.sc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;-webkit-overflow-scrolling:touch} .chips.sc::-webkit-scrollbar{display:none} .chips.sc>*{flex:0 0 auto} }
 </style>
 <header>
  <div class="band">
-  <img class="mask" src="maskot.png" alt="Lex Historiae maskotu" width="168" height="168">
+  <img class="mask" src="maskot.webp" alt="Lex Historiae maskotu" width="168" height="168">
   <div class="wrap">
-   <a class="home" href="#giris" aria-label="Ana sayfa"><img class="logo" src="logo.png" alt="Lex Historiae" width="241" height="70"></a>
+   <a class="home" href="#giris" aria-label="Ana sayfa"><img class="logo" src="logo.webp" alt="Lex Historiae" width="241" height="70"></a>
    <nav class="main" id="nav">
     <a href="#videolar">Videolar</a><a href="#kaynaklar">Kaynaklar</a><a href="#kronoloji">Kronoloji</a><a href="#konular">Konular</a><a href="#sahislar">Şahıslar</a><a href="#mekanlar">Mekânlar</a><a href="#konuklar">Konuklar</a><a href="#hilalshow" class="hs"><span>HilalShow<small>★ tavsiyeler ★</small></span></a><a href="#hakkinda">Hakkında</a>
    </nav>
@@ -127,7 +128,7 @@ footer ul{list-style:none;margin:0;padding:0;font-size:16px;line-height:1.55}
 <footer>
  <div class="stripe"></div>
  <div class="wrap in">
-  <img class="yz" src="yazar.png" alt="Mustafa B. Bozkurt" width="110" height="110">
+  <img class="yz" src="yazar.webp" loading="lazy" alt="Mustafa B. Bozkurt" width="110" height="110">
   <div><h4>MUSTAFA B. BOZKURT’UN KİTAPLARI</h4><ul>
    <li><a href="https://www.otuken.com.tr/ugursuz-rivayetler-10-kitap"><i>Kafter</i></a> · Uğursuz Rivayetler – Korku Derlem · Ötüken, 2026</li>
    <li><a href="https://kronikkitap.com/kitap/dakikalar-icinde-mistisizm/"><i>Dakikalar İçinde Mistisizm</i></a> · Kronik Kitap, 2025</li>
@@ -168,7 +169,7 @@ const fk = (text,re) => hl(text,re).replace(/\*([^*<>]+?)\*/g,"<i>$1</i>");
 const plain = t => String(t).replace(/\*/g,"");
 
 let DZ=[], DZBY={}, VDZ={}, KG=[], KGBY={}, VKG={};
-let HS=null, KU={}, V=[], BYID={}, ALLS=[], ALLE=[], WORKS=[], WBY={}, METIN=null, Q="";
+let HS=null, KU={}, V=[], BYID={}, ALLS=[], ALLE=[], WORKS=[], WBY={}, METIN=null, MPART=[0,0], Q="", DETOK=false, SERI={};
 
 async function getJSON(url, onp){
   const r = await fetch(url); const rd = r.body.getReader(); let n=0, chunks=[];
@@ -208,15 +209,16 @@ function giris(){
    <div><div class="sec">ARŞİVDEN BİR AN</div><div style="background:var(--ink);color:var(--card);padding:18px 20px;box-shadow:6px 6px 0 var(--red)"><div class="af" style="font-size:28px;line-height:1.1">${esc(rc[1])}</div><div class="muted" style="margin-top:8px">${esc(rv.t)} · ${mmss(rc[0])}</div><a href="${yt(rv.id,rc[0])}" class="af" style="display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-size:15px;padding:0 14px;background:var(--paper);color:var(--ink);text-decoration:none">▶ O ana git</a><div style="font-size:14px;margin-top:10px;opacity:.75">Her açılışta arşivden rastgele bir bölüm.</div></div></div>
   </div>`;
 }
-let VF={y:"Hepsi",bib:false,q:"",n:24};
+let VF={y:"Hepsi",sr:"Hepsi",bib:false,q:"",n:24};
 function videolar(){
   const years=[...new Set(V.map(v=>v.d.slice(0,4)))];
   const re=hlRe(VF.q);
-  const list=V.filter(v=>(VF.y==="Hepsi"||v.d.startsWith(VF.y))&&(!VF.bib||v.s.length)&&(!VF.q||fold(v.t).includes(fold(VF.q))));
+  const list=V.filter(v=>(VF.y==="Hepsi"||v.d.startsWith(VF.y))&&(VF.sr==="Hepsi"||v.sr.includes(VF.sr))&&(!VF.bib||v.s.length)&&(!VF.q||fold(v.t).includes(fold(VF.q))));
   const wk={}; V.forEach(v=>{const d=new Date(v.d+"T12:00:00"); const y=d.getFullYear(); const j=new Date(y,0,1); const w=Math.min(52,Math.floor(((d-j)/864e5)/7)); (wk[y]??={})[w]=(wk[y][w]||[]).concat(v.t);});
   const cal=Object.keys(wk).sort().reverse().map(y=>`<div style="display:grid;grid-template-columns:52px repeat(53,minmax(0,1fr));gap:2px;align-items:center"><span class="af" style="font-size:14px">${y}</span>${Array.from({length:53},(_,w)=>`<span title="${wk[y][w]?esc(wk[y][w].join(" · ")):""}" style="height:20px;border:1px solid rgba(20,17,13,.3);background:${wk[y][w]?"var(--red)":"transparent"}"></span>`).join("")}</div>`).join("");
-  return head("VİDEOLAR",`Kanalın videoları; yıla göre süzülebilir. Şimdilik ${V.length} video, arşiv eklendikçe artacak.`)+`
-  <div class="chips">${["Hepsi",...years].map(y=>`<button class="chip" data-vy="${y}" aria-pressed="${VF.y===y}">${y} · ${y==="Hepsi"?V.length:V.filter(v=>v.d.startsWith(y)).length}</button>`).join("")}<button class="chip" id="vbib" aria-pressed="${VF.bib}">Kaynakçalı olanlar</button></div>
+  return head("VİDEOLAR",`Kanalın videoları; yıla ve seriye göre süzülebilir. Şimdilik ${V.length} video, arşiv eklendikçe artacak.`)+`
+  <div class="chips sc">${["Hepsi",...years].map(y=>`<button class="chip" data-vy="${y}" aria-pressed="${VF.y===y}">${y} · ${y==="Hepsi"?V.length:V.filter(v=>v.d.startsWith(y)).length}</button>`).join("")}<button class="chip" id="vbib" aria-pressed="${VF.bib}">Kaynakçalı olanlar</button></div>
+  ${(()=>{ const c={}; V.forEach(v=>v.sr.forEach(k=>c[k]=(c[k]||0)+1)); const ks=Object.keys(c).filter(k=>SERI[k]).sort((a,b)=>c[b]-c[a]||SERI[a].localeCompare(SERI[b],"tr")); return ks.length?`<div class="chips sc"><span class="muted" style="align-self:center">Seri:</span>${["Hepsi",...ks].map(k=>`<button class="chip" data-vs="${k}" aria-pressed="${VF.sr===k}">${k==="Hepsi"?"Hepsi":esc(SERI[k])+" · "+c[k]}</button>`).join("")}</div>`:""; })()}
   <form class="s" id="vf" style="max-width:460px;margin-bottom:16px"><input id="vfq" type="search" value="${esc(VF.q)}" placeholder="Video başlığında ara" aria-label="Video başlığında ara" style="width:100%"><button>SÜZ</button></form>
   <p class="muted">${list.length} video</p>
   <div class="grid">${list.slice(0,VF.n).map(vcard).join("")}</div>
@@ -272,6 +274,7 @@ function video(id){
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:30px;align-items:start">
    <div style="display:flex;flex-direction:column;gap:12px">
     ${LIVE?`<div style="aspect-ratio:16/9;background:var(--ink)"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}" title="${esc(v.t)}" style="width:100%;height:100%;border:0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`:`<a href="${yt(v.id)}" style="aspect-ratio:16/9;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:var(--paper);text-decoration:none"><span style="width:80px;height:80px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff">▶</span><span class="af" style="font-size:15px">YouTube’da izle</span></a>`}
+    ${v.sl?`<div class="chips" style="margin:0"><button class="chip" data-share="${v.id}">Paylaş ↗</button><span class="muted" style="align-self:center;font-size:14px;word-break:break-all"></span></div>`:""}
     ${v.in.map(p=>`<p style="margin:0;font-size:18px;line-height:1.45">${esc(p)}</p>`).join("")}
    </div>
    <div style="display:flex;flex-direction:column;gap:14px">
@@ -285,7 +288,7 @@ function video(id){
    <div id="s-bib">${bib}</div>
    <div id="s-ev"><div class="sec">VİDEODA ANILAN TARİHLER</div>${ev.length?ev.map(e=>`<div class="row"><span class="af" style="font-size:20px">${e[0]<0?"MÖ "+(-e[0]):e[0]}</span><div>“${esc(e[2])}” <a class="t" href="${yt(v.id,e[1])}">▶ ${mmss(e[1])}</a></div></div>`).join(""):`<p class="muted">Altyazıda tarih anılmıyor ya da altyazı yok.</p>`}<p class="muted">Cümleler videonun altyazısından olduğu gibi alınmıştır.</p></div>
   </div>
-  ${(()=>{ const L=(VDZ[v.id]||[]).map(x=>[x,x.v.find(a=>a[0]===v.id)[1]]).sort((a,b)=>b[1]-a[1]); const row=(t,lab)=>{ const A=L.filter(([x])=>x.t===t); return A.length?`<div class="chips" style="margin:0 0 10px"><span class="muted" style="align-self:center">${lab}:</span>${A.slice(0,24).map(([x,n])=>`<a class="chip" href="#ad-${x.id}" style="text-decoration:none">${esc(x.ad)}${n>1?` · ${n}`:""}</a>`).join("")}${A.length>24?`<span class="muted" style="align-self:center">+${A.length-24}</span>`:""}</div>`:""; }; const kn=v.k.length?`<div class="chips" style="margin:0 0 10px"><span class="muted" style="align-self:center">Konular:</span>${v.k.map(k=>`<a class="chip" href="#konu-${k}" style="text-decoration:none">${esc(KAD(k))}</a>`).join("")}</div>`:""; const kg=(VKG[v.id]||[]).length?`<div class="chips" style="margin:0 0 10px"><span class="muted" style="align-self:center">Konuklar:</span>${VKG[v.id].map(g=>`<a class="chip" href="#konuk-${g.id}" style="text-decoration:none">${esc(g.ad)}</a>`).join("")}</div>`:""; const r=kg+kn+row("P","Kişiler")+row("M","Yerler"); return r?`<div id="s-ad" style="margin-top:30px"><div class="sec">ETİKETLER</div>${r}</div>`:""; })()}
+  ${(()=>{ const L=(VDZ[v.id]||[]).map(x=>[x,x.v.find(a=>a[0]===v.id)[1]]).sort((a,b)=>b[1]-a[1]); const row=(t,lab)=>{ const A=L.filter(([x])=>x.t===t); return A.length?`<div class="chips" style="margin:0 0 10px"><span class="muted" style="align-self:center">${lab}:</span>${A.slice(0,24).map(([x,n])=>`<a class="chip" href="#ad-${x.id}" style="text-decoration:none">${esc(x.ad)}${n>1?` · ${n}`:""}</a>`).join("")}${A.length>24?`<span class="muted" style="align-self:center">+${A.length-24}</span>`:""}</div>`:""; }; const kn=v.k.length?`<div class="chips" style="margin:0 0 10px"><span class="muted" style="align-self:center">Konular:</span>${v.k.map(k=>`<a class="chip" href="#konu-${k}" style="text-decoration:none">${esc(KAD(k))}</a>`).join("")}</div>`:""; const kg=(VKG[v.id]||[]).length?`<div class="chips" style="margin:0 0 10px"><span class="muted" style="align-self:center">Konuklar:</span>${VKG[v.id].map(g=>`<a class="chip" href="#konuk-${g.id}" style="text-decoration:none">${esc(g.ad)}</a>`).join("")}</div>`:""; const sr=v.sr.filter(k=>SERI[k]).length?`<div class="chips" style="margin:0 0 10px"><span class="muted" style="align-self:center">Seri:</span>${v.sr.filter(k=>SERI[k]).map(k=>`<button class="chip" data-vsg="${k}">${esc(SERI[k])}</button>`).join("")}</div>`:""; const r=sr+kg+kn+row("P","Kişiler")+row("M","Yerler"); return r?`<div id="s-ad" style="margin-top:30px"><div class="sec">ETİKETLER</div>${r}</div>`:""; })()}
   <div style="display:flex;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap">${V[i+1]?`<a class="af" href="#${vh(V[i+1].id)}" style="text-decoration:none">← ${esc(V[i+1].t)}</a>`:"<span></span>"}${V[i-1]?`<a class="af" href="#${vh(V[i-1].id)}" style="text-decoration:none;text-align:right">${esc(V[i-1].t)} →</a>`:""}</div>`;
 }
 let KF={q:"",type:"Hepsi",kind:"Hepsi",konu:"Hepsi",sort:"yazar",n:30};
@@ -404,7 +407,7 @@ function konukSayfa(id){
 let DF={P:{q:"",sort:"cok",n:60},M:{q:"",sort:"cok",n:60}};
 const dzEt = e => e.map(x=>`<span class="muted" style="font-size:13px">${x}</span>`).join(" ");
 let DZOK=false;
-function loadDizin(){ fetch("dizin.json").then(r=>r.json()).then(DZj=>{ DZ=DZj; DZ.forEach(x=>{ DZBY[x.id]=x; x.v.forEach(([vid])=>(VDZ[vid]=VDZ[vid]||[]).push(x)); }); DZOK=true; if(V.length&&/^#(sahislar|mekanlar|ad-|video-|ara|$)/.test(location.hash||"#")) rerender(true); }).catch(()=>{ DZOK=true; }); }
+function loadDizin(){ (DZP||fetch("dizin.json").then(r=>r.json())).then(DZj=>{ DZ=DZj; DZ.forEach(x=>{ DZBY[x.id]=x; x.v.forEach(([vid])=>(VDZ[vid]=VDZ[vid]||[]).push(x)); }); DZOK=true; if(V.length&&/^#(sahislar|mekanlar|ad-|video-|ara|$)/.test(location.hash||"#")) rerender(true); }).catch(()=>{ DZOK=true; }); }
 const dzWait = () => `<p class="loading">Dizin yükleniyor…</p>`;
 function dizinListe(T){
   if(!DZOK) return dzWait();
@@ -419,8 +422,12 @@ function dizinListe(T){
   ${L.length?"":`<p class="muted">Bu adla bir kayıt yok. Arama kutusuyla bütün videoların metninde de arayabilirsiniz.</p>`}
   <p class="muted" style="margin-top:18px">Liste altyazılardan çıkarılıp elden geçirildi. Anma sayıları otomatik eşleşmeye dayanır; adaşlar ya da benzer sözcükler yüzünden birkaç anma yanlış kişiye düşmüş olabilir.</p>`;
 }
+const DZX={};
+function dzShard(id){ let h=5381; for(const c of id) h=((h*33)^c.charCodeAt(0))>>>0; const n=String(h%32).padStart(2,"0");
+  fetch(`dz/${n}.json`).then(r=>r.json()).then(o=>{ Object.assign(DZX,o); if(location.hash==="#ad-"+id) rerender(true); }).catch(()=>{ DZX[id]=[]; if(location.hash==="#ad-"+id) rerender(true); }); }
 function dizinAd(id){
   if(!DZOK) return dzWait();
+  if(DZBY[id]&&!DZX[id]){ dzShard(id); return `<p class="loading">Yükleniyor…</p>`; }
   const x=DZBY[id]; if(!x) return `<p class="loading">Kayıt bulunamadı. <a href="#sahislar">Şahıslar</a> · <a href="#mekanlar">Mekânlar</a></p>`;
   const isP=x.t==="P", top=x.v.reduce((a,b)=>a+b[1],0);
   const co={}; x.v.forEach(([vid])=>(VDZ[vid]||[]).forEach(o=>{ if(o!==x) co[o.id]=(co[o.id]||0)+1; }));
@@ -429,7 +436,7 @@ function dizinAd(id){
   return `<p class="muted"><a href="#${isP?"sahislar":"mekanlar"}">${isP?"Şahıslar":"Mekânlar"}</a></p>`+head(esc(x.ad).toLocaleUpperCase("tr"),`${x.v.length} videoda, toplam ${top} kez anılıyor.${x.e.length?` <span class="muted">(${x.e.join(", ")})</span>`:""}`)+`
   ${x.y.length?`<p class="muted" style="margin-top:-6px">Altyazılarda şöyle de geçiyor: ${x.y.map(esc).join(", ")}</p>`:""}
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px;align-items:start">
-   <div><div class="sec">GEÇTİĞİ VİDEOLAR</div>${x.v.map(([vid,n,t,ex])=>{ const v=BYID[vid]; if(!v) return ""; return `<div class="row" style="grid-template-columns:72px minmax(0,1fr)">${t!=null?`<a class="t" href="${yt(vid,t)}">▶ ${mmss(t)}</a>`:`<span class="muted" style="font-size:13px">açıklama</span>`}<div><a href="#${vh(vid)}"><b>${esc(v.t)}</b></a> <span class="muted">· ${fdate(v.d)}${n>1?` · ${n} kez`:""}</span>${ex&&t!=null?`<div style="font-size:16px">“…${esc(ex)}…”</div>`:""}</div></div>`; }).join("")}</div>
+   <div><div class="sec">GEÇTİĞİ VİDEOLAR</div>${x.v.map(([vid,n],j)=>{ const [t,ex]=DZX[id][j]||[null,null]; const v=BYID[vid]; if(!v) return ""; return `<div class="row" style="grid-template-columns:72px minmax(0,1fr)">${t!=null?`<a class="t" href="${yt(vid,t)}">▶ ${mmss(t)}</a>`:`<span class="muted" style="font-size:13px">açıklama</span>`}<div><a href="#${vh(vid)}"><b>${esc(v.t)}</b></a> <span class="muted">· ${fdate(v.d)}${n>1?` · ${n} kez`:""}</span>${ex&&t!=null?`<div style="font-size:16px">“…${esc(ex)}…”</div>`:""}</div></div>`; }).join("")}</div>
    <div>${rel("P").length?`<div class="sec">BİRLİKTE ANILAN KİŞİLER</div><div class="chips">${chipL(rel("P"))}</div>`:""}${rel("M").length?`<div class="sec">BİRLİKTE ANILAN YERLER</div><div class="chips">${chipL(rel("M"))}</div>`:""}
     <p class="muted" style="margin-top:16px">Sayılar, iki kaydın aynı videoda kaç kez birlikte geçtiğidir. Dakikalar ilk anıldığı yerdir; tıklayınca video o saniyeden açılır.</p>
     <p><button class="chip" data-q="${esc(x.ad.replace(/^Hz\. /,""))}">Bütün metinlerde “${esc(x.ad.replace(/^Hz\. /,""))}” ara</button></p></div>
@@ -456,7 +463,7 @@ function ara(){
   const tot=Object.values(R).reduce((a,b)=>a+b.length,0);
   const box=(t,arr)=>`<div class="card" style="margin-bottom:22px"><div style="display:flex;justify-content:space-between;border-bottom:3px solid var(--ink);padding-bottom:4px"><span class="af" style="font-size:18px">${t.toLocaleUpperCase("tr")}</span><span class="af" style="color:var(--red)">${arr.length}</span></div>${arr.slice(0,AF.type===t?400:8).join("")||`<p class="muted">Sonuç yok.</p>`}${arr.length>8&&AF.type!==t?`<button class="chip" data-af="${t}" style="margin-top:8px">Hepsini göster (${arr.length})</button>`:""}</div>`;
   const keys=Object.keys(R).filter(k=>AF.type==="Hepsi"||AF.type===k);
-  return `<p style="font-size:18px">“${esc(q)}” için <b>${tot}</b> sonuç${METIN?"":`<span class="muted" id="mload"> · videoların tam metninde aranıyor…</span>`}. <span class="muted">Yazım farkları (â, î, ı/i, ş/s…) gözetilmez.</span></p>
+  return `<p style="font-size:18px">“${esc(q)}” için <b>${tot}</b> sonuç${METIN&&MPART[0]>=MPART[1]?"":`<span class="muted" id="mload"> · videoların tam metninde aranıyor${MPART[1]?` (${MPART[0]}/${MPART[1]})`:""}…</span>`}. <span class="muted">Yazım farkları (â, î, ı/i, ş/s…) gözetilmez.</span></p>
   <div class="chips">${["Hepsi",...Object.keys(R)].map(t=>`<button class="chip" data-af="${t}" aria-pressed="${AF.type===t}">${t}${t==="Hepsi"?` · ${tot}`:` · ${R[t].length}`}</button>`).join("")}</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:0 26px;align-items:start">${keys.map(k=>box(k,R[k])).join("")}</div>`;
 }
@@ -516,7 +523,7 @@ function hakkinda(){
   </div>
   <div class="sec" style="margin-top:40px">YAZAR</div>
   <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
-   <img src="yazar.png" alt="Mustafa B. Bozkurt" width="120" height="120" style="width:120px;height:120px;border-radius:50%;box-shadow:0 0 0 4px var(--ink)">
+   <img src="yazar.webp" loading="lazy" alt="Mustafa B. Bozkurt" width="120" height="120" style="width:120px;height:120px;border-radius:50%;box-shadow:0 0 0 4px var(--ink)">
    <div><div class="af" style="font-size:clamp(26px,4vw,40px);line-height:1">MUSTAFA B. BOZKURT</div><div style="font-size:19px;font-weight:700;margin-top:6px">Araştırmacı-Yazar, YouTuber</div></div>
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px;align-items:start">
@@ -571,16 +578,22 @@ function route(){
   document.querySelectorAll("#nav a").forEach(a=>{ if(a.getAttribute("href")==="#"+nk) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   $("#hs").style.visibility = key==="giris" ? "hidden" : "";
   const app=$("#app");
+  if(!DETOK&&/^(video|kunye|kronoloji|ara)$/.test(key)){ app.innerHTML=`<p class="loading">Ayrıntılar yükleniyor…</p>`; document.title="Lex Historiae | Arşiv"; return; }
   app.innerHTML = key==="giris"?giris():key==="videolar"?videolar():key==="video"?video(unvh(h)):key==="kunye"?kunye(h.slice(6)):key==="kaynaklar"?kaynaklar():key==="kronoloji"?kronoloji():key==="ara"?ara():key==="hakkinda"?hakkinda():key==="hilalshow"?hilalshow():key==="konular"?konular():key==="konu"?konu(h.slice(5)):key==="sahislar"?dizinListe("P"):key==="mekanlar"?dizinListe("M"):key==="ad"?dizinAd(h.slice(3)):key==="konuklar"?konuklar():key==="konuk"?konukSayfa(h.slice(6)):hazir(key);
   document.title = (key==="giris"?"":(key==="video"?(BYID[unvh(h)]?.t||"Video"):key==="hakkinda"?"Hakkında":key==="hilalshow"?"HilalShow":key==="kunye"?(plain(WBY[h.slice(6)]?.raw||"Künye").slice(0,60)):key==="konu"?KAD(h.slice(5)):key==="ad"?(DZBY[h.slice(3)]?.ad||"Dizin"):key==="konuk"?(KGBY[h.slice(6)]?.ad||"Konuk"):key==="sahislar"?"Şahıslar":key==="mekanlar"?"Mekânlar":key[0].toLocaleUpperCase("tr")+key.slice(1))+" · ")+"Lex Historiae | Arşiv";
 }
+const NEEDDET=/^#(video-|kunye-|kronoloji|ara)/;
+function loadDetay(){ (DETP||fetch("detay.json").then(r=>r.json())).then(T=>{ V.forEach(v=>{ const d=T[v.id]; if(!d) return; v.in=d.in||[]; v.ev.forEach((e,j)=>{ e[2]=d.e[j]; if(v._e[j]) v._e[j].text=d.e[j]; }); v.s.forEach(s=>{ s.m=d.m[s.i]||[]; }); }); DETOK=true; if(NEEDDET.test(location.hash)) rerender(true); }).catch(()=>{ DETOK=true; }); }
 function rerender(keepScroll){ const y=scrollY; route(); if(keepScroll) scrollTo(0,y); }
 function doSearch(q){ Q=q; AF.type="Hepsi"; $("#hq").value=q; if(location.hash==="#ara") rerender(); else location.hash="ara"; loadMetin(); }
 async function loadMetin(){
-  if(METIN) return; const my=++ASEQ;
-  try{ METIN = await getJSON("metin.json", n=>{const el=$("#mload"); if(el) el.textContent=` · videoların tam metni yükleniyor (${Math.round(n/1024)} KB)…`;}); if(location.hash==="#ara") rerender(true); }
-  catch(e){ const el=$("#mload"); if(el) el.textContent=" · tam metin yüklenemedi."; }
+  if(METIN) return; METIN={};
+  let n=16; try{ n=(await (await fetch("metin/say.json")).json()).n; }catch(e){}
+  MPART=[0,n]; let tm=null; const up=()=>{ const el=$("#mload"); if(el) el.textContent=` · videoların tam metninde aranıyor (${MPART[0]}/${MPART[1]})…`; if(location.hash==="#ara"&&!tm) tm=setTimeout(()=>{ tm=null; rerender(true); },400); };
+  let nx=0; const one=async()=>{ while(nx<n){ const k=nx++; try{ const o=await (await fetch(`metin/${String(k).padStart(2,"0")}.json`)).json(); Object.assign(METIN,o); }catch(e){} MPART[0]++; up(); } };
+  await Promise.all([one(),one()]);
 }
+
 addEventListener("hashchange",()=>{ route(); scrollTo(0,0); });
 $("#hs").addEventListener("submit",e=>{e.preventDefault(); doSearch($("#hq").value);});
 document.addEventListener("submit",e=>{
@@ -595,6 +608,10 @@ document.addEventListener("click",e=>{
   if(b.dataset.q){ doSearch(b.dataset.q); }
   else if(b.dataset.kgs){ KGF.sort=b.dataset.kgs; rerender(true); }
   else if(b.dataset.vy){ VF.y=b.dataset.vy; VF.n=24; rerender(true); }
+  else if(b.dataset.vs){ VF.sr=b.dataset.vs; VF.n=24; rerender(true); }
+  else if(b.dataset.vsg){ VF.sr=b.dataset.vsg; VF.y="Hepsi"; VF.q=""; VF.n=24; location.hash="videolar"; }
+  else if(b.dataset.share){ const v=BYID[b.dataset.share]; const url=`https://lexhistoriae.com/v/${v.sl}/`; const ok=()=>{ b.textContent="Bağlantı kopyalandı ✓"; };
+    if(navigator.share) navigator.share({title:v.t,url}).catch(()=>{}); else if(navigator.clipboard) navigator.clipboard.writeText(url).then(ok).catch(()=>{ b.nextElementSibling.textContent=url; }); else b.nextElementSibling.textContent=url; }
   else if(b.id==="vbib"){ VF.bib=!VF.bib; rerender(true); }
   else if(b.id==="vmore"){ VF.n+=24; rerender(true); }
   else if(b.dataset.kt){ KF.type=b.dataset.kt; KF.n=30; rerender(true); }
@@ -613,19 +630,20 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{ if(e.target.id==="ks"){ KF.sort=e.target.value; rerender(true);} if(e.target.id==="kk"){ KF.konu=e.target.value; KF.n=30; rerender(true);} });
 
-Promise.all([getJSON("data.json", n=>{ $("#ld").textContent=`Katalog yükleniyor… ${Math.round(n/1024)} KB`; }), fetch("donem.json").then(r=>r.json()).catch(()=>({})), fetch("hilal.json").then(r=>r.json()).catch(()=>null), fetch("kunye.json").then(r=>r.json()).catch(()=>({})), fetch("konu.json").then(r=>r.json()).catch(()=>({konular:[],v:{}})), fetch("konuk.json").then(r=>r.json()).catch(()=>[])]).then(([d,P,H,KUj,KNj,KGj])=>{ HS=H; KU=KUj; KN=KNj; KG=KGj; KG.forEach(g=>{ KGBY[g.id]=g; g.v.forEach(vid=>(VKG[vid]=VKG[vid]||[]).push(g)); }); loadDizin();
+const H0=location.hash; const DETP=NEEDDET.test(H0)?fetch("detay.json").then(r=>r.json()):null; const DZP=/^#(sahislar|mekanlar|ad-)/.test(H0)?fetch("dizin.json").then(r=>r.json()):null;
+Promise.all([getJSON("data.json", n=>{ $("#ld").textContent=`Katalog yükleniyor… ${Math.round(n/1024)} KB`; }), fetch("donem.json").then(r=>r.json()).catch(()=>({})), fetch("hilal.json").then(r=>r.json()).catch(()=>null), fetch("kunye.json").then(r=>r.json()).catch(()=>({})), fetch("konu.json").then(r=>r.json()).catch(()=>({konular:[],v:{}})), fetch("konuk.json").then(r=>r.json()).catch(()=>[]), fetch("seri.json").then(r=>r.json()).catch(()=>({ad:{}}))]).then(([d,P,H,KUj,KNj,KGj,SRj])=>{ SERI=SRj.ad||{}; HS=H; KU=KUj; KN=KNj; KG=KGj; KG.forEach(g=>{ KGBY[g.id]=g; g.v.forEach(vid=>(VKG[vid]=VKG[vid]||[]).push(g)); }); loadDizin();
   d.forEach(v=>{ if(P[v.id]) v.p=P[v.id]; v.k=KN.v[v.id]||[]; });
-  V=d; V.forEach(v=>{ BYID[v.id]=v;
+  V=d; V.forEach(v=>{ BYID[v.id]=v; v.in=[]; v.sr=v.sr||[]; v.s.forEach((s,j)=>s.i=j);
     v.s=v.s.filter(s=>{ const K=fold(s.raw).replace(/[^a-z0-9]/g,""), r=KU[K]; s.orig=s.raw; s.okey=K; if(!r) return true; if(r.x) return false;
       const t=r.m?KU[r.m]:r; if(r.m) s.okey=r.m; if(t&&t.c){ s.raw=t.c; s.type=t.t; } return true; });
-    v.s.forEach(s=>{ s.v=v; s.y=yearOf(s); s.key=fold(s.raw+" "+v.t); ALLS.push(s); }); v.ev.forEach(e=>ALLE.push({y:e[0],t:e[1],text:e[2],v})); });
+    v.s.forEach(s=>{ s.v=v; s.y=yearOf(s); s.key=fold(s.raw+" "+v.t); ALLS.push(s); }); v._e=v.ev.map(e=>{ const o={y:e[0],t:e[1],text:"",v}; ALLE.push(o); return o; }); });
   ALLS.forEach(s=>{ const k=s.okey; let h=5381; for(const c of k) h=((h*33)^c.charCodeAt(0))>>>0; h=h.toString(36);
     while(WBY[h]&&WBY[h].k!==k) h+="x"; let w=WBY[h]; if(!w){ w=WBY[h]={k,h,raw:s.raw,type:s.type,kind:s.kind,y:s.y,note:s.note,url:s.url,nm:new Set(),uses:[],v:s.v}; WORKS.push(w); }
     if(s.kind==="Kaynakça") w.kind="Kaynakça"; else if(s.kind==="İleri okuma"&&w.kind==="Videoda anılan") w.kind="İleri okuma"; (s.nm||[]).forEach(n=>w.nm.add(n)); w.uses.push(s); s.w=w; });
   WORKS.forEach(w=>{ const kc={}; w.uses.forEach(s=>s.v.k.forEach((k,j)=>kc[k]=(kc[k]||0)+(j?1:2))); w.ks=Object.keys(kc).sort((a,b)=>kc[b]-kc[a]||KIX(a)-KIX(b)); w.k1=w.ks[0]||""; w.key=fold(w.raw+" "+w.uses.map(s=>s.v.t).join(" ")+" "+w.ks.map(KAD).join(" ")); w.mc=w.uses.reduce((a,s)=>a+(s.mc||0),0); });
   $("#tag").textContent=`Videolardaki kaynakların kataloğu · ${V.length} video · ${WORKS.length} eser`;
   $("#upd").textContent=`Son güncelleme: ${fdate(V[0].d)} tarihli videoya kadar.`;
-  route();
+  route(); loadDetay();
 }).catch(()=>{ $("#ld").textContent="Katalog yüklenemedi. Sayfayı yenileyin."; });
 }
 </script>
