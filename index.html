@@ -74,6 +74,18 @@ form.s button{font-family:"Alfa Slab One",Rockwell,serif;border:0;background:var
 }
 @media (max-width:760px){ .chips.sc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;-webkit-overflow-scrolling:touch} .chips.sc::-webkit-scrollbar{display:none} .chips.sc>*{flex:0 0 auto} }
 .secki{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.nerede{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
+@media(max-width:760px){.nerede{grid-template-columns:1fr}}
+.etk{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(20,17,13,.35)}
+.etk-d{text-align:center;color:var(--red);border:2.5px solid var(--red);border-radius:5px;padding:6px 2px 5px;transform:rotate(-3deg);background:rgba(255,255,255,.12)}
+.etk-d b{display:block;font:400 30px/1 "Alfa Slab One",Rockwell,serif;white-space:nowrap}.etk-d b.r{font-size:22px}.etk-d b span{font-size:inherit}
+.etk-d i{display:block;font:700 13px/1.2 "Old Standard TT",serif;letter-spacing:.14em;font-style:normal;margin-top:2px}
+.etk-d small{display:block;font-size:11px;letter-spacing:.1em;color:var(--ink);opacity:.7}
+.etk-m{display:flex;flex-direction:column;gap:3px;min-width:0}
+.etk-t{font:400 12px/1 "Alfa Slab One",Rockwell,serif;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.etk-l{font:400 14px/1 "Alfa Slab One",Rockwell,serif;border:2px solid var(--ink);padding:10px 12px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.etk-l:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:760px){.etk{grid-template-columns:76px minmax(0,1fr);row-gap:8px}.etk-d b.r{font-size:19px}.etk-l{grid-column:2;justify-self:start;padding:8px 10px;margin-top:-4px}}
 .card.sk{display:flex;flex-direction:column;gap:8px;padding:12px}
 .card.sk .skt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 @media(max-width:1200px){.secki{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -230,6 +242,7 @@ function giris(){
     <span class="af" style="font-size:22px;line-height:1.15">${esc(v.t)}</span><span class="muted">${v.ch.length} bölüm · ${v.s.length} künye · ${v.ev.length} tarihli anma</span></a>
   </div>
   ${seckiHTML()}
+  ${neredeHTML()}
   <div class="sec">SİTENİN BÖLÜMLERİ</div>
   <div class="icindekiler">${gates.map(([t,h,c,n])=>`<a href="${h}"><i style="background:${c}"></i><b>${({"VİDEOLAR":"Videolar","KAYNAKLAR":"Kaynaklar","KRONOLOJİ":"Kronoloji","KONULAR":"Konular","ŞAHISLAR":"Şahıslar","MEKÂNLAR":"Mekânlar","KONUKLAR":"Konuklar","HİLALSHOW":"HilalShow","HAKKINDA":"Hakkında"})[t]||t}</b><span class="dots"></span><em>${h==="#kronoloji"?`${ne} tarihli anma`:n}</em></a>`).join("")}</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;align-items:start">
@@ -237,7 +250,20 @@ function giris(){
    <div><div class="sec">ARŞİVDEN BİR AN</div><div style="background:var(--ink);color:var(--card);padding:18px 20px;box-shadow:6px 6px 0 var(--red)"><div class="af" style="font-size:28px;line-height:1.1">${esc(rc[1])}</div><div class="muted" style="margin-top:8px">${esc(rv.t)} · ${mmss(rc[0])}</div><a href="${yt(rv.id,rc[0])}" class="af" style="display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-size:15px;padding:0 14px;background:var(--paper);color:var(--ink);text-decoration:none">▶ O ana git</a><div style="font-size:14px;margin-top:10px;opacity:.75">Her açılışta arşivden rastgele bir bölüm.</div></div></div>
   </div>`;
 }
-let SK=null;
+let SK=null, ET=[];
+function neredeHTML(){
+  const bugun=new Date(Date.now()+3*36e5).toISOString().slice(0,10);
+  const L=(ET||[]).filter(e=>(e.bit||e.t)>=bugun).sort((a,b)=>a.t.localeCompare(b.t)).slice(0,6);
+  if(!L.length) return "";
+  const AY=["OCA","ŞUB","MAR","NİS","MAY","HAZ","TEM","AĞU","EYL","EKİ","KAS","ARA"];
+  const gun=d=>{ const [y,m,g]=d.split("-"); return [+g,AY[+m-1],y]; };
+  const row=e=>{ const [g,a,y]=gun(e.t), b=e.bit&&e.bit!==e.t?gun(e.bit):null;
+    return `<div class="etk"><div class="etk-d"><b class="${b?"r":""}">${g}${b?`<span>–${b[0]}</span>`:""}</b><i>${a}${b&&b[1]!==a?`–${b[1]}`:""}</i><small>${y}</small></div>
+    <div class="etk-m"><span class="etk-t">${esc(e.tur||"")}</span><span class="af" style="font-size:19px;line-height:1.15">${esc(e.ad)}</span><span class="muted" style="font-size:15px">${esc([e.saat,e.yer,e.kurum].filter(Boolean).join(" · "))}</span>${e.not?`<span style="font-size:15px">${esc(e.not)}</span>`:""}</div>
+    ${e.link?`<a class="etk-l" href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.dugme||"Ayrıntı")} ↗</a>`:""}</div>`; };
+  return `<div class="sec" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><span>NEREDEYİZ?</span><span class="muted" style="font:italic 15px 'Old Standard TT',serif">Geziler, seminerler, imza günleri</span></div><div class="nerede">${L.map(row).join("")}</div>`;
+}
+
 function seckiHTML(){
   if(!SK||!SK.hafta||!SK.hafta.length) return "";
   const T0=new Date(SK.bas+"T00:00:00+03:00").getTime(), n=SK.hafta.length, w=Math.floor((Date.now()-T0)/(7*864e5)), H=SK.hafta[((w%n)+n)%n];
@@ -669,7 +695,7 @@ document.addEventListener("click",e=>{
 document.addEventListener("change",e=>{ if(e.target.id==="ks"){ KF.sort=e.target.value; rerender(true);} if(e.target.id==="kk"){ KF.konu=e.target.value; KF.n=30; rerender(true);} });
 
 const H0=location.hash; const DETP=NEEDDET.test(H0)?fetch("detay.json").then(r=>r.json()):null; const DZP=/^#(sahislar|mekanlar|ad-)/.test(H0)?fetch("dizin.json").then(r=>r.json()):null;
-Promise.all([getJSON("data.json", n=>{ $("#ld").textContent=`Katalog yükleniyor… ${Math.round(n/1024)} KB`; }), fetch("donem.json").then(r=>r.json()).catch(()=>({})), fetch("hilal.json").then(r=>r.json()).catch(()=>null), fetch("kunye.json").then(r=>r.json()).catch(()=>({})), fetch("konu.json").then(r=>r.json()).catch(()=>({konular:[],v:{}})), fetch("konuk.json").then(r=>r.json()).catch(()=>[]), fetch("seri.json").then(r=>r.json()).catch(()=>({ad:{}})), fetch("secki.json").then(r=>r.json()).catch(()=>null)]).then(([d,P,H,KUj,KNj,KGj,SRj,SKj])=>{ SERI=SRj.ad||{}; SK=SKj; HS=H; KU=KUj; KN=KNj; KG=KGj; KG.forEach(g=>{ KGBY[g.id]=g; g.v.forEach(vid=>(VKG[vid]=VKG[vid]||[]).push(g)); }); loadDizin();
+Promise.all([getJSON("data.json", n=>{ $("#ld").textContent=`Katalog yükleniyor… ${Math.round(n/1024)} KB`; }), fetch("donem.json").then(r=>r.json()).catch(()=>({})), fetch("hilal.json").then(r=>r.json()).catch(()=>null), fetch("kunye.json").then(r=>r.json()).catch(()=>({})), fetch("konu.json").then(r=>r.json()).catch(()=>({konular:[],v:{}})), fetch("konuk.json").then(r=>r.json()).catch(()=>[]), fetch("seri.json").then(r=>r.json()).catch(()=>({ad:{}})), fetch("secki.json").then(r=>r.json()).catch(()=>null), fetch("etkinlik.json").then(r=>r.json()).catch(()=>[])]).then(([d,P,H,KUj,KNj,KGj,SRj,SKj,ETj])=>{ SERI=SRj.ad||{}; SK=SKj; ET=ETj||[]; HS=H; KU=KUj; KN=KNj; KG=KGj; KG.forEach(g=>{ KGBY[g.id]=g; g.v.forEach(vid=>(VKG[vid]=VKG[vid]||[]).push(g)); }); loadDizin();
   d.forEach(v=>{ if(P[v.id]) v.p=P[v.id]; v.k=KN.v[v.id]||[]; });
   V=d; V.forEach(v=>{ BYID[v.id]=v; v.in=[]; v.sr=v.sr||[]; v.s.forEach((s,j)=>s.i=j);
     v.s=v.s.filter(s=>{ const K=fold(s.raw).replace(/[^a-z0-9]/g,""), r=KU[K]; s.orig=s.raw; s.okey=K; if(!r) return true; if(r.x) return false;
