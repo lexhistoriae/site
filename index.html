@@ -86,6 +86,8 @@ form.s button{font-family:"Alfa Slab One",Rockwell,serif;border:0;background:var
 .etk-l{font:400 14px/1 "Alfa Slab One",Rockwell,serif;border:2px solid var(--ink);padding:10px 12px;text-decoration:none;color:var(--ink);white-space:nowrap}
 .etk-l:hover{background:var(--ink);color:var(--paper)}
 @media(max-width:760px){.etk{grid-template-columns:76px minmax(0,1fr);row-gap:8px}.etk-d b.r{font-size:19px}.etk-l{grid-column:2;justify-self:start;padding:8px 10px;margin-top:-4px}}
+@media(max-width:760px){ .head p{text-align:left!important;max-width:none!important} button.dec{height:36px!important;font-size:12px!important} .kr-dec{gap:4px!important} }
+@media(max-width:760px){ .band::after{content:"";position:absolute;right:0;top:70px;width:44px;height:60px;background:linear-gradient(to right,rgba(0,0,0,0),var(--paper) 75%);pointer-events:none;z-index:3} }
 .card.sk{display:flex;flex-direction:column;gap:8px;padding:12px}
 .card.sk .skt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 @media(max-width:1200px){.secki{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -366,8 +368,8 @@ function kaynaklar(){
   const dec={}; WORKS.forEach(s=>{if(s.y){const d=Math.floor(s.y/10)*10; if(d>=1850) dec[d]=(dec[d]||0)+1;}}); const dk=Object.keys(dec).map(Number).sort((a,b)=>a-b); const mx=Math.max(...Object.values(dec));
   return head("KAYNAKLAR",`Videoların açıklamalarında ve konuşmalarında geçen ${WORKS.length} eser, künyeleri Chicago biçiminde. Bir esere tıklayınca geçtiği bütün videolar ve anıldığı dakikalar açılır.`)+`
   <form class="s" id="kf" style="max-width:560px"><input id="kfq" type="search" value="${esc(KF.q)}" placeholder="Eser, yazar, yayınevi ya da video" aria-label="Künyelerde ara" style="width:100%"><button>SÜZ</button></form>
-  <div class="chips">${types.map(t=>`<button class="chip" data-kt="${t}" aria-pressed="${KF.type===t}">${t} · ${t==="Hepsi"?WORKS.length:WORKS.filter(s=>s.type===t).length}</button>`).join("")}</div>
-  <div class="chips">${["Hepsi","Kaynakça","İleri okuma","Videoda anılan"].map(t=>`<button class="chip" data-kk="${t}" aria-pressed="${KF.kind===t}">${t}</button>`).join("")}
+  <div class="chips sc">${types.map(t=>`<button class="chip" data-kt="${t}" aria-pressed="${KF.type===t}">${t} · ${t==="Hepsi"?WORKS.length:WORKS.filter(s=>s.type===t).length}</button>`).join("")}</div>
+  <div class="chips sc">${["Hepsi","Kaynakça","İleri okuma","Videoda anılan"].map(t=>`<button class="chip" data-kk="${t}" aria-pressed="${KF.kind===t}">${t}</button>`).join("")}
    <label style="display:flex;align-items:center;gap:6px;margin-left:auto">Sırala <select id="ks" style="min-height:40px;border:2px solid var(--ink);background:var(--card)"><option value="yazar"${KF.sort==="yazar"?" selected":""}>Yazara göre</option><option value="yil"${KF.sort==="yil"?" selected":""}>Baskı yılına göre</option><option value="video"${KF.sort==="video"?" selected":""}>Video tarihine göre</option><option value="konu"${KF.sort==="konu"?" selected":""}>Konuya göre</option></select></label></div>
   <div class="chips"><label style="display:flex;align-items:center;gap:6px">Konu <select id="kk" style="min-height:40px;border:2px solid var(--ink);background:var(--card);max-width:100%"><option value="Hepsi">Bütün konular · ${WORKS.length}</option>${KN.konular.filter(k=>WORKS.some(w=>w.ks.includes(k.id))).map(k=>`<option value="${k.id}"${KF.konu===k.id?" selected":""}>${esc(k.ad)} · ${WORKS.filter(w=>w.ks.includes(k.id)).length}</option>`).join("")}</select></label>${KF.konu!=="Hepsi"?`<a href="#konu-${KF.konu}" class="af" style="align-self:center;font-size:14px;text-decoration:none;color:var(--red)">${esc(KAD(KF.konu))} sayfası →</a>`:""}</div>
   <p class="muted">${L.length} eser</p>
@@ -377,7 +379,7 @@ function kaynaklar(){
   <div style="overflow-x:auto"><div style="min-width:560px;display:grid;grid-template-columns:repeat(${dk.length},minmax(0,1fr));gap:5px;align-items:end;height:200px;border-bottom:2px solid var(--ink)">${dk.map(d=>`<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%"><span style="font-size:12px;font-weight:700">${dec[d]}</span><div style="width:100%;height:${dec[d]/mx*150}px;background:${d>=1990?"var(--red)":"var(--ink)"}"></div><span style="font-size:11px">${d}</span></div>`).join("")}</div></div>
   <p class="muted">Künyedeki en geç baskı yılına göre, onar yıllık dilimler (1850 sonrası).</p>`;
 }
-let KR={sel:null,bin:null};
+let KR={sel:null,bin:null,n:12};
 const fy = y => y<0?"MÖ "+(-y).toLocaleString("tr"):String(y);
 const fspan = (a,b) => a===b?fy(a):(a<0&&b<0?`MÖ ${(-a).toLocaleString("tr")}–${(-b).toLocaleString("tr")}`:`${fy(a)}–${fy(b)}`);
 const BINS=[["Tarih öncesi",-1e9,-3001],["MÖ 3000–1000",-3000,-1001],["MÖ 1000–1",-1000,-1],...Array.from({length:21},(_,i)=>[`${i+1}. yy`,i*100+(i?0:1),i*100+99])];
@@ -391,15 +393,17 @@ function mevzu(){
   const bar=v=>{ const a=Math.max(v.p[0],ba), b=Math.min(v.p[1],bb); const l=(a-ba)/W*100, w=Math.max(1.2,(b-a+1)/W*100);
     return `<div style="position:relative;height:12px;background:rgba(20,17,13,.08);margin-top:6px"><div style="position:absolute;left:${l}%;width:${w}%;top:0;bottom:0;background:var(--red)"></div>${v.p[0]<ba?`<span style="position:absolute;left:-2px;top:-5px;font-size:13px;font-weight:700">‹</span>`:""}${v.p[1]>bb?`<span style="position:absolute;right:-2px;top:-5px;font-size:13px;font-weight:700">›</span>`:""}</div>`; };
   const eras=[["ANTİK ÇAĞ","– 476",-1e9,475],["ORTA ÇAĞ","476 – 1453",476,1452],["ERKEN MODERN","1453 – 1789",1453,1788],["UZUN 19. YY","1789 – 1914",1789,1913],["20. VE 21. YY","1914 –",1914,3000]].map(([n,r,a,b])=>[n,r,PV.filter(v=>v.p[0]<=b&&v.p[1]>=a).length]);
-  return `<div class="sec">ÇAĞLARA GÖRE</div>
+  return `<div class="chips sc" style="margin-top:6px"><button class="chip" data-jump="kr-cag">Çağlara göre ↓</button><button class="chip" data-jump="kr-yy">Yüzyıllara göre ↓</button><button class="chip" data-jump="kr-yil">Anılan yıllar ↓</button></div>
+  <div class="sec" id="kr-cag">ÇAĞLARA GÖRE</div>
   <div style="display:flex;gap:4px;border:2px solid var(--ink);flex-wrap:wrap">${eras.map(([n,r,c],i)=>`<div style="flex:${Math.max(c,4)} 1 0;min-width:120px;background:${["#14110d","#b3261e","#8f1f14","#c44a35","#14110d"][i]};color:var(--card);padding:10px 12px"><div class="af" style="font-size:26px;line-height:1">${c}</div><div class="af" style="font-size:14px">${n}</div><div style="font-size:13px">${r}</div></div>`).join("")}</div>
   <p class="muted">Sayı, o çağı anlatan video sayısıdır; birden çok çağa yayılan video her birinde sayılır.</p>
-  <div class="sec">YÜZYILLARA GÖRE VİDEOLAR</div>
+  <div class="sec" id="kr-yy">YÜZYILLARA GÖRE VİDEOLAR</div>
   <div style="overflow-x:auto"><div style="min-width:720px;display:grid;grid-template-columns:repeat(${BINS.length},minmax(0,1fr));gap:3px;align-items:end;height:190px;border-bottom:2px solid var(--ink)">${cnt.map((c,i)=>`<button data-bin="${i}" aria-label="${BINS[i][0]}: ${c.length} video" style="height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;background:none;border:0;padding:0;cursor:pointer"><span style="font-size:12px;font-weight:700">${c.filter(narrow).length||""}</span><span style="width:100%;height:${c.filter(v=>!narrow(v)).length/mx*140}px;background:repeating-linear-gradient(135deg,rgba(20,17,13,.35) 0 2px,transparent 2px 5px);outline:${i===KR.bin?"3px solid var(--ink)":"0"}"></span><span style="width:100%;height:${c.filter(narrow).length/mx*140}px;background:${i===KR.bin?"var(--red)":"var(--ink)"};outline:${i===KR.bin?"3px solid var(--ink)":"0"};margin-top:-3px"></span></button>`).join("")}</div>
   <div style="min-width:720px;display:grid;grid-template-columns:repeat(${BINS.length},minmax(0,1fr));gap:3px;font-size:11px;font-weight:700;text-align:center;margin-top:4px">${BINS.map(b=>`<span style="line-height:1.1">${b[0].replace(" yy","")}</span>`).join("")}</div></div>
   <p class="muted">Dolu kısım o dönemi odağına alan videolar (en çok 300 yıllık dönem; sayı bunlarındır), taralı kısım o dönemden geçen geniş anlatılar. Bir sütuna tıklayın.</p>
   <div class="card" id="kr-v" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="af" style="font-size:30px">${bl.toLocaleUpperCase("tr")}</span><span class="muted">${list.filter(narrow).length} + ${list.filter(v=>!narrow(v)).length} video · ${ba<-1e8?"":fy(ba)+"–"}${fy(bb)}</span></div>
-   ${[["BU DÖNEMİ ANLATAN VİDEOLAR",list.filter(narrow)],["BU DÖNEMDEN GEÇEN GENİŞ ANLATILAR",list.filter(v=>!narrow(v))]].filter(g=>g[1].length).map(([t,L])=>`<div class="af" style="font-size:15px;margin:16px 0 4px">${t} · ${L.length}</div>`+L.map(v=>`<div class="row" style="grid-template-columns:minmax(0,1fr)"><div><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><a class="af" href="#${vh(v.id)}" style="text-decoration:none;font-size:17px;line-height:1.15">${esc(v.t)}</a><span class="af" style="font-size:14px;color:var(--red);white-space:nowrap">${fspan(v.p[0],v.p[1])}</span></div><div class="muted">${esc(v.p[2])}</div>${bar(v)}</div></div>`).join("")).join("")||`<p class="muted">Bu dönemi anlatan video yok.</p>`}
+   ${[["BU DÖNEMİ ANLATAN VİDEOLAR",list.filter(narrow)],["BU DÖNEMDEN GEÇEN GENİŞ ANLATILAR",list.filter(v=>!narrow(v))]].filter(g=>g[1].length).map(([t,L],gi)=>`<div class="af" style="font-size:15px;margin:16px 0 4px">${t} · ${L.length}</div>`+L.slice(0,gi?Math.max(0,KR.n-list.filter(narrow).length):KR.n).map(v=>`<div class="row" style="grid-template-columns:minmax(0,1fr)"><div><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><a class="af" href="#${vh(v.id)}" style="text-decoration:none;font-size:17px;line-height:1.15">${esc(v.t)}</a><span class="af" style="font-size:14px;color:var(--red);white-space:nowrap">${fspan(v.p[0],v.p[1])}</span></div><div class="muted">${esc(v.p[2])}</div>${bar(v)}</div></div>`).join("")).join("")||`<p class="muted">Bu dönemi anlatan video yok.</p>`}
+   ${list.length>KR.n?`<button class="more" id="kmorev">Daha fazla göster (${list.length-KR.n})</button>`:""}
    <p class="muted" style="margin-bottom:0">Çubuk, videonun anlattığı dönemin bu yüzyıla düşen kısmıdır; ‹ › işaretleri dönemin yüzyıl dışına taştığını gösterir. Dar dönemli videolar üstte.</p>
   </div>`;
 }
@@ -409,11 +413,11 @@ function kronoloji(){
   const shade=n=>!n?"transparent":n===1?"#efc4b8":n<=3?"#e08a78":n<=6?"#c44a35":"#8f1f14";
   const minC=Math.floor(Math.min(...ALLE.map(e=>e.y))/100);
   const cents=[]; for(let c=Math.min(minC,0);c<=20;c++){ if(c<0 && ![...Array(10).keys()].some(k=>dec[c*100+k*10])) continue; cents.push(c); }
-  const rows=cents.map(c=>`<div style="display:grid;grid-template-columns:88px repeat(10,minmax(0,1fr));gap:3px;align-items:center"><span class="af" style="font-size:13px;white-space:nowrap">${c<0?`MÖ ${-c}. yy`:`${c+1}. yy`}</span>${[...Array(10).keys()].map(k=>{const y=c*100+k*10, n=(dec[y]||[]).length; return `<button data-dec="${y}" aria-label="${y<0?"MÖ "+(-y):y}’ler, ${n} anma" style="height:24px;border:${y===KR.sel?"3px solid var(--ink)":"1px solid rgba(20,17,13,.28)"};background:${shade(n)};color:${n>3?"#fff":"var(--ink)"};font-size:11px;font-weight:700;padding:0;cursor:${n?"pointer":"default"}">${n||""}</button>`;}).join("")}</div>`).join("");
+  const rows=cents.map(c=>`<div style="display:grid;grid-template-columns:88px repeat(10,minmax(0,1fr));gap:3px;align-items:center"><span class="af" style="font-size:13px;white-space:nowrap">${c<0?`MÖ ${-c}. yy`:`${c+1}. yy`}</span>${[...Array(10).keys()].map(k=>{const y=c*100+k*10, n=(dec[y]||[]).length; return `<button class="dec" data-dec="${y}" aria-label="${y<0?"MÖ "+(-y):y}’ler, ${n} anma" style="height:24px;border:${y===KR.sel?"3px solid var(--ink)":"1px solid rgba(20,17,13,.28)"};background:${shade(n)};color:${n>3?"#fff":"var(--ink)"};font-size:11px;font-weight:700;padding:0;cursor:${n?"pointer":"default"}">${n||""}</button>`;}).join("")}</div>`).join("");
   const _x=[["ANTİK ÇAĞ","– 476",e=>e.y<476],["ORTA ÇAĞ","476 – 1453",e=>e.y>=476&&e.y<1453],["ERKEN MODERN","1453 – 1789",e=>e.y>=1453&&e.y<1789],["UZUN 19. YY","1789 – 1914",e=>e.y>=1789&&e.y<1914],["20. VE 21. YY","1914 –",e=>e.y>=1914]].map(([n,r,f])=>[n,r,ALLE.filter(f).length]);
   const sel=(dec[KR.sel]||[]).sort((a,b)=>a.y-b.y);
   return head("KRONOLOJİ",`Videoların anlattığı dönemler ve videolarda anılan yıllar. ${V.filter(v=>v.p).length} video bir döneme yerleştirildi; ${ALLE.length} tarihli anma.`)+mevzu()+`
-  <div class="sec" style="margin-top:44px">VİDEOLARDA ANILAN YILLAR</div>
+  <div class="sec" id="kr-yil" style="margin-top:44px">VİDEOLARDA ANILAN YILLAR</div>
   <p style="margin:0 0 10px">Altyazılarda tarihiyle geçen her cümle, kendi onyılında. Bir video başka dönemlerden de söz eder; bu harita onları gösterir.</p>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:30px;align-items:start">
    <div style="display:flex;flex-direction:column;gap:3px">
@@ -606,7 +610,7 @@ function hakkinda(){
   <div class="sec">İLETİŞİM</div>
   <p style="font-size:18px;margin:0"><a href="mailto:info@lexhistoriae.com">info@lexhistoriae.com</a> · <a href="https://www.instagram.com/lexhistoriaeig">Instagram @lexhistoriaeig</a> · <a href="https://x.com/lexhistoriae">X @lexhistoriae</a></p>`;
 }
-let HF={tur:"Hepsi",gorus:"Hepsi",prog:"Hepsi"};
+let HF={tur:"Hepsi",gorus:"Hepsi",prog:"Hepsi",n:20};
 const STAMP={"Öneriyor":["#2f6b3a","ÖNERİYOR"],"Şartlı":["#9a6a00","ŞARTLI ÖNERİ"],"Önermiyor":["#b3261e","ÖNERMİYOR"],"Listesinde":["#4a4a6a","LİSTESİNDE"],"Değinildi":["#6b6257","DEĞİNİLDİ"]};
 function hilalshow(){
   if(!HS) return `<p class="loading">Yükleniyor…</p>`;
@@ -617,11 +621,11 @@ function hilalshow(){
   const F=L.filter(x=>(HF.tur==="Hepsi"||x.tur===HF.tur)&&(HF.gorus==="Hepsi"||x.gorus===HF.gorus)&&(HF.prog==="Hepsi"||x.prog===HF.prog));
   const eps=HS.bolumler.map(id=>BYID[id]).filter(Boolean).sort((a,b)=>b.d.localeCompare(a.d));
   return head("HİLALSHOW","Hilâl Bozkurt’la vizyondaki filmler, oyunlar, kitaplar, sergiler ve müzeler (eski adıyla Sıfır Bilgi); bir de kanalın öbür videolarında önerilenler.")+`
-  <div class="chips">${eps.length?`<button class="chip" data-jump="s-hb">Bölümler ↓</button>`:""}${progs.map(g=>`<button class="chip" data-hp="${g}" aria-pressed="${HF.prog===g}">${g==="Hepsi"?"Bütün videolar":g} · ${g==="Hepsi"?L.length:L.filter(x=>x.prog===g).length}</button>`).join("")}</div>
-  <div class="chips">${turs.map(t=>`<button class="chip" data-ht="${t}" aria-pressed="${HF.tur===t}">${t} · ${t==="Hepsi"?L.length:L.filter(x=>x.tur===t).length}</button>`).join("")}</div>
-  <div class="chips">${gs.map(g=>`<button class="chip" data-hg="${g}" aria-pressed="${HF.gorus===g}">${g==="Hepsi"?"Bütün görüşler":g} · ${g==="Hepsi"?L.length:L.filter(x=>x.gorus===g).length}</button>`).join("")}</div>
+  <div class="chips sc">${eps.length?`<button class="chip" data-jump="s-hb">Bölümler ↓</button>`:""}${progs.map(g=>`<button class="chip" data-hp="${g}" aria-pressed="${HF.prog===g}">${g==="Hepsi"?"Bütün videolar":g} · ${g==="Hepsi"?L.length:L.filter(x=>x.prog===g).length}</button>`).join("")}</div>
+  <div class="chips sc">${turs.map(t=>`<button class="chip" data-ht="${t}" aria-pressed="${HF.tur===t}">${t} · ${t==="Hepsi"?L.length:L.filter(x=>x.tur===t).length}</button>`).join("")}</div>
+  <div class="chips sc">${gs.map(g=>`<button class="chip" data-hg="${g}" aria-pressed="${HF.gorus===g}">${g==="Hepsi"?"Bütün görüşler":g} · ${g==="Hepsi"?L.length:L.filter(x=>x.gorus===g).length}</button>`).join("")}</div>
   <p class="muted">${F.length} kayıt</p>
-  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))">${F.map(x=>{ const [c,s]=STAMP[x.gorus]||["#6b6257",x.gorus.toLocaleUpperCase("tr")];
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))">${F.slice(0,HF.n).map(x=>{ const [c,s]=STAMP[x.gorus]||["#6b6257",x.gorus.toLocaleUpperCase("tr")];
     return `<div class="card" style="display:flex;flex-direction:column;gap:8px;position:relative">
      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><span class="af" style="font-size:12px;letter-spacing:.5px">${esc(x.tur.toLocaleUpperCase("tr"))}</span><span class="af" style="font-size:12px;color:${c};border:2px solid ${c};padding:2px 6px;transform:rotate(-4deg);white-space:nowrap">${s}</span></div>
      <div class="af" style="font-size:21px;line-height:1.1">${esc(x.ad)}</div>
@@ -629,6 +633,7 @@ function hilalshow(){
      <p style="margin:0;font-size:16px;line-height:1.4;flex:1">${esc(x.not)}</p>
      <div style="border-top:1px solid rgba(20,17,13,.35);padding-top:6px;display:flex;flex-wrap:wrap;gap:4px 12px">${x.an.map(([id,t])=>`<a class="t" href="${yt(id,t)}" style="white-space:normal">${t==null?"▶ açıklamada":"▶ "+mmss(t)} · ${BYID[id]?(EP.has(id)?fdate(BYID[id].d).replace(/^\d+ /,""):esc(BYID[id].t.replace(/\s*\[[^\]]*\]/g,"").slice(0,48))):""}</a>`).join("")}</div>
     </div>`;}).join("")}</div>
+  ${F.length>HF.n?`<button class="more" id="hmore">Daha fazla göster (${F.length-HF.n})</button>`:""}
   <p class="muted">Görüşler videolarda söylendiği gibi özetlenmiştir; ▶ bağlantısı konuşulan ana gider. Videonun kaynakçasındaki eserler burada değil, Kaynaklar’dadır. Etkinlik tarihleri yayın dönemine aittir.</p>
   <div id="s-hb" style="margin-top:30px"><div class="sec">BÖLÜMLER</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:8px">${eps.map((v,i)=>`<a href="#${vh(v.id)}" class="card" style="text-decoration:none;display:flex;flex-direction:column;gap:4px"><span class="af" style="font-size:13px;color:var(--red)">${/Sıfır Bilgi/.test(v.t)?"SIFIR BİLGİ":/w\. Hilal/.test(v.t)?"SOHBET":"HİLALSHOW"} · ${fdate(v.d).toLocaleUpperCase("tr")}</span><span class="af" style="font-size:18px;line-height:1.15">${esc(v.t.replace(/\s*\[HilalShow\]|\s*\(Sıfır Bilgi\)/,""))}</span><span class="muted">${L.filter(x=>x.an.some(a=>a[0]===v.id)).length} öneri</span></a>`).join("")}</div></div>`;
@@ -649,7 +654,7 @@ function route(){
 const NEEDDET=/^#(video-|kunye-|kronoloji|ara)/;
 function loadDetay(){ (DETP||fetch("detay.json").then(r=>r.json())).then(T=>{ V.forEach(v=>{ const d=T[v.id]; if(!d) return; v.in=d.in||[]; v.ev.forEach((e,j)=>{ e[2]=d.e[j]; if(v._e[j]) v._e[j].text=d.e[j]; }); v.s.forEach(s=>{ s.m=d.m[s.i]||[]; }); }); DETOK=true; if(NEEDDET.test(location.hash)) rerender(true); }).catch(()=>{ DETOK=true; }); }
 function rerender(keepScroll){ const y=scrollY; route(); if(keepScroll) scrollTo(0,y); }
-function doSearch(q){ Q=q; AF.type="Hepsi"; $("#hq").value=q; if(location.hash==="#ara") rerender(); else location.hash="ara"; loadMetin(); }
+function doSearch(q){ NAVCLICK=true; Q=q; AF.type="Hepsi"; $("#hq").value=q; if(location.hash==="#ara") rerender(); else location.hash="ara"; loadMetin(); }
 async function loadMetin(){
   if(METIN) return; METIN={};
   let n=16; try{ n=(await (await fetch("metin/say.json")).json()).n; }catch(e){}
@@ -658,7 +663,11 @@ async function loadMetin(){
   await Promise.all([one(),one()]);
 }
 
-addEventListener("hashchange",()=>{ route(); scrollTo(0,0); });
+const SCR={}; let CUR=location.hash||"#giris", NAVCLICK=false;
+document.addEventListener("click",e=>{ const a=e.target.closest('a[href^="#"]'); if(a) NAVCLICK=true; },true);
+addEventListener("scroll",()=>{ SCR[CUR]=scrollY; },{passive:true});
+addEventListener("hashchange",()=>{ const nh=location.hash||"#giris"; const back=!NAVCLICK; NAVCLICK=false; CUR=nh; route();
+  const y=back?SCR[nh]:0; scrollTo(0,0); if(y){ requestAnimationFrame(()=>scrollTo(0,y)); setTimeout(()=>{ if(Math.abs(scrollY-y)>40) scrollTo(0,y); },350); } });
 $("#hs").addEventListener("submit",e=>{e.preventDefault(); doSearch($("#hq").value);});
 document.addEventListener("submit",e=>{
   const f=e.target;
@@ -673,7 +682,7 @@ document.addEventListener("click",e=>{
   else if(b.dataset.kgs){ KGF.sort=b.dataset.kgs; rerender(true); }
   else if(b.dataset.vy){ VF.y=b.dataset.vy; VF.n=24; rerender(true); }
   else if(b.dataset.vs){ VF.sr=b.dataset.vs; VF.n=24; rerender(true); }
-  else if(b.dataset.vsg){ VF.sr=b.dataset.vsg; VF.y="Hepsi"; VF.q=""; VF.n=24; location.hash="videolar"; }
+  else if(b.dataset.vsg){ VF.sr=b.dataset.vsg; VF.y="Hepsi"; VF.q=""; VF.n=24; NAVCLICK=true; location.hash="videolar"; }
   else if(b.dataset.share){ const v=BYID[b.dataset.share]; const url=`https://lexhistoriae.com/v/${v.sl}/`; const ok=()=>{ b.textContent="Bağlantı kopyalandı ✓"; };
     if(navigator.share) navigator.share({title:v.t,url}).catch(()=>{}); else if(navigator.clipboard) navigator.clipboard.writeText(url).then(ok).catch(()=>{ b.nextElementSibling.textContent=url; }); else b.nextElementSibling.textContent=url; }
   else if(b.id==="vbib"){ VF.bib=!VF.bib; rerender(true); }
@@ -684,10 +693,12 @@ document.addEventListener("click",e=>{
   else if(b.dataset.ds){ const T=location.hash==="#mekanlar"?"M":"P"; DF[T].sort=b.dataset.ds; rerender(true); }
   else if(b.id==="dmore"){ const T=location.hash==="#mekanlar"?"M":"P"; DF[T].n+=60; rerender(true); }
   else if(b.dataset.dec){ const y=+b.dataset.dec; if(ALLE.some(x=>Math.floor(x.y/10)*10===y)){ KR.sel=y; rerender(true); if(innerWidth<900) $("#kr-l").scrollIntoView({behavior:"smooth"}); } }
-  else if(b.dataset.bin){ KR.bin=+b.dataset.bin; rerender(true); if(innerWidth<900) $("#kr-v").scrollIntoView({behavior:"smooth"}); }
-  else if(b.dataset.hp){ HF.prog=b.dataset.hp; rerender(true); }
-  else if(b.dataset.ht){ HF.tur=b.dataset.ht; rerender(true); }
-  else if(b.dataset.hg){ HF.gorus=b.dataset.hg; rerender(true); }
+  else if(b.dataset.bin){ KR.bin=+b.dataset.bin; KR.n=12; rerender(true); if(innerWidth<900) $("#kr-v").scrollIntoView({behavior:"smooth"}); }
+  else if(b.dataset.hp){ HF.prog=b.dataset.hp; HF.n=20; rerender(true); }
+  else if(b.id==="hmore"){ HF.n+=20; rerender(true); }
+  else if(b.id==="kmorev"){ KR.n+=12; rerender(true); }
+  else if(b.dataset.ht){ HF.tur=b.dataset.ht; HF.n=20; rerender(true); }
+  else if(b.dataset.hg){ HF.gorus=b.dataset.hg; HF.n=20; rerender(true); }
   else if(b.dataset.af){ AF.type=b.dataset.af; rerender(true); }
   else if(b.dataset.konuk){ KF.konu=b.dataset.konuk; KF.n=30; location.hash="kaynaklar"; }
   else if(b.dataset.jump){ document.getElementById(b.dataset.jump)?.scrollIntoView({behavior:"smooth"}); }
