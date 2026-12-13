@@ -91,6 +91,31 @@ form.s button{font-family:"Alfa Slab One",Rockwell,serif;border:0;background:var
 a.hsl{display:inline-flex;align-items:center;min-height:40px;padding:4px 10px;border:1.5px solid rgba(20,17,13,.35);text-decoration:none;line-height:1.2}
 a.hsl:hover{border-color:var(--ink)}
 .yzr{display:flex;gap:22px;align-items:center;margin:0 0 30px}
+.raf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;margin:16px 0 34px}
+@media(max-width:1180px){.raf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kt{position:relative;display:flex;flex-direction:column;aspect-ratio:2/3;padding:14px 14px 12px 22px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);text-decoration:none;color:var(--ink);background:var(--card);transition:transform .15s,box-shadow .15s}
+.kt::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:3px;border-left:1px solid currentColor;border-right:1px solid currentColor;opacity:.45}
+.kt:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink)}
+.kt.k1{background:var(--ink);color:var(--card);box-shadow:5px 5px 0 var(--red)}.kt.k1:hover{box-shadow:8px 8px 0 var(--red)}
+.kt.k2{background:var(--red);color:var(--card)}
+.kt-y{font-size:15px;letter-spacing:.06em;opacity:.85}
+.kt-t{font-size:clamp(17px,1.5vw,22px);line-height:1.05;margin-top:auto;overflow-wrap:anywhere}
+.kt-t.uz{font-size:clamp(15px,1.2vw,18px)}
+.kt-s{font-size:14px;font-style:italic;line-height:1.25;margin-top:8px}
+.kt-n{font-size:12px;font-weight:700;letter-spacing:.05em;margin-top:6px;text-transform:uppercase}
+.kt-p{margin-top:auto;padding-top:8px;border-top:1px solid currentColor;font-size:13px;font-weight:700}
+.ys{display:flex;align-items:baseline;gap:12px;margin:0;border-bottom:3px solid var(--ink);padding-bottom:4px}
+.ys .af{font-size:20px}.ys small{font-size:14px;opacity:.75}
+.mk{display:grid;grid-template-columns:78px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid rgba(20,17,13,.25)}
+.mk-y{font-size:30px;line-height:1;color:var(--red)}
+.mk-t{font-weight:700;font-size:18px;line-height:1.3}.mk-v{margin-top:4px;line-height:1.4}
+.dgr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 22px;margin:16px 0 10px;align-items:start}
+.dg{margin:0 0 22px;background:var(--card);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.dg-h{background:var(--ink);color:var(--card);padding:10px 14px 8px;border-bottom:4px double var(--card);font-size:22px;line-height:1.05}
+.dg-h small{display:block;font-family:"Old Standard TT",serif;font-style:italic;font-size:13px;margin-top:3px;opacity:.85}
+.dg-i{display:block;padding:9px 14px;border-top:1px dotted rgba(20,17,13,.4);line-height:1.3}
+.dg-i:first-of-type{border-top:0}.dg-i span:last-child{display:block;margin-top:3px;font-size:13px;font-weight:700;color:var(--red)}
+@media(max-width:760px){.raf{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.kt{padding:10px 10px 10px 18px}.kt-t{font-size:17px}.kt-s{font-size:12.5px}.mk{grid-template-columns:56px minmax(0,1fr);gap:10px}.mk-y{font-size:22px}.mk-t{font-size:16px}}
 .yzr img{width:140px;height:140px;border-radius:50%;box-shadow:0 0 0 5px var(--ink);flex:none}
 .yzr-ad{font-size:clamp(30px,5vw,52px);line-height:1}.yzr-un{font-size:20px;font-weight:700;margin-top:8px}
 @media(max-width:760px){.yzr{gap:16px}.yzr img{width:92px;height:92px;box-shadow:0 0 0 4px var(--ink)}.yzr-ad{font-size:24px}.yzr-un{font-size:16px}}
@@ -545,35 +570,34 @@ function ara(){
 function hakkinda(){
   const nv=V.length, nk=WORKS.length, ne=ALLE.length, nch=V.reduce((a,v)=>a+v.ch.length,0);
   const kitap=[
-   `<a href="https://www.kitapyurdu.com/kitap/milli-irade-millet-ve-demokrasi-uzerine-yeniden-dusunmek/628719.html"><i>Millî İrade: Millet ve Demokrasi Üzerine Yeniden Düşünmek</i></a>. İstanbul: Mavi Gök Yayınları, 2022.`,
-   `<a href="https://www.otuken.com.tr/fakirizm"><i>Fakirizm: Keramet mi? Düzenbazlık mı?</i></a> İstanbul: Ötüken Neşriyat, 2023.`,
-   `(Yay. haz.). <a href="https://www.otuken.com.tr/tahra-beyin-akillara-durgunluk-veren-maceralari"><i>Tahra Bey’in Akıllara Durgunluk Veren Maceraları</i></a>. İstanbul: Ötüken Neşriyat, 2023.`,
-   `<a href="https://otuken.com.tr/kitap/suret-perdesi-706252"><i>Suret Perdesi: Sahne Sanatları ve Dervişler</i></a>. İstanbul: Ötüken Neşriyat, 2024.`,
-   `<a href="https://kronikkitap.com/kitap/dakikalar-icinde-mistisizm/"><i>Dakikalar İçinde Mistisizm: 200 Maddede Mistik Düşünce ve Kavramlar</i></a>. İstanbul: Kronik Kitap, 2025.`,
-   `<a href="https://www.otuken.com.tr/ugursuz-rivayetler-10-kitap"><i>Kafter</i></a>. Uğursuz Rivayetler – Korku Derlem. İstanbul: Ötüken Neşriyat, 2026.`];
+   ["https://www.otuken.com.tr/ugursuz-rivayetler-10-kitap","Kafter","Uğursuz Rivayetler – Korku Derlem","","Ötüken Neşriyat",2026],
+   ["https://kronikkitap.com/kitap/dakikalar-icinde-mistisizm/","Dakikalar İçinde Mistisizm","200 Maddede Mistik Düşünce ve Kavramlar","","Kronik Kitap",2025],
+   ["https://otuken.com.tr/kitap/suret-perdesi-706252","Suret Perdesi","Sahne Sanatları ve Dervişler","","Ötüken Neşriyat",2024],
+   ["https://www.otuken.com.tr/tahra-beyin-akillara-durgunluk-veren-maceralari","Tahra Bey’in Akıllara Durgunluk Veren Maceraları","","Yayına hazırlayan","Ötüken Neşriyat",2023],
+   ["https://www.otuken.com.tr/fakirizm","Fakirizm","Keramet mi? Düzenbazlık mı?","","Ötüken Neşriyat",2023],
+   ["https://www.kitapyurdu.com/kitap/milli-irade-millet-ve-demokrasi-uzerine-yeniden-dusunmek/628719.html","Millî İrade","Millet ve Demokrasi Üzerine Yeniden Düşünmek","","Mavi Gök Yayınları",2022]];
   const makale=[
-   `“Cumhuriyet’in 100 Yıllık Bir Meselesi: Tarikatlar ve Cemaatler.” <i>Türkiye Cumhuriyeti’nin 100. Yılına Armağan III: Birey – Toplum</i>, haz. Berkin Aktan, ss. 151–195. The Sources of Oriental Languages and Literatures, 162. Harvard Üniversitesi, Yakındoğu Dilleri ve Medeniyetleri Bölümü, 2024.`,
-   `“Konya Saylavı Osman Şevki Uludağ’ın Bir Vekil Olarak Portresi.” <i>Osman Şevki Uludağ: Çok Yönlü Bir Cumhuriyet Aydını</i>, ed. Samet Altıntaş, ss. 120–133. Bursa: Bursa Büyükşehir Belediyesi Yayınları, 2025.`,
-   `“‘Kemal Tahir’in Kabadayıları’: Kemal Tahir Romanlarında Yer Alan Gerçek Kabadayı ve Külhanbeyleri.” <i>Kemal Tahir Çalışmaları</i>, c. 1, sy. 1 (2026), ss. 105–134. DOI: <a href="https://doi.org/10.65552/ktc.2026.1.1.006">10.65552/ktc.2026.1.1.006</a>.`];
+   [2026,"“‘Kemal Tahir’in Kabadayıları’: Kemal Tahir Romanlarında Yer Alan Gerçek Kabadayı ve Külhanbeyleri.”",`<i>Kemal Tahir Çalışmaları</i>, c. 1, sy. 1 (2026), ss. 105–134. DOI: <a href="https://doi.org/10.65552/ktc.2026.1.1.006">10.65552/ktc.2026.1.1.006</a>`],
+   [2025,"“Konya Saylavı Osman Şevki Uludağ’ın Bir Vekil Olarak Portresi.”",`<i>Osman Şevki Uludağ: Çok Yönlü Bir Cumhuriyet Aydını</i>, ed. Samet Altıntaş, ss. 120–133. Bursa: Bursa Büyükşehir Belediyesi Yayınları, 2025.`],
+   [2024,"“Cumhuriyet’in 100 Yıllık Bir Meselesi: Tarikatlar ve Cemaatler.”",`<i>Türkiye Cumhuriyeti’nin 100. Yılına Armağan III: Birey – Toplum</i>, haz. Berkin Aktan, ss. 151–195. The Sources of Oriental Languages and Literatures, 162. Harvard Üniversitesi, Yakındoğu Dilleri ve Medeniyetleri Bölümü, 2024.`]];
   const dergi=[
-   ["Aktüel Tarih",[
-    `“Bin Yıllık Devse Geleneğini Yok Eden İttifak.” sy. 7 (2023), ss. 172–178.`,
-    `“Yeşaya Kitabı ve Mesih Beklentisi.” sy. 8 (2024), ss. 54–59.`,
-    `“‘Kedi Sevmek İmandandır’: Kedilerin Kültürel Yolculuğu.” sy. 9 (2024), ss. 186–194.`,
-    `“Ordu Şeyhinin Arkeolog Torunu: Seniha Moralı.” sy. 10 (2024), ss. 120–127.`,
-    `“‘Ateş ve Şenlik’: Haçlı Seferleri’nin Miras Bıraktığı Kültürel Savaş.” sy. 11 (2024), ss. 96–105.`,
-    `“Mevlânâ ve Türklük.” sy. 12 (2025), ss. 42–47.`,
-    `“Hac Yolunu Renklendiren Surre ve Mahmil Geleneği.” sy. 14 (Temmuz 2025), ss. 48–56.`]],
-   ["#Tarih",[
-    `“Anton Mesmer ve Mesmerizm: Fransız Sarayına Kadar Uzanan Bir ‘Sahte-Bilim’.” 2025.`,
-    `“İstanbul’un Ejderhaları.” 2025.`,
-    `“İstanbullu Platon: Gemistos Plethon ve Rönesans İtalyası’nda Bizanslılar.” 2025.`]],
-   ["Sabah Ülkesi: Üç Aylık Kültür-Sanat ve Felsefe Dergisi",[`“Çocukluk: Keşif mi İcat mı?” 2025.`]],
-   [".tr Kültür-Sanat-Edebiyat Dergisi",[
-    `“İstanbul’un Taşları ve Tılsımları.” 2025.`,
-    `“Her Yol İstanbul’a Çıkar: Mil Yahut Milyon Taşı.” 2025.`,
-    `“2504 Yıllık Bir Eser: Yılanlı Sütun.” 2026.`]]];
-  const li = s => `<div class="row" style="grid-template-columns:minmax(0,1fr);line-height:1.4"><div>${s}</div></div>`;
+   ["Aktüel Tarih","",[
+    ["“Bin Yıllık Devse Geleneğini Yok Eden İttifak.”","sy. 7 · 2023 · ss. 172–178"],
+    ["“Yeşaya Kitabı ve Mesih Beklentisi.”","sy. 8 · 2024 · ss. 54–59"],
+    ["“‘Kedi Sevmek İmandandır’: Kedilerin Kültürel Yolculuğu.”","sy. 9 · 2024 · ss. 186–194"],
+    ["“Ordu Şeyhinin Arkeolog Torunu: Seniha Moralı.”","sy. 10 · 2024 · ss. 120–127"],
+    ["“‘Ateş ve Şenlik’: Haçlı Seferleri’nin Miras Bıraktığı Kültürel Savaş.”","sy. 11 · 2024 · ss. 96–105"],
+    ["“Mevlânâ ve Türklük.”","sy. 12 · 2025 · ss. 42–47"],
+    ["“Hac Yolunu Renklendiren Surre ve Mahmil Geleneği.”","sy. 14 · Temmuz 2025 · ss. 48–56"]]],
+   ["#Tarih","",[
+    ["“Anton Mesmer ve Mesmerizm: Fransız Sarayına Kadar Uzanan Bir ‘Sahte-Bilim’.”","2025"],
+    ["“İstanbul’un Ejderhaları.”","2025"],
+    ["“İstanbullu Platon: Gemistos Plethon ve Rönesans İtalyası’nda Bizanslılar.”","2025"]]],
+   [".tr","Kültür-Sanat-Edebiyat Dergisi",[
+    ["“İstanbul’un Taşları ve Tılsımları.”","2025"],
+    ["“Her Yol İstanbul’a Çıkar: Mil Yahut Milyon Taşı.”","2025"],
+    ["“2504 Yıllık Bir Eser: Yılanlı Sütun.”","2026"]]],
+   ["Sabah Ülkesi","Üç Aylık Kültür-Sanat ve Felsefe Dergisi",[["“Çocukluk: Keşif mi İcat mı?”","2025"]]]];
   const seri=[["Heretikler","İlginç dinî topluluklar, inançlar ve mezhepler."],["Dedikodu Saati","Saray dedikoduları ve tarihin sıra dışı şahsiyetleri."],["Bi’ Tavsiye","Bir kitap üzerinden tarihî ve kültürel meselelerin incelenmesi."],["El-Cevap","Güncel meselelerden hareketle tarihî sorulara cevaplar."]];
   const dbtn=(href,t)=>`<a href="${href}" class="af" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:15px;align-self:flex-start">${t}</a>`;
   return head("HAKKINDA","Kanal, podcast, yazar ve bu katalog.")+`
@@ -600,12 +624,13 @@ function hakkinda(){
    </div>
   </div>
   <div class="sec" style="margin-top:40px">YAYINLAR</div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px;align-items:start">
-   <div><div class="af" style="font-size:18px;border-bottom:3px solid var(--ink);padding-bottom:4px">KİTAPLAR</div>${kitap.map(li).join("")}</div>
-   <div><div class="af" style="font-size:18px;border-bottom:3px solid var(--ink);padding-bottom:4px">AKADEMİK MAKALELER VE KİTAP BÖLÜMLERİ</div>${makale.map(li).join("")}</div>
-   <div><div class="af" style="font-size:18px;border-bottom:3px solid var(--ink);padding-bottom:4px">DERGİ YAZILARI</div>${dergi.map(([d,ls])=>`<div style="font-weight:700;font-style:italic;margin:12px 0 2px">${d}</div>${ls.map(li).join("")}`).join("")}</div>
-  </div>
-  <p style="font-size:18px">Makalelerin tam metinlerine <a href="https://independent.academia.edu/mustafabbozkurt">Academia.edu</a> üzerinden ulaşabilirsiniz.</p>
+  <div class="ys"><span class="af">KİTAPLAR</span><small>${kitap.length} kitap</small></div>
+  <div class="raf">${kitap.map(([u,t,st,n,y,yil],i)=>`<a class="kt k${i%3}" href="${u}"><span class="af kt-y">${yil}</span><span class="af kt-t${t.length>30?" uz":""}">${t}</span>${st?`<span class="kt-s">${st}</span>`:""}${n?`<span class="kt-n">${n}</span>`:""}<span class="kt-p">${y}</span></a>`).join("")}</div>
+  <div class="ys"><span class="af">AKADEMİK MAKALELER VE KİTAP BÖLÜMLERİ</span></div>
+  <div style="margin-bottom:34px">${makale.map(([y,t,v])=>`<div class="mk"><div class="af mk-y">${y}</div><div><div class="mk-t">${t}</div><div class="mk-v">${v}</div></div></div>`).join("")}</div>
+  <div class="ys"><span class="af">DERGİ YAZILARI</span><small>${dergi.reduce((a,d)=>a+d[2].length,0)} yazı</small></div>
+  <div class="dgr">${[[0],[1,3],[2]].map(g=>`<div>${g.map(i=>dergi[i]).map(([d,alt,ls])=>`<div class="dg"><div class="af dg-h">${d.toLocaleUpperCase("tr")}${alt?`<small>${alt}</small>`:""}</div>${ls.map(([t,k])=>`<div class="dg-i"><span>${t}</span><span>${k}</span></div>`).join("")}</div>`).join("")}</div>`).join("")}</div>
+  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px">${dbtn("https://independent.academia.edu/mustafabbozkurt","Makalelerin tam metinleri · Academia.edu →")}</div>
   <div class="sec">BU KATALOG</div>
   <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:10px 0;margin-bottom:18px">${[[nv,"video"],[nk,"eser"],[nch,"bölüm"],[ne,"tarihli anma"]].map(([n,l])=>`<div><div class="af" style="font-size:clamp(24px,4vw,40px);color:var(--red);line-height:1">${n}</div><div style="font-size:14px">${l}</div></div>`).join("")}</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px">
