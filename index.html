@@ -31,10 +31,12 @@ button,input,select{font:inherit;color:inherit}
 
 <style>
 .band{background:var(--ink);color:var(--paper);position:relative}
-.band .wrap{height:150px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding-left:max(236px,calc(4vw + 190px))}
+.band .wrap{--pl:max(236px,calc(4vw + 190px));--pr:max(16px,4vw);height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding-left:var(--pl);padding-right:var(--pr)}
+.band .home{transform:translateX(calc((var(--pr) - var(--pl)) / 2))}
+@media(min-width:1340px){.band nav.main{transform:translateX(calc((var(--pr) - var(--pl)) / 2))}}
 .mask{position:absolute;left:max(48px,4vw);top:24px;width:168px;height:168px;border-radius:50%;box-shadow:0 0 0 6px var(--paper);z-index:2}
 .logo{height:70px;width:auto;display:block}
-nav.main{display:flex;flex-wrap:wrap;gap:2px 4px;justify-content:flex-start;margin-left:-8px}
+nav.main{display:flex;flex-wrap:wrap;gap:2px 4px;justify-content:center}
 nav.main a{font-family:"Alfa Slab One",Rockwell,serif;font-size:15px;padding:8px 8px;text-decoration:none;color:var(--paper)}
 nav.main a[aria-current=page]{background:var(--paper);color:var(--ink)}
 nav.main a.soon{opacity:.4;pointer-events:none;cursor:default}
@@ -47,7 +49,7 @@ form.s{display:flex;border:2px solid var(--ink);background:var(--card)}
 form.s input{width:240px;font-size:17px;padding:8px 10px;border:0;background:transparent;min-height:44px}
 form.s button{font-family:"Alfa Slab One",Rockwell,serif;border:0;background:var(--ink);color:var(--paper);padding:0 14px;cursor:pointer;min-height:44px}
 @media(max-width:760px){
- .band .wrap{height:64px;padding-left:72px;flex-direction:row;align-items:center;justify-content:space-between;padding-block:0}
+ .band .wrap{--pl:72px;--pr:16px;height:64px;flex-direction:row;align-items:center;justify-content:center;padding-block:0}
  .mask{width:46px;height:46px;top:9px;left:14px;box-shadow:0 0 0 3px var(--paper)}
  .logo{height:30px}
  nav.main{margin-left:0;position:absolute;top:70px;left:0;right:0;flex-wrap:nowrap;overflow-x:auto;background:var(--paper);border-bottom:2px solid var(--ink);padding:4px 8px;justify-content:flex-start;scrollbar-width:none}
@@ -63,7 +65,7 @@ form.s button{font-family:"Alfa Slab One",Rockwell,serif;border:0;background:var
  <div class="band">
   <img class="mask" src="maskot.png" alt="Lex Historiae maskotu" width="168" height="168">
   <div class="wrap">
-   <a href="#giris" aria-label="Ana sayfa"><img class="logo" src="logo.png" alt="Lex Historiae" width="241" height="70"></a>
+   <a class="home" href="#giris" aria-label="Ana sayfa"><img class="logo" src="logo.png" alt="Lex Historiae" width="241" height="70"></a>
    <nav class="main" id="nav">
     <a href="#videolar">Videolar</a><a href="#kaynaklar">Kaynaklar</a><a href="#kronoloji">Kronoloji</a><a href="#konular" class="soon" aria-disabled="true" title="Yakında">Konular</a><a href="#sahislar" class="soon" aria-disabled="true" title="Yakında">Şahıslar</a><a href="#mekanlar" class="soon" aria-disabled="true" title="Yakında">Mekânlar</a><a href="#konuklar" class="soon" aria-disabled="true" title="Yakında">Konuklar</a><a href="#hilalshow">HilalShow</a><a href="#hakkinda">Hakkında</a>
    </nav>
