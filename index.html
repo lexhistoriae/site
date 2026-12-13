@@ -257,7 +257,6 @@ function video(id){
   return `<p class="muted"><a href="#videolar">Videolar</a> › ${fdate(v.d)}</p>
   <h1 class="af" style="margin:0 0 ${v.p?"8px":"18px"};font-size:clamp(30px,4.6vw,54px);line-height:1.02">${esc(v.t)}</h1>
   ${v.k.length?`<div class="chips" style="margin:0 0 10px">${v.k.map(k=>`<a class="chip" href="#konu-${k}" style="text-decoration:none">${esc(KAD(k))}</a>`).join("")}</div>`:""}
-  ${(()=>{ const L=(VDZ[v.id]||[]).map(x=>[x,x.v.find(a=>a[0]===v.id)[1]]).sort((a,b)=>b[1]-a[1]); const row=(t,lab)=>{ const A=L.filter(([x])=>x.t===t); return A.length?`<div class="chips" style="margin:0 0 8px"><span class="muted" style="align-self:center">${lab}:</span>${A.slice(0,18).map(([x,n])=>`<a class="chip" href="#ad-${x.id}" style="text-decoration:none">${esc(x.ad)}${n>1?` · ${n}`:""}</a>`).join("")}${A.length>18?`<span class="muted" style="align-self:center">+${A.length-18}</span>`:""}</div>`:""; }; return row("P","Anılan kişiler")+row("M","Anılan yerler"); })()}
   ${v.p?`<p style="margin:0 0 18px"><a href="#kronoloji" class="af" style="font-size:15px;color:var(--red);text-decoration:none">DÖNEM · ${fspan(v.p[0],v.p[1])}</a> <span class="muted">${esc(v.p[2])}</span></p>`:""}
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:30px;align-items:start">
    <div style="display:flex;flex-direction:column;gap:12px">
@@ -266,7 +265,7 @@ function video(id){
    </div>
    <div style="display:flex;flex-direction:column;gap:14px">
     <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:8px 0">${[[v.ch.length,"bölüm"],[v.s.length,"künye"],[v.ev.length,"tarihli anma"]].map(([n,l])=>`<div><div class="af" style="font-size:30px;color:var(--red);line-height:1">${n}</div><div style="font-size:14px">${l}</div></div>`).join("")}</div>
-    <div class="chips">${[["Bölümler","s-ch"],["Kaynakça","s-bib"],["Tarihler","s-ev"]].map(([t,a])=>`<button class="chip" data-jump="${a}">${t}</button>`).join("")}</div>
+    <div class="chips">${[["Bölümler","s-ch"],["Kaynakça","s-bib"],["Tarihler","s-ev"],...((VDZ[v.id]||[]).length?[["Kişiler ve yerler","s-ad"]]:[])].map(([t,a])=>`<button class="chip" data-jump="${a}">${t}</button>`).join("")}</div>
     <div class="sec" id="s-ch" style="margin-top:6px">BÖLÜMLER</div>
     ${v.ch.length?v.ch.map(c=>`<a class="row" style="grid-template-columns:64px minmax(0,1fr);text-decoration:none;min-height:40px" href="${yt(v.id,c[0])}"><span class="t">${mmss(c[0])}</span><span>${esc(c[1])}</span></a>`).join(""):`<p class="muted">Açıklamada bölüm listesi yok.</p>`}
    </div>
@@ -275,6 +274,7 @@ function video(id){
    <div id="s-bib">${bib}</div>
    <div id="s-ev"><div class="sec">VİDEODA ANILAN TARİHLER</div>${ev.length?ev.map(e=>`<div class="row"><span class="af" style="font-size:20px">${e[0]<0?"MÖ "+(-e[0]):e[0]}</span><div>“${esc(e[2])}” <a class="t" href="${yt(v.id,e[1])}">▶ ${mmss(e[1])}</a></div></div>`).join(""):`<p class="muted">Altyazıda tarih anılmıyor ya da altyazı yok.</p>`}<p class="muted">Cümleler videonun altyazısından olduğu gibi alınmıştır.</p></div>
   </div>
+  ${(()=>{ const L=(VDZ[v.id]||[]).map(x=>[x,x.v.find(a=>a[0]===v.id)[1]]).sort((a,b)=>b[1]-a[1]); const row=(t,lab)=>{ const A=L.filter(([x])=>x.t===t); return A.length?`<div class="chips" style="margin:0 0 10px"><span class="muted" style="align-self:center">${lab}:</span>${A.slice(0,24).map(([x,n])=>`<a class="chip" href="#ad-${x.id}" style="text-decoration:none">${esc(x.ad)}${n>1?` · ${n}`:""}</a>`).join("")}${A.length>24?`<span class="muted" style="align-self:center">+${A.length-24}</span>`:""}</div>`:""; }; const r=row("P","Kişiler")+row("M","Yerler"); return r?`<div id="s-ad" style="margin-top:30px"><div class="sec">VİDEODA ANILAN KİŞİLER VE YERLER</div>${r}</div>`:""; })()}
   <div style="display:flex;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap">${V[i+1]?`<a class="af" href="#${vh(V[i+1].id)}" style="text-decoration:none">← ${esc(V[i+1].t)}</a>`:"<span></span>"}${V[i-1]?`<a class="af" href="#${vh(V[i-1].id)}" style="text-decoration:none;text-align:right">${esc(V[i-1].t)} →</a>`:""}</div>`;
 }
 let KF={q:"",type:"Hepsi",kind:"Hepsi",konu:"Hepsi",sort:"yazar",n:30};
