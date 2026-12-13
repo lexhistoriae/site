@@ -544,10 +544,9 @@ function hilalshow(){
   const progs=["Hepsi","HilalShow ve Sıfır Bilgi","Diğer videolar"];
   const turs=["Hepsi",...new Set(L.map(x=>x.tur))], gs=["Hepsi",...Object.keys(STAMP).filter(g=>L.some(x=>x.gorus===g))];
   const F=L.filter(x=>(HF.tur==="Hepsi"||x.tur===HF.tur)&&(HF.gorus==="Hepsi"||x.gorus===HF.gorus)&&(HF.prog==="Hepsi"||x.prog===HF.prog));
-  const eps=HS.bolumler.map(id=>BYID[id]).filter(Boolean);
+  const eps=HS.bolumler.map(id=>BYID[id]).filter(Boolean).sort((a,b)=>b.d.localeCompare(a.d));
   return head("HİLALSHOW","Hilâl Bozkurt’la vizyondaki filmler, oyunlar, kitaplar, sergiler ve müzeler (eski adıyla Sıfır Bilgi); bir de kanalın öbür videolarında önerilenler.")+`
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:8px">${eps.map((v,i)=>`<a href="#${vh(v.id)}" class="card" style="text-decoration:none;display:flex;flex-direction:column;gap:4px"><span class="af" style="font-size:13px;color:var(--red)">${/Sıfır Bilgi/.test(v.t)?"SIFIR BİLGİ":/w\. Hilal/.test(v.t)?"SOHBET":"HİLALSHOW"} · ${fdate(v.d).toLocaleUpperCase("tr")}</span><span class="af" style="font-size:18px;line-height:1.15">${esc(v.t.replace(/\s*\[HilalShow\]|\s*\(Sıfır Bilgi\)/,""))}</span><span class="muted">${L.filter(x=>x.an.some(a=>a[0]===v.id)).length} öneri</span></a>`).join("")}</div>
-  <div class="chips">${progs.map(g=>`<button class="chip" data-hp="${g}" aria-pressed="${HF.prog===g}">${g==="Hepsi"?"Bütün videolar":g} · ${g==="Hepsi"?L.length:L.filter(x=>x.prog===g).length}</button>`).join("")}</div>
+  <div class="chips">${eps.length?`<button class="chip" data-jump="s-hb">Bölümler ↓</button>`:""}${progs.map(g=>`<button class="chip" data-hp="${g}" aria-pressed="${HF.prog===g}">${g==="Hepsi"?"Bütün videolar":g} · ${g==="Hepsi"?L.length:L.filter(x=>x.prog===g).length}</button>`).join("")}</div>
   <div class="chips">${turs.map(t=>`<button class="chip" data-ht="${t}" aria-pressed="${HF.tur===t}">${t} · ${t==="Hepsi"?L.length:L.filter(x=>x.tur===t).length}</button>`).join("")}</div>
   <div class="chips">${gs.map(g=>`<button class="chip" data-hg="${g}" aria-pressed="${HF.gorus===g}">${g==="Hepsi"?"Bütün görüşler":g} · ${g==="Hepsi"?L.length:L.filter(x=>x.gorus===g).length}</button>`).join("")}</div>
   <p class="muted">${F.length} kayıt</p>
@@ -559,7 +558,9 @@ function hilalshow(){
      <p style="margin:0;font-size:16px;line-height:1.4;flex:1">${esc(x.not)}</p>
      <div style="border-top:1px solid rgba(20,17,13,.35);padding-top:6px;display:flex;flex-wrap:wrap;gap:4px 12px">${x.an.map(([id,t])=>`<a class="t" href="${yt(id,t)}" style="white-space:normal">${t==null?"▶ açıklamada":"▶ "+mmss(t)} · ${BYID[id]?(EP.has(id)?fdate(BYID[id].d).replace(/^\d+ /,""):esc(BYID[id].t.replace(/\s*\[[^\]]*\]/g,"").slice(0,48))):""}</a>`).join("")}</div>
     </div>`;}).join("")}</div>
-  <p class="muted">Görüşler videolarda söylendiği gibi özetlenmiştir; ▶ bağlantısı konuşulan ana gider. Videonun kaynakçasındaki eserler burada değil, Kaynaklar’dadır. Etkinlik tarihleri yayın dönemine aittir.</p>`;
+  <p class="muted">Görüşler videolarda söylendiği gibi özetlenmiştir; ▶ bağlantısı konuşulan ana gider. Videonun kaynakçasındaki eserler burada değil, Kaynaklar’dadır. Etkinlik tarihleri yayın dönemine aittir.</p>
+  <div id="s-hb" style="margin-top:30px"><div class="sec">BÖLÜMLER</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:8px">${eps.map((v,i)=>`<a href="#${vh(v.id)}" class="card" style="text-decoration:none;display:flex;flex-direction:column;gap:4px"><span class="af" style="font-size:13px;color:var(--red)">${/Sıfır Bilgi/.test(v.t)?"SIFIR BİLGİ":/w\. Hilal/.test(v.t)?"SOHBET":"HİLALSHOW"} · ${fdate(v.d).toLocaleUpperCase("tr")}</span><span class="af" style="font-size:18px;line-height:1.15">${esc(v.t.replace(/\s*\[HilalShow\]|\s*\(Sıfır Bilgi\)/,""))}</span><span class="muted">${L.filter(x=>x.an.some(a=>a[0]===v.id)).length} öneri</span></a>`).join("")}</div></div>`;
 }
 /* ---------- yönlendirme ---------- */
 function route(){
