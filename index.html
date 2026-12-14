@@ -366,6 +366,97 @@ footer ul{list-style:none;margin:0;padding:0;font-size:16px;line-height:1.55}
 <div class="wrap telif">© 2021–<span id="telif-yil">2026</span> Mustafa B. Bozkurt · Lex Historiae’nin resmî sitesi. Alıntılar ve künyeler kaynaklarına aittir.</div>
 </footer>
 
+<!-- ===== DEFTERİM (kişisel alan, yalnızca tarayıcıda saklanır) ===== -->
+<style>
+:root{--dfic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 2.5h12.5a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H5z' fill='none' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M8 2.5v19' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M11.5 2.5h4v7l-2-1.6-2 1.6z' fill='%23000'/%3E%3C/svg%3E");--dfbm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 18'%3E%3Cpath d='M1.5 1.5h11v15l-5.5-4-5.5 4z' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");--dfbf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 18'%3E%3Cpath d='M1.5 1.5h11v15l-5.5-4-5.5 4z' fill='%23000' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");--dfbp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 18'%3E%3Cpath d='M1.5 1.5h11v15l-5.5-4-5.5 4z' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M7 4.6v6M4 7.6h6' stroke='%23000' stroke-width='1.8'/%3E%3C/svg%3E")}
+/* köşe düğmesi */
+#dfb{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;width:56px;height:56px;border-radius:50%;border:0;background:var(--ink);color:#f7ecd0;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px var(--paper),0 6px 18px rgba(20,17,13,.35);transition:transform .25s,opacity .25s}
+#dfb:hover{transform:scale(1.06)}
+#dfb.bos{opacity:.7}
+#dfb.gizli{transform:translateY(110px)}
+#dfb .ic{width:26px;height:26px;background:currentColor;-webkit-mask:var(--dfic) center/contain no-repeat;mask:var(--dfic) center/contain no-repeat}
+#dfb b{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:11px;background:var(--red);color:#fff;font:400 12px/22px "Alfa Slab One",Rockwell,serif;text-align:center;box-shadow:0 0 0 2px var(--paper)}
+#dfipucu{position:fixed;right:max(88px,calc(env(safe-area-inset-right) + 88px));bottom:calc(28px + env(safe-area-inset-bottom));z-index:60;max-width:240px;background:var(--card);border:2px solid var(--ink);padding:9px 32px 9px 12px;font-size:14.5px;line-height:1.35;box-shadow:4px 4px 0 var(--ink)}
+#dfipucu b{font-family:"Alfa Slab One",Rockwell,serif;font-weight:400}
+#dfipucu button{position:absolute;top:3px;right:5px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--ink)}
+/* panel */
+#dfort{position:fixed;inset:0;background:rgba(20,17,13,.45);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
+#dfort.ac{opacity:1;pointer-events:auto}
+#dfp{position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);z-index:71;background:var(--card);border-left:3px solid var(--ink);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .28s ease;color:var(--ink)}
+#dfp.ac{transform:none}
+#dfp .dfh{position:relative;background:var(--ink);color:#f7ecd0;display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:6px solid var(--red)}
+#dfp .dfh h2{margin:0;font:400 22px/1 "Alfa Slab One",Rockwell,serif;flex:1;letter-spacing:.02em}
+#dfp .dfh .ic{width:24px;height:24px;background:currentColor;-webkit-mask:var(--dfic) center/contain no-repeat;mask:var(--dfic) center/contain no-repeat}
+#dfp .dfh button{border:0;background:none;color:#f7ecd0;font-size:28px;line-height:1;cursor:pointer;padding:0 4px}
+#dfp .tut{display:none;position:absolute;top:7px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:#f7ecd0;opacity:.55}
+#dfp .vk{margin:14px 16px 6px;max-width:none;grid-template-columns:repeat(3,minmax(0,1fr))}
+#dfp .vk a{padding:7px 8px;cursor:pointer}
+#dfp .vk a b{font-size:14px}#dfp .vk a span{font-size:12px}
+#dfp .dfg{flex:1;overflow-y:auto;padding:4px 16px 16px}
+#dfp .grp{font:400 12px/1 "Alfa Slab One",Rockwell,serif;letter-spacing:.06em;color:var(--red);margin:16px 0 4px}
+#dfp .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;padding:9px 0;border-bottom:1px solid rgba(20,17,13,.25)}
+#dfp .it>div>a{text-decoration:none;line-height:1.3;font-size:15.5px}
+#dfp .it small{display:block;color:#6b5f4c;font-size:12.5px;margin-top:2px}
+#dfp .it .sil{border:0;background:none;cursor:pointer;font-size:18px;color:#6b5f4c;padding:0 2px;line-height:1}
+#dfp .it .sil:hover{color:var(--red)}
+#dfp .nt{font-size:14.5px;line-height:1.4;margin-top:4px;white-space:pre-wrap;border-left:3px solid var(--red);padding-left:8px}
+#dfp .nt a{color:var(--red);font-weight:700;text-decoration:none}
+#dfp .bos{color:#6b5f4c;font-size:15px;line-height:1.45;padding:18px 4px}
+#dfp .dfa{border-top:2px solid var(--ink);padding:10px 16px calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#dfp .dfa button{font:700 13.5px/1.2 "Old Standard TT",Georgia,serif;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 6px;min-height:40px;cursor:pointer}
+#dfp .dfa button.k{background:var(--ink);color:#f7ecd0;grid-column:1/-1}
+#dfp .dfa .not{grid-column:1/-1;font-size:12.5px;color:#6b5f4c;line-height:1.35;margin:2px 0 0}
+#dfp .uyar{margin:8px 16px 0;font-size:13px;line-height:1.35;color:#6b5f4c}
+#dfp .uyar b{color:var(--red)}
+/* sayfa içi: mevcut satırlara gömülü, küçük */
+.chip.dfkay{display:inline-flex;align-items:center;gap:6px}
+.dfkay i,.dfh1 i{width:11px;height:14px;flex:none;background:currentColor;-webkit-mask:var(--dfbm) center/contain no-repeat;mask:var(--dfbm) center/contain no-repeat}
+.dfkay.on{background:var(--ink);color:var(--card)}
+.dfkay.on i,.dfh1.on i{-webkit-mask-image:var(--dfbf);mask-image:var(--dfbf)}
+.dfh1{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin-left:12px;vertical-align:.18em;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;padding:0}
+.dfh1 i{width:13px;height:17px}
+.dfh1.on{background:var(--ink);color:var(--card)}
+.dfk{display:inline-block;width:20px;height:22px;vertical-align:-5px;margin-left:4px;border:0;padding:0;background:none;cursor:pointer;color:var(--ink);opacity:.55}
+.dfk::before{content:"";display:block;width:13px;height:17px;margin:auto;background:currentColor;-webkit-mask:var(--dfbp) center/contain no-repeat;mask:var(--dfbp) center/contain no-repeat}
+.dfk:hover{opacity:1;color:var(--red)}
+.dfk.on{opacity:1;color:var(--red)}
+.dfk.on::before{-webkit-mask-image:var(--dfbf);mask-image:var(--dfbf)}
+/* not: kapalıyken tek satır */
+details.dfnot{margin:26px 0 0}
+details.dfnot summary{cursor:pointer;list-style:none;display:inline-flex;gap:8px;align-items:baseline;font:400 15px/1.2 "Alfa Slab One",Rockwell,serif}
+details.dfnot summary::-webkit-details-marker{display:none}
+details.dfnot summary::before{content:"+";color:var(--red);font-size:19px;width:12px}
+details.dfnot summary span{font:italic 400 14px "Old Standard TT",serif;color:#6b5f4c}
+details.dfnot[open]{border:2px solid var(--ink);background:var(--card);padding:10px 14px 12px}
+details.dfnot[open] summary::before{content:"–"}
+details.dfnot .arac{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+details.dfnot .arac button{font:700 13.5px/1 "Old Standard TT",serif;border:1.5px solid var(--ink);background:none;color:var(--ink);padding:6px 10px;min-height:32px;cursor:pointer}
+details.dfnot textarea{display:block;box-sizing:border-box;width:100%;min-height:104px;margin-top:8px;font:16px/1.45 "Old Standard TT",Georgia,serif;border:1.5px solid var(--ink);background:#fffaf0;padding:8px;resize:vertical;color:var(--ink)}
+details.dfnot .dk{display:flex;gap:6px 12px;flex-wrap:wrap;margin-top:8px;font-size:14px}
+details.dfnot .dk a{color:var(--red);font-weight:700;text-decoration:none;cursor:pointer}
+details.dfnot p{margin:8px 0 0;font-size:13px;color:#6b5f4c}
+#dftost{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#f7ecd0;padding:9px 16px;font-size:15px;z-index:80;opacity:0;transition:.25s;pointer-events:none}
+#dftost.ac{opacity:1;transform:translate(-50%,0)}
+@media (max-width:700px){
+ #dfb{width:52px;height:52px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}
+ #dfipucu{right:76px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:190px;font-size:14px}
+ #dfp{top:auto;left:0;width:100vw;height:86vh;border-left:0;border-top:3px solid var(--ink);transform:translateY(105%)}
+ #dfp .dfh{padding-top:22px}
+ #dfp .tut{display:block}
+ #app{padding-bottom:76px}
+ .dfh1{width:30px;height:30px;margin-left:8px}
+}
+</style>
+<button id="dfb" class="bos" aria-label="Defterim"><span class="ic"></span></button>
+<div id="dfort"></div>
+<aside id="dfp" aria-label="Defterim" aria-hidden="true">
+ <div class="dfh"><span class="tut"></span><span class="ic"></span><h2>DEFTERİM</h2><button id="dfx" aria-label="Kapat">×</button></div>
+ <div id="dfuy"></div>
+ <nav class="vk" id="dftab"></nav>
+ <div class="dfg" id="dfg"></div>
+ <div class="dfa" id="dfa"></div>
+</aside>
+<div id="dftost"></div>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -604,7 +695,7 @@ function video(id){
    <div style="display:flex;flex-direction:column;gap:12px">
     ${P?`<a href="${pbUrl(v)}" target="_blank" rel="noopener" style="aspect-ratio:16/9;${thumb(v.id)}display:flex;align-items:center;justify-content:center;text-decoration:none" aria-label="Podbee'de izle"><span style="width:80px;height:80px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff"><i class="ip ipb"></i></span></a>
     <div class="chips" style="margin:0"><a class="chip" href="${pbUrl(v)}" target="_blank" rel="noopener" style="text-decoration:none;background:var(--ink);color:var(--paper)">Podbee'de izle<i class=ix></i></a>${v.pd.yt&&BYID[v.pd.yt]?`<a class="chip" href="#${vh(v.pd.yt)}" style="text-decoration:none">YouTube'da da var →</a>`:""}<span class="muted" style="align-self:center">ya da buradan dinleyin:</span></div>
-    <audio controls preload="none" src="${esc(v.pd.au)}" style="width:100%"></audio>`:LIVE?`<div style="aspect-ratio:16/9;background:var(--ink)"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}" title="${esc(v.t)}" style="width:100%;height:100%;border:0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`:`<a href="${yt(v.id)}" style="aspect-ratio:16/9;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:var(--paper);text-decoration:none"><span style="width:80px;height:80px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff"><i class="ip ipb"></i></span><span class="af" style="font-size:15px">YouTube’da izle</span></a>`}
+    <audio controls preload="none" src="${esc(v.pd.au)}" style="width:100%"></audio>`:LIVE?`<div style="aspect-ratio:16/9;background:var(--ink)"><iframe id="ytp" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="${esc(v.t)}" style="width:100%;height:100%;border:0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`:`<a href="${yt(v.id)}" style="aspect-ratio:16/9;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:var(--paper);text-decoration:none"><span style="width:80px;height:80px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff"><i class="ip ipb"></i></span><span class="af" style="font-size:15px">YouTube’da izle</span></a>`}
     ${v.sl?`<div class="chips" style="margin:0"><button class="chip" data-share="${v.id}">Paylaş<i class=ix></i></button><span class="muted" style="align-self:center;font-size:14px;word-break:break-all"></span></div>`:""}
     ${v.in.map(p=>`<p style="margin:0;font-size:18px;line-height:1.45">${esc(p)}</p>`).join("")}
    </div>
@@ -992,6 +1083,149 @@ Promise.all([getJSON("data.json", n=>{ $("#ld").textContent=`Katalog yükleniyor
   $("#upd").textContent=`Son güncelleme: ${fdate(V[0].d)} tarihli videoya kadar.`;
   route(); loadDetay(); loadKO(); ozUygula(); { const y=document.getElementById("telif-yil"); if(y) y.textContent=Math.max(2026,new Date().getFullYear()); }
 }).catch(()=>{ $("#ld").textContent="Katalog yüklenemedi. Sayfayı yenileyin."; });
+
+(()=>{
+const KEY="lhDefter";
+let D; try{ D=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ D={}; }
+D.f=D.f||{}; D.k=D.k||{}; D.n=D.n||{};
+let TAB="f", YTP=null;
+const kaydet=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(D)); }catch(e){} rozet(); if($("#dfp").classList.contains("ac")) ciz(); };
+const notDolu=o=>o&&o.x&&o.x.trim();
+const say=()=>Object.keys(D.f).length+Object.keys(D.k).length+Object.values(D.n).filter(notDolu).length;
+const tost=m=>{ const t=$("#dftost"); t.textContent=m; t.classList.add("ac"); clearTimeout(tost.t); tost.t=setTimeout(()=>t.classList.remove("ac"),1800); };
+function rozet(){ const n=say(), b=$("#dfb"); b.classList.toggle("bos",!n); b.innerHTML=`<span class="ic"></span>${n?`<b>${n}</b>`:""}`; }
+/* dakika: 18:40 ya da 1:02:15 */
+const DKRE=/\b(?:(\d{1,2}):)?([0-5]?\d):([0-5]\d)\b/g;
+const dkSn=m=>(+(m[1]||0))*3600+(+m[2])*60+(+m[3]);
+const dkYaz=s=>{ s=Math.floor(s); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=String(s%60).padStart(2,"0"); return h?`${h}:${String(m).padStart(2,"0")}:${x}`:`${m}:${x}`; };
+/* sayfa kimliği */
+function sayfa(){
+  const h=location.hash.slice(1);
+  if(h.startsWith("video-")){ const v=BYID[unvh(h)]; return v&&{ty:v.pd?"Acâib ve Garâib":"Video",id:h,t:v.t,vid:v.id,pd:!!v.pd}; }
+  if(h.startsWith("kunye-")){ const w=WBY[h.slice(6)]; return w&&{ty:"Kaynak",id:h,t:plain(w.raw),h:h.slice(6)}; }
+  if(h.startsWith("ad-")){ const x=DZBY[h.slice(3)]; return x&&{ty:x.t==="P"?"Şahıs":"Mekân",id:h,t:x.ad}; }
+  if(h.startsWith("konu-")) return {ty:"Konu",id:h,t:KAD(h.slice(5))};
+  if(h.startsWith("konuk-")){ const g=KGBY[h.slice(6)]; return g&&{ty:"Konuk",id:h,t:g.ad}; }
+  return null;
+}
+const SIRA=["Video","Acâib ve Garâib","Şahıs","Mekân","Konu","Konuk"];
+const kayBtn=s=>`<button class="chip dfkay${D.f[s.id]?" on":""}" data-dfbm="${s.id}"><i></i>${D.f[s.id]?"Kaydedildi":"Kaydet"}</button>`;
+const kunBtn=h=>`<button class="chip dfkay${D.k[h]?" on":""}" data-dfk="${h}"><i></i>${D.k[h]?"Kaynakçamda":"Kaynakçama ekle"}</button>`;
+/* YouTube oynatıcısı (gömülü) */
+function oynatici(){
+  YTP=null; const fr=$("#ytp"); if(!fr) return;
+  const kur=()=>{ try{ YTP=new YT.Player("ytp"); }catch(e){} };
+  if(window.YT&&YT.Player) return kur();
+  (window.__ytq=window.__ytq||[]).push(kur);
+  if(!window.__ytyuk){ window.__ytyuk=1; const pr=window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady=()=>{ pr&&pr(); window.__ytq.splice(0).forEach(f=>f()); };
+    const sc=document.createElement("script"); sc.src="https://www.youtube.com/iframe_api"; document.head.appendChild(sc); }
+}
+const ses=()=>$("#app audio");
+const simdi=()=>{ try{ if(YTP&&YTP.getCurrentTime) return YTP.getCurrentTime(); }catch(e){} const a=ses(); return a?a.currentTime:null; };
+function git(t){ try{ if(YTP&&YTP.seekTo){ YTP.seekTo(t,true); YTP.playVideo(); $("#ytp").scrollIntoView({behavior:"smooth",block:"center"}); return; } }catch(e){} const a=ses(); if(a){ a.currentTime=t; a.play(); a.scrollIntoView({behavior:"smooth",block:"center"}); } }
+const dkListe=x=>[...String(x||"").matchAll(DKRE)].map(m=>dkSn(m)).filter((v,i,a)=>a.indexOf(v)===i);
+function bagla(){
+  const s=sayfa(), app=$("#app"); if(!s) return;
+  if(s.ty==="Video"||s.ty==="Acâib ve Garâib"){
+    let row=app.querySelector("[data-share]")?.closest(".chips")||(s.pd&&app.querySelector('a[aria-label="Podbee\'de izle"] ~ .chips'));
+    if(!row){ const yer=app.querySelector("#ytp")?.parentElement||app.querySelector('a[aria-label="Podbee\'de izle"]')||app.querySelector('a[href*="youtube.com/watch"][style*="aspect-ratio"]'); if(yer){ row=document.createElement("div"); row.className="chips"; row.style.margin="0"; yer.after(row); } }
+    if(row&&!row.querySelector(".dfkay")){ const sp=row.querySelector("span.muted"); sp?sp.insertAdjacentHTML("beforebegin",kayBtn(s)):row.insertAdjacentHTML("beforeend",kayBtn(s)); }
+  } else if(s.ty==="Kaynak"){
+    const row=app.querySelector(".card .chips"); if(row&&!row.querySelector(".dfkay")) row.insertAdjacentHTML("beforeend",kunBtn(s.h));
+  } else {
+    const h1=app.querySelector(".head h1"); if(h1&&!h1.querySelector(".dfh1")) h1.insertAdjacentHTML("beforeend",`<button class="dfh1${D.f[s.id]?" on":""}" data-dfbm="${s.id}" aria-label="${D.f[s.id]?"Defterden çıkar":"Deftere kaydet"}" title="${D.f[s.id]?"Defterde":"Deftere kaydet"}"><i></i></button>`);
+  }
+  /* künye satırları: AYRINTI'nın yanında küçük ayraç */
+  app.querySelectorAll('a.t[href^="#kunye-"]').forEach(a=>{ if(a.nextElementSibling?.classList?.contains("dfk")) return; const hh=a.getAttribute("href").slice(7);
+    a.insertAdjacentHTML("afterend",`<button class="dfk${D.k[hh]?" on":""}" data-dfk="${hh}" aria-label="${D.k[hh]?"Kaynakçamdan çıkar":"Kaynakçama ekle"}" title="${D.k[hh]?"Kaynakçamda":"Kaynakçama ekle"}"></button>`); });
+  /* not */
+  if(["Video","Acâib ve Garâib","Kaynak"].includes(s.ty)&&!app.querySelector(".dfnot")){
+    const n=D.n[s.id], dolu=notDolu(n); const oyn=!!(app.querySelector("#ytp")||ses());
+    const det=document.createElement("details"); det.className="dfnot"; if(dolu) det.open=true;
+    det.innerHTML=`<summary>${dolu?"Notum<span>kaydedildi</span>":"Not ekle<span>yalnızca bu cihazda saklanır</span>"}</summary>
+      ${oyn?`<div class="arac"><button data-dfsimdi="1">Şu anki dakikayı ekle</button></div>`:""}
+      <textarea data-dfn="${s.id}" placeholder="${oyn?"Notunuz… Dakika yazarsanız (ör. 18:40) tıklanabilir olur.":"Notunuz…"}">${esc(n?n.x:"")}</textarea>
+      ${oyn?`<div class="dk"></div>`:""}<p>Yazdıkça kaydedilir. Bütün notlarınız sağ alttaki defterde.</p>`;
+    const et=app.querySelector("#s-ad"); if(et) et.before(det); else { const nav=app.lastElementChild; (nav&&nav.querySelector&&nav.querySelector('a.af[href^="#video-"]'))?nav.before(det):app.appendChild(det); }
+    dkCiz(det);
+  }
+  oynatici();
+}
+function dkCiz(det){ const d=det&&det.querySelector(".dk"); if(!d) return; const L=dkListe(det.querySelector("textarea").value); d.innerHTML=L.length?`<span class="muted">Nottaki dakikalar:</span>`+L.map(t=>`<a data-dfgit="${t}"><i class=ip></i>${dkYaz(t)}</a>`).join(""):""; }
+const _route=route; route=function(){ _route(); try{ bagla(); }catch(e){ console.error(e); } };
+/* panel */
+function ac(){ $("#dfp").classList.add("ac"); $("#dfort").classList.add("ac"); $("#dfp").setAttribute("aria-hidden","false"); ciz(); try{ localStorage.setItem(KEY+"_ipucu","1"); }catch(e){} $("#dfipucu")?.remove(); }
+function kapa(){ $("#dfp").classList.remove("ac"); $("#dfort").classList.remove("ac"); $("#dfp").setAttribute("aria-hidden","true"); }
+const notHTML=(id,x)=>{ const vid=id.startsWith("video-")?unvh(id):null, v=vid&&BYID[vid]; const t=esc(x.length>240?x.slice(0,240)+"…":x);
+  return v&&!v.pd ? t.replace(DKRE,(m,...g)=>`<a href="${yt(vid,dkSn([m,...g]))}" target="_blank" rel="noopener">${m}</a>`) : t; };
+function ciz(){
+  const nf=Object.keys(D.f).length, nk=Object.keys(D.k).length, nn=Object.values(D.n).filter(notDolu).length;
+  $("#dftab").innerHTML=[["f","Favoriler",nf],["k","Kaynakçam",nk],["n","Notlar",nn]].map(([k,t,n])=>`<a data-dftab="${k}" aria-current="${TAB===k}"><b>${t}</b><span>${n} kayıt</span></a>`).join("");
+  $("#dfuy").innerHTML = say()>=10&&(!D.yd||Date.now()-D.yd>30*864e5) ? `<p class="uyar"><b>●</b> Kayıtlarınız yalnızca bu tarayıcıda. Arada bir yedek bağlantısı alın.</p>` : "";
+  let h="";
+  if(TAB==="f"){ const L=Object.entries(D.f).sort((a,b)=>b[1].at-a[1].at);
+    h = L.length ? SIRA.map(ty=>{ const A=L.filter(([,o])=>o.ty===ty); return A.length?`<div class="grp">${ty.toLocaleUpperCase("tr")}</div>`+A.map(([id,o])=>`<div class="it"><div><a href="#${id}">${esc(o.t)}</a></div><button class="sil" data-dfsil="f:${id}" aria-label="Çıkar">×</button></div>`).join(""):""; }).join("")
+      : `<p class="bos">Henüz kayıt yok. Video sayfalarındaki <b>Kaydet</b> düğmesiyle ya da şahıs, mekân, konu başlıklarının yanındaki ayraçla buraya ekleyebilirsiniz.</p>`; }
+  if(TAB==="k"){ const L=kListe();
+    h = L.length ? L.map(w=>`<div class="it"><div><a href="#kunye-${w.h}">${fk(w.raw)}</a><small>${esc(w.type)}${w.uses.length?` · ${w.uses.length} videoda`:""}</small></div><button class="sil" data-dfsil="k:${w.h}" aria-label="Çıkar">×</button></div>`).join("")
+      : `<p class="bos">Kaynakçanız boş. Künyelerin yanındaki küçük ayraçla eser ekleyin; listeyi sonra Chicago biçiminde kopyalayabilir ya da Zotero'ya aktarabilirsiniz.</p>`; }
+  if(TAB==="n"){ const L=Object.entries(D.n).filter(([,o])=>notDolu(o)).sort((a,b)=>b[1].at-a[1].at);
+    h = L.length ? L.map(([id,o])=>`<div class="it"><div><a href="#${id}">${esc(o.t)}</a><small>${esc(o.ty)} · ${new Date(o.at).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})}</small><div class="nt">${notHTML(id,o.x)}</div></div><button class="sil" data-dfsil="n:${id}" aria-label="Sil">×</button></div>`).join("")
+      : `<p class="bos">Henüz not yok. Video ve kaynak sayfalarının altındaki <b>Not ekle</b> satırına yazdıklarınız burada toplanır.</p>`; }
+  $("#dfg").innerHTML=h;
+  $("#dfa").innerHTML = TAB==="k"
+    ? `<button class="k" data-dfe="kopya">Chicago biçiminde kopyala</button><button data-dfe="ris">Zotero'ya aktar</button><button data-dfe="txt">Metin olarak indir</button><p class="not">Zotero dosyası Mendeley ve EndNote'ta da açılır. Künyedeki eksik alanlar boş kalır.</p>`
+    : `<button class="k" data-dfe="bag">Yedek bağlantısı al</button><button data-dfe="indir">Yedeği indir</button><button data-dfe="yukle">Yedekten yükle</button><p class="not">Defteriniz yalnızca bu tarayıcıda saklanır; hiçbir yere gönderilmez.</p>`;
+}
+/* dışa aktarma */
+const indir=(ad,metin,tip)=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([metin],{type:tip})); a.download=ad; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),3000); };
+const kListe=()=>Object.keys(D.k).map(h=>WBY[h]).filter(Boolean).sort((a,b)=>plain(a.raw).localeCompare(plain(b.raw),"tr"));
+let RISJ=null;
+const risAl=()=>RISJ||(RISJ=fetch("kunye_ris.json").then(r=>r.json()).catch(()=>({})));
+const risYaz=(w,R)=>{ const T=R[w.k]||[["TY","GEN"],["N1",plain(w.raw)]]; return T.map(([t,v])=>`${t}  - ${v}`).join("\r\n")+"\r\nER  - "; };
+const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const unb64=s=>decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/"))));
+function birlestir(o){ let n=0; ["f","k","n"].forEach(t=>Object.entries(o[t]||{}).forEach(([k,v])=>{ if(!D[t][k]||(v.at||0)>(D[t][k].at||0)){ D[t][k]=v; n++; } })); kaydet(); return n; }
+async function ihrac(e){
+  if(e==="kopya"){ const t=kListe().map(w=>plain(w.raw)).join("\n\n"); try{ await navigator.clipboard.writeText(t); tost("Kaynakça panoya kopyalandı"); }catch(x){ tost("Kopyalanamadı"); } }
+  if(e==="txt") indir("kaynakcam.txt",kListe().map(w=>plain(w.raw)).join("\n\n"),"text/plain;charset=utf-8");
+  if(e==="ris"){ const R=await risAl(); indir("kaynakcam.ris",kListe().map(w=>risYaz(w,R)).join("\r\n")+"\r\n","application/x-research-info-systems;charset=utf-8"); }
+  if(e==="bag"){ const u=location.origin+location.pathname+"#defter="+b64(JSON.stringify({f:D.f,k:D.k,n:D.n})); D.yd=Date.now(); kaydet(); try{ await navigator.clipboard.writeText(u); tost("Yedek bağlantısı kopyalandı"); }catch(x){ prompt("Yedek bağlantınız:",u); } }
+  if(e==="indir"){ D.yd=Date.now(); kaydet(); indir("defterim.json",JSON.stringify({f:D.f,k:D.k,n:D.n},null,1),"application/json"); }
+  if(e==="yukle"){ const i=document.createElement("input"); i.type="file"; i.accept=".json,application/json"; i.onchange=()=>{ const f=i.files[0]; if(!f) return; f.text().then(t=>{ try{ tost(birlestir(JSON.parse(t))+" kayıt eklendi"); }catch(x){ tost("Dosya okunamadı"); } }); }; i.click(); }
+}
+if(location.hash.startsWith("#defter=")){ try{ const o=JSON.parse(unb64(location.hash.slice(8))); const n=birlestir(o); history.replaceState(null,"",location.pathname+"#giris"); setTimeout(()=>{ route(); tost(n+" kayıt defterinize eklendi"); ac(); },600); }catch(e){} }
+/* olaylar */
+document.addEventListener("click",e=>{
+  if(e.target.closest("#dfg a")&&!e.target.closest(".nt a")){ kapa(); return; }
+  const t=e.target.closest("#dfb,#dfx,#dfort,[data-dftab],[data-dfsil],[data-dfe],[data-dfbm],[data-dfk],[data-dfsimdi],[data-dfgit],#dfipucu button"); if(!t) return;
+  if(t.id==="dfb") return ac();
+  if(t.id==="dfx"||t.id==="dfort") return kapa();
+  if(t.closest("#dfipucu")){ $("#dfipucu").remove(); try{ localStorage.setItem(KEY+"_ipucu","1"); }catch(x){} return; }
+  e.preventDefault(); e.stopPropagation();
+  if(t.dataset.dftab){ TAB=t.dataset.dftab; ciz(); }
+  else if(t.dataset.dfsil){ const [ty,...r]=t.dataset.dfsil.split(":"); delete D[ty][r.join(":")]; kaydet(); rerender(true); }
+  else if(t.dataset.dfe) ihrac(t.dataset.dfe);
+  else if(t.dataset.dfgit) git(+t.dataset.dfgit);
+  else if(t.dataset.dfsimdi){ const sn=simdi(); const ta=t.closest("details").querySelector("textarea");
+    if(sn==null||sn<1){ tost("Önce videoyu başlatın"); return; }
+    const ek=`[${dkYaz(sn)}] `, p=document.activeElement===ta?ta.selectionStart:ta.value.length, b=ta.value.slice(0,p), pre=b&&!/\n$/.test(b)?"\n":"";
+    ta.value=b+pre+ek+ta.value.slice(p); ta.focus(); ta.selectionStart=ta.selectionEnd=p+pre.length+ek.length; ta.dispatchEvent(new Event("input",{bubbles:true})); }
+  else if(t.dataset.dfbm){ const s=sayfa(), id=t.dataset.dfbm; if(D.f[id]) delete D.f[id]; else { D.f[id]={ty:s.ty,t:s.t,at:Date.now()}; tost("Deftere kaydedildi"); } kaydet(); const on=!!D.f[id];
+    if(t.classList.contains("dfh1")){ t.classList.toggle("on",on); t.title=on?"Defterde":"Deftere kaydet"; t.setAttribute("aria-label",on?"Defterden çıkar":"Deftere kaydet"); } else t.outerHTML=kayBtn(s); }
+  else if(t.dataset.dfk){ const h=t.dataset.dfk; if(D.k[h]) delete D.k[h]; else { D.k[h]={at:Date.now()}; tost("Kaynakçanıza eklendi"); } kaydet(); const on=!!D.k[h];
+    document.querySelectorAll(`[data-dfk="${h}"]`).forEach(b=>{ if(b.classList.contains("dfk")){ b.classList.toggle("on",on); b.title=on?"Kaynakçamda":"Kaynakçama ekle"; b.setAttribute("aria-label",on?"Kaynakçamdan çıkar":"Kaynakçama ekle"); } else b.outerHTML=kunBtn(h); }); }
+},true);
+document.addEventListener("input",e=>{ const id=e.target.dataset&&e.target.dataset.dfn; if(!id) return; const s=sayfa(); D.n[id]={ty:s.ty,t:s.t,x:e.target.value,at:Date.now()}; const det=e.target.closest("details"); dkCiz(det);
+  clearTimeout(kaydet.t); kaydet.t=setTimeout(()=>{ kaydet(); const sm=det.querySelector("summary"); if(sm) sm.innerHTML=notDolu(D.n[id])?"Notum<span>kaydedildi</span>":"Not ekle<span>yalnızca bu cihazda saklanır</span>"; },500); });
+let ty0=null; $("#dfp .dfh").addEventListener("touchstart",e=>{ ty0=e.touches[0].clientY; },{passive:true}); $("#dfp .dfh").addEventListener("touchend",e=>{ if(ty0!=null&&e.changedTouches[0].clientY-ty0>60) kapa(); ty0=null; },{passive:true});
+addEventListener("keydown",e=>{ if(e.key==="Escape") kapa(); });
+let sy=scrollY; addEventListener("scroll",()=>{ if(innerWidth>700) return; const y=scrollY; if(y>sy+4&&y>200) $("#dfb").classList.add("gizli"); else if(y<sy-4) $("#dfb").classList.remove("gizli"); sy=y; },{passive:true});
+let ip=null; try{ ip=localStorage.getItem(KEY+"_ipucu"); }catch(e){}
+if(!ip&&!say()){ const d=document.createElement("div"); d.id="dfipucu"; d.innerHTML=`<b>Defterim</b><br>Beğendiğiniz videoları, kitapları ve notlarınızı burada toplayabilirsiniz.<button aria-label="Kapat">×</button>`; setTimeout(()=>document.body.appendChild(d),1500); }
+rozet();
+})();
+
 }
 </script>
 <script>
