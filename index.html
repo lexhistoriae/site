@@ -435,6 +435,16 @@ details.dfnot textarea{display:block;box-sizing:border-box;width:100%;min-height
 details.dfnot .dk{display:flex;gap:6px 12px;flex-wrap:wrap;margin-top:8px;font-size:14px}
 details.dfnot .dk a{color:var(--red);font-weight:700;text-decoration:none;cursor:pointer}
 details.dfnot p{margin:8px 0 0;font-size:13px;color:#6b5f4c}
+#dfqr{position:absolute;inset:0;z-index:3;background:var(--card);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}
+#dfqr.ac{display:flex}
+#dfqr h3{margin:0;font:400 20px/1.1 "Alfa Slab One",Rockwell,serif}
+#dfqr .kod{width:min(290px,72vw);aspect-ratio:1;background:#fff;border:2px solid var(--ink);padding:8px;box-sizing:border-box}
+#dfqr .kod svg{display:block;width:100%;height:100%}
+#dfqr p{margin:0;font-size:14.5px;line-height:1.4;max-width:300px}
+#dfqr .muted{color:#6b5f4c;font-size:13px}
+#dfqr button{font:700 14px/1.2 "Old Standard TT",Georgia,serif;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 14px;min-height:40px;cursor:pointer}
+#dfqr button.k{background:var(--ink);color:#f7ecd0}
+#dfqr .sat{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 #dftost{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#f7ecd0;padding:9px 16px;font-size:15px;z-index:80;opacity:0;transition:.25s;pointer-events:none}
 #dftost.ac{opacity:1;transform:translate(-50%,0)}
 @media (max-width:700px){
@@ -455,6 +465,7 @@ details.dfnot p{margin:8px 0 0;font-size:13px;color:#6b5f4c}
  <nav class="vk" id="dftab"></nav>
  <div class="dfg" id="dfg"></div>
  <div class="dfa" id="dfa"></div>
+ <div id="dfqr"></div>
 </aside>
 <div id="dftost"></div>
 <script>
@@ -1155,13 +1166,13 @@ function dkCiz(det){ const d=det&&det.querySelector(".dk"); if(!d) return; const
 const _route=route; route=function(){ _route(); try{ bagla(); }catch(e){ console.error(e); } };
 /* panel */
 function ac(){ $("#dfp").classList.add("ac"); $("#dfort").classList.add("ac"); $("#dfp").setAttribute("aria-hidden","false"); ciz(); try{ localStorage.setItem(KEY+"_ipucu","1"); }catch(e){} $("#dfipucu")?.remove(); }
-function kapa(){ $("#dfp").classList.remove("ac"); $("#dfort").classList.remove("ac"); $("#dfp").setAttribute("aria-hidden","true"); }
+function kapa(){ $("#dfqr").classList.remove("ac"); $("#dfp").classList.remove("ac"); $("#dfort").classList.remove("ac"); $("#dfp").setAttribute("aria-hidden","true"); }
 const notHTML=(id,x)=>{ const vid=id.startsWith("video-")?unvh(id):null, v=vid&&BYID[vid]; const t=esc(x.length>240?x.slice(0,240)+"…":x);
   return v&&!v.pd ? t.replace(DKRE,(m,...g)=>`<a href="${yt(vid,dkSn([m,...g]))}" target="_blank" rel="noopener">${m}</a>`) : t; };
 function ciz(){
   const nf=Object.keys(D.f).length, nk=Object.keys(D.k).length, nn=Object.values(D.n).filter(notDolu).length;
   $("#dftab").innerHTML=[["f","Favoriler",nf],["k","Kaynakçam",nk],["n","Notlar",nn]].map(([k,t,n])=>`<a data-dftab="${k}" aria-current="${TAB===k}"><b>${t}</b><span>${n} kayıt</span></a>`).join("");
-  $("#dfuy").innerHTML = say()>=10&&(!D.yd||Date.now()-D.yd>30*864e5) ? `<p class="uyar"><b>●</b> Kayıtlarınız yalnızca bu tarayıcıda. Arada bir yedek bağlantısı alın.</p>` : "";
+  $("#dfuy").innerHTML = say()>=10&&(!D.yd||Date.now()-D.yd>30*864e5) ? `<p class="uyar"><b>●</b> Kayıtlarınız yalnızca bu tarayıcıda. Arada bir <b style="color:inherit">Defterimi indir</b> ile yedekleyin.</p>` : "";
   let h="";
   if(TAB==="f"){ const L=Object.entries(D.f).sort((a,b)=>b[1].at-a[1].at);
     h = L.length ? SIRA.map(ty=>{ const A=L.filter(([,o])=>o.ty===ty); return A.length?`<div class="grp">${ty.toLocaleUpperCase("tr")}</div>`+A.map(([id,o])=>`<div class="it"><div><a href="#${id}">${esc(o.t)}</a></div><button class="sil" data-dfsil="f:${id}" aria-label="Çıkar">×</button></div>`).join(""):""; }).join("")
@@ -1175,7 +1186,7 @@ function ciz(){
   $("#dfg").innerHTML=h;
   $("#dfa").innerHTML = TAB==="k"
     ? `<button class="k" data-dfe="kopya">Chicago biçiminde kopyala</button><button data-dfe="ris">Zotero'ya aktar</button><button data-dfe="txt">Metin olarak indir</button><p class="not">Zotero dosyası Mendeley ve EndNote'ta da açılır. Künyedeki eksik alanlar boş kalır.</p>`
-    : `<button class="k" data-dfe="bag">Yedek bağlantısı al</button><button data-dfe="indir">Yedeği indir</button><button data-dfe="yukle">Yedekten yükle</button><p class="not">Defteriniz yalnızca bu tarayıcıda saklanır; hiçbir yere gönderilmez.</p>`;
+    : `<button class="k" data-dfe="tasi">Başka cihaza taşı</button><button data-dfe="indir">Defterimi indir</button><button data-dfe="yukle">Defter dosyası yükle</button><p class="not">Defteriniz yalnızca bu tarayıcıda saklanır; hiçbir yere gönderilmez.</p>`;
 }
 /* dışa aktarma */
 const indir=(ad,metin,tip)=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([metin],{type:tip})); a.download=ad; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),3000); };
@@ -1185,21 +1196,71 @@ const risAl=()=>RISJ||(RISJ=fetch("kunye_ris.json").then(r=>r.json()).catch(()=>
 const risYaz=(w,R)=>{ const T=R[w.k]||[["TY","GEN"],["N1",plain(w.raw)]]; return T.map(([t,v])=>`${t}  - ${v}`).join("\r\n")+"\r\nER  - "; };
 const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const unb64=s=>decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/"))));
-function birlestir(o){ let n=0; ["f","k","n"].forEach(t=>Object.entries(o[t]||{}).forEach(([k,v])=>{ if(!D[t][k]||(v.at||0)>(D[t][k].at||0)){ D[t][k]=v; n++; } })); kaydet(); return n; }
+const b64b=u=>{ let s=""; for(let i=0;i<u.length;i+=8192) s+=String.fromCharCode.apply(null,u.subarray(i,i+8192)); return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); };
+const unb64b=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+async function akis(veri,cs){ return new Uint8Array(await new Response(new Blob([veri]).stream().pipeThrough(cs)).arrayBuffer()); }
+async function tasimaLink(){ const j=JSON.stringify({f:D.f,k:D.k,n:D.n}), kok=location.origin+location.pathname+"#defter=";
+  try{ if(window.CompressionStream) return kok+"z."+b64b(await akis(new TextEncoder().encode(j),new CompressionStream("deflate-raw"))); }catch(e){}
+  return kok+b64(j); }
+async function linkCoz(h){ if(h.startsWith("z.")) return JSON.parse(new TextDecoder().decode(await akis(unb64b(h.slice(2)),new DecompressionStream("deflate-raw")))); return JSON.parse(unb64(h)); }
+const tarihTR=d=>d.toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
+function defterHTML(){
+  const kok=location.origin+location.pathname, bugun=tarihTR(new Date());
+  const veri=JSON.stringify({lhDefter:1,f:D.f,k:D.k,n:D.n}).replace(/</g,"\\u003c");
+  const F=Object.entries(D.f).sort((a,b)=>b[1].at-a[1].at), K=kListe(), N=Object.entries(D.n).filter(([,o])=>notDolu(o)).sort((a,b)=>b[1].at-a[1].at);
+  const fav=F.length?SIRA.map(ty=>{ const A=F.filter(([,o])=>o.ty===ty); return A.length?`<h3>${esc(ty)}</h3><ul>${A.map(([id,o])=>`<li><a href="${kok}#${id}">${esc(o.t)}</a></li>`).join("")}</ul>`:""; }).join(""):`<p class="bos">Favori yok.</p>`;
+  const kay=K.length?`<ol class="kay">${K.map(w=>`<li>${fk(w.raw)}</li>`).join("")}</ol>`:`<p class="bos">Kaynakça boş.</p>`;
+  const nt=N.length?N.map(([id,o])=>{ const vid=id.startsWith("video-")?unvh(id):null, v=vid&&BYID[vid]; let x=esc(o.x); if(v&&!v.pd) x=x.replace(DKRE,(m,...g)=>`<a href="${yt(vid,dkSn([m,...g]))}">${m}</a>`);
+    return `<div class="not"><a href="${kok}#${id}"><b>${esc(o.t)}</b></a><small>${esc(o.ty)} · ${tarihTR(new Date(o.at))}</small><p>${x}</p></div>`; }).join(""):`<p class="bos">Not yok.</p>`;
+  return `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Defterim · Lex Historiae | Arşiv · ${bugun}</title>
+<style>@font-face{font-family:"Old Standard TT";src:url(${kok}fonts/old-standard-tt-latin-ext-400-normal.woff2) format("woff2")}@font-face{font-family:"Old Standard TT";font-style:italic;src:url(${kok}fonts/old-standard-tt-latin-ext-400-italic.woff2) format("woff2")}@font-face{font-family:"Alfa Slab One";src:url(${kok}fonts/alfa-slab-one-latin-ext-400-normal.woff2) format("woff2")}
+body{margin:0;background:#f7ecd0;color:#14110d;font:17px/1.5 "Old Standard TT",Georgia,serif}main{max-width:760px;margin:0 auto;padding:0 20px 40px}
+header{background:#14110d;color:#f7ecd0;border-bottom:6px solid #b3261e;padding:22px 20px}header div{max-width:760px;margin:0 auto}header h1{margin:0;font:400 30px/1.1 "Alfa Slab One",Rockwell,serif}header p{margin:6px 0 0;opacity:.8;font-style:italic}
+h2{font:400 20px/1.2 "Alfa Slab One",Rockwell,serif;border-bottom:3px solid #14110d;padding-bottom:6px;margin:34px 0 10px}h3{font:400 13px/1 "Alfa Slab One",Rockwell,serif;color:#b3261e;letter-spacing:.06em;text-transform:uppercase;margin:18px 0 4px}
+ul{margin:0;padding-left:20px}li{margin:4px 0}a{color:inherit}.kay li{margin:8px 0;padding-left:4px}.not{border-left:3px solid #b3261e;padding:2px 0 2px 12px;margin:14px 0}.not small{display:block;color:#6b5f4c;font-size:13px}.not p{margin:6px 0 0;white-space:pre-wrap}.not p a{color:#b3261e;font-weight:700;text-decoration:none}
+.bos{color:#6b5f4c}footer{max-width:760px;margin:30px auto 0;padding:14px 20px 30px;border-top:2px solid #14110d;font-size:14px;color:#6b5f4c}
+@media print{header{background:none;color:#14110d;border-bottom:3px solid #14110d}body{background:#fff}footer{display:none}}</style></head><body>
+<header><div><h1>DEFTERİM</h1><p>Lex Historiae | Arşiv · ${bugun} itibarıyla</p></div></header><main>
+<h2>Favoriler</h2>${fav}<h2>Kaynakçam</h2>${kay}<h2>Notlarım</h2>${nt}</main>
+<footer>Bu dosya hem okunmak hem de yedek içindir. Defterinizi başka bir tarayıcıya ya da cihaza geri yüklemek için <a href="${kok}">lexhistoriae.com</a>'da sağ alttaki defteri açın ve <b>Defter dosyası yükle</b>'ye basıp bu dosyayı seçin.</footer>
+<script type="application/json" id="lh-defter">${veri}<\/script></body></html>`;
+}
+function dosyaOku(t){ t=t.trim(); if(t[0]==="{") return JSON.parse(t); const el=new DOMParser().parseFromString(t,"text/html").getElementById("lh-defter"); if(!el) throw 0; return JSON.parse(el.textContent); }
+function qrYukle(){ return window.qrcode?Promise.resolve():new Promise((ok,no)=>{ const sc=document.createElement("script"); sc.src="qr.js"; sc.onload=ok; sc.onerror=no; document.head.appendChild(sc); }); }
+async function tasiPanel(){
+  const q=$("#dfqr"), url=await tasimaLink();
+  let kod="";
+  if(url.length<=1200){ try{ await qrYukle(); const qr=qrcode(0,"L"); qr.addData(url,"Byte"); qr.make(); kod=qr.createSvgTag({cellSize:4,margin:0,scalable:true}); }catch(e){ kod=""; } }
+  q.innerHTML=`<h3>BAŞKA CİHAZA TAŞI</h3>${kod?`<div class="kod">${kod}</div><p>Telefonunuzun kamerasıyla okutun; defteriniz o cihazda açılır.</p>`:`<p>Defteriniz karekoda sığmayacak kadar büyük. Bağlantıyı kopyalayıp kendinize gönderin ya da <b>Defterimi indir</b> ile dosya olarak taşıyın.</p>`}
+   <div class="sat"><button class="k" data-dfq="kopya">Bağlantıyı kopyala</button><button data-dfq="kapa">Kapat</button></div><p class="muted">Bağlantıyı açan herkes defterinizin bir kopyasını görür; yalnızca kendinize gönderin.</p>`;
+  q.dataset.url=url; q.classList.add("ac");
+}
+/* dışarıdan gelen (bağlantı, dosya) kayıtlar yalnızca beklenen biçimdeyse alınır */
+const IDRE=/^(?:video-[\w-]{1,40}|kunye-[a-z0-9]{1,24}|ad-[a-z0-9-]{1,80}|konu-[a-z0-9-]{1,60}|konuk-[a-z0-9-]{1,60})$/;
+const TURLER=[...SIRA,"Kaynak"];
+function temiz(t,k,v){ if(!v||typeof v!=="object") return null; const at=Number(v.at)||0;
+  if(t==="k") return /^[a-z0-9]{1,24}$/.test(k)?{at}:null;
+  if(!IDRE.test(k)||!TURLER.includes(v.ty)) return null;
+  const o={ty:v.ty,t:String(v.t??"").slice(0,300),at}; if(t==="n") o.x=String(v.x??"").slice(0,20000); return o; }
+function birlestir(o){ let n=0; ["f","k","n"].forEach(t=>Object.entries((o&&o[t])||{}).forEach(([k,v])=>{ const c=temiz(t,k,v); if(c&&(!D[t][k]||c.at>(D[t][k].at||0))){ D[t][k]=c; n++; } })); kaydet(); return n; }
 async function ihrac(e){
   if(e==="kopya"){ const t=kListe().map(w=>plain(w.raw)).join("\n\n"); try{ await navigator.clipboard.writeText(t); tost("Kaynakça panoya kopyalandı"); }catch(x){ tost("Kopyalanamadı"); } }
   if(e==="txt") indir("kaynakcam.txt",kListe().map(w=>plain(w.raw)).join("\n\n"),"text/plain;charset=utf-8");
   if(e==="ris"){ const R=await risAl(); indir("kaynakcam.ris",kListe().map(w=>risYaz(w,R)).join("\r\n")+"\r\n","application/x-research-info-systems;charset=utf-8"); }
-  if(e==="bag"){ const u=location.origin+location.pathname+"#defter="+b64(JSON.stringify({f:D.f,k:D.k,n:D.n})); D.yd=Date.now(); kaydet(); try{ await navigator.clipboard.writeText(u); tost("Yedek bağlantısı kopyalandı"); }catch(x){ prompt("Yedek bağlantınız:",u); } }
-  if(e==="indir"){ D.yd=Date.now(); kaydet(); indir("defterim.json",JSON.stringify({f:D.f,k:D.k,n:D.n},null,1),"application/json"); }
-  if(e==="yukle"){ const i=document.createElement("input"); i.type="file"; i.accept=".json,application/json"; i.onchange=()=>{ const f=i.files[0]; if(!f) return; f.text().then(t=>{ try{ tost(birlestir(JSON.parse(t))+" kayıt eklendi"); }catch(x){ tost("Dosya okunamadı"); } }); }; i.click(); }
+  if(e==="tasi"){ D.yd=Date.now(); kaydet();
+    if(navigator.share&&matchMedia("(pointer:coarse)").matches){ const url=await tasimaLink(); try{ await navigator.share({title:"Defterim · Lex Historiae",text:"Lex Historiae | Arşiv defterim",url}); }catch(x){} return; }
+    return tasiPanel(); }
+  if(e==="indir"){ D.yd=Date.now(); kaydet(); indir(`Defterim - ${tarihTR(new Date())}.html`,defterHTML(),"text/html;charset=utf-8"); }
+  if(e==="yukle"){ const i=document.createElement("input"); i.type="file"; i.accept=".html,.htm,.json,text/html,application/json"; i.onchange=()=>{ const f=i.files[0]; if(!f) return; f.text().then(t=>{ try{ tost(birlestir(dosyaOku(t))+" kayıt eklendi"); }catch(x){ tost("Bu bir defter dosyası değil"); } }); }; i.click(); }
 }
-if(location.hash.startsWith("#defter=")){ try{ const o=JSON.parse(unb64(location.hash.slice(8))); const n=birlestir(o); history.replaceState(null,"",location.pathname+"#giris"); setTimeout(()=>{ route(); tost(n+" kayıt defterinize eklendi"); ac(); },600); }catch(e){} }
+if(location.hash.startsWith("#defter=")){ const h=location.hash.slice(8); history.replaceState(null,"",location.pathname+"#giris");
+  linkCoz(h).then(o=>{ const n=birlestir(o); setTimeout(()=>{ route(); tost(n+" kayıt defterinize eklendi"); ac(); },600); }).catch(()=>setTimeout(()=>tost("Bağlantı okunamadı"),600)); }
 /* olaylar */
 document.addEventListener("click",e=>{
   if(e.target.closest("#dfg a")&&!e.target.closest(".nt a")){ kapa(); return; }
-  const t=e.target.closest("#dfb,#dfx,#dfort,[data-dftab],[data-dfsil],[data-dfe],[data-dfbm],[data-dfk],[data-dfsimdi],[data-dfgit],#dfipucu button"); if(!t) return;
+  const t=e.target.closest("#dfb,#dfx,#dfort,[data-dfq],[data-dftab],[data-dfsil],[data-dfe],[data-dfbm],[data-dfk],[data-dfsimdi],[data-dfgit],#dfipucu button"); if(!t) return;
   if(t.id==="dfb") return ac();
+  if(t.dataset.dfq){ e.preventDefault(); const q=$("#dfqr"); if(t.dataset.dfq==="kapa") q.classList.remove("ac"); else navigator.clipboard?.writeText(q.dataset.url).then(()=>tost("Bağlantı kopyalandı"),()=>prompt("Bağlantınız:",q.dataset.url)); return; }
   if(t.id==="dfx"||t.id==="dfort") return kapa();
   if(t.closest("#dfipucu")){ $("#dfipucu").remove(); try{ localStorage.setItem(KEY+"_ipucu","1"); }catch(x){} return; }
   e.preventDefault(); e.stopPropagation();
