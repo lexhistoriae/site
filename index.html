@@ -37,6 +37,8 @@ nav.main a.hs[aria-current=page]{background:#e3b3c3;color:var(--ink);box-shadow:
 .fb .fnote{align-self:center;font-size:15px}
 .vk.vk3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px}
 @media (max-width:700px){.fb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.fb form.s{grid-column:1/-1;max-width:none}.fsel select{width:100%;max-width:none}.fb .fnote{grid-column:1/-1}.vk a{padding:8px 10px}.vk a b{font-size:16px}.vk a span{font-size:13px}.vk.vk3 a{padding:8px 8px}.vk.vk3 a b{font-size:13.5px}.vk.vk3 a span{font-size:12px}}
+.row>*{min-width:0;overflow-wrap:anywhere}
+@media (min-width:701px){#app .head>p{margin-left:auto!important}}
 </style>
 <style>
 :root{color-scheme:light;--ink:#14110d;--red:#b3261e;--card:#f7ecd0;--paper:#ebb82f}
@@ -939,7 +941,7 @@ document.addEventListener("click",e=>{
   else if(b.dataset.kgs){ KGF.sort=b.dataset.kgs; rerender(true); }   else if(b.dataset.vsall){ VF.srAll=true; rerender(true); }
   else if(b.dataset.vy){ VF.y=b.dataset.vy; VF.n=24; rerender(true); }
   else if(b.dataset.vs){ VF.sr=b.dataset.vs; VF.n=24; rerender(true); }
-  else if(b.dataset.vsg){ VF.sr=b.dataset.vsg; VF.y="Hepsi"; VF.q=""; VF.n=24; NAVCLICK=true; location.hash="videolar"; }
+  else if(b.dataset.vsg){ VF.k="yt"; VF.sr=b.dataset.vsg; VF.y="Hepsi"; VF.q=""; VF.n=24; NAVCLICK=true; location.hash="videolar"; }
   else if(b.dataset.share){ const v=BYID[b.dataset.share]; const url=`https://lexhistoriae.com/v/${v.sl}/`; const ok=()=>{ b.textContent="Bağlantı kopyalandı ✓"; };
     if(navigator.share) navigator.share({title:v.t,url}).catch(()=>{}); else if(navigator.clipboard) navigator.clipboard.writeText(url).then(ok).catch(()=>{ b.nextElementSibling.textContent=url; }); else b.nextElementSibling.textContent=url; }
   else if(b.id==="vbib"){ VF.bib=!VF.bib; rerender(true); }
