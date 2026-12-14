@@ -708,7 +708,7 @@ function konukSayfa(id){
   const vs=g.v.map(x=>BYID[x]).filter(Boolean);
   const kk={}; vs.forEach(v=>v.k.forEach(k=>kk[k]=(kk[k]||0)+1));
   const ot={}; vs.forEach(v=>(VKG[v.id]||[]).forEach(o=>{ if(o!==g) ot[o.id]=(ot[o.id]||0)+1; }));
-  const dz=KGBY[id]&&DZOK?DZ.find(x=>x.t==="P"&&x.ad===g.ad):null;
+  const dz=KGBY[id]&&DZOK?DZ.find(x=>g.dz?x.id===g.dz:(x.t==="P"&&x.ad===g.ad)):null;
   return `<p class="muted"><a href="#konuklar">Konuklar</a></p>`+head(esc(UPAD(g.ad,"")),KGsub(g)?esc(KGsub(g)):"")+`
   ${g.tan?`<p style="font-size:19px;max-width:760px;margin-top:-4px">${esc(g.tan)}</p>`:""}
   <div class="sec">KONUK OLDUĞU YAYINLAR</div><div class="grid">${vs.map(vcard).join("")}</div>
@@ -721,7 +721,7 @@ function konukSayfa(id){
 let DF={P:{q:"",sort:"cok",n:60},M:{q:"",sort:"cok",n:60}};
 const dzEt = e => e.map(x=>`<span class="muted" style="font-size:13px">${x}</span>`).join(" ");
 let DZOK=false;
-function loadDizin(){ (DZP||fetch("dizin.json").then(r=>r.json())).then(DZj=>{ DZ=DZj; DZ.forEach(x=>{ DZBY[x.id]=x; x.v.forEach(([vid])=>(VDZ[vid]=VDZ[vid]||[]).push(x)); }); DZOK=true; if(V.length&&/^#(sahislar|mekanlar|ad-|video-|ara|giris|numune|$)/.test(location.hash||"#")) rerender(true); }).catch(()=>{ DZOK=true; }); }
+function loadDizin(){ (DZP||fetch("dizin.json").then(r=>r.json())).then(DZj=>{ DZ=DZj; DZ.forEach(x=>{ DZBY[x.id]=x; x.v.forEach(([vid])=>(VDZ[vid]=VDZ[vid]||[]).push(x)); }); DZOK=true; if(V.length&&/^#(sahislar|mekanlar|ad-|video-|konuk-|ara|giris|numune|$)/.test(location.hash||"#")) rerender(true); }).catch(()=>{ DZOK=true; }); }
 const dzWait = () => `<p class="loading">Dizin yükleniyor…</p>`;
 function dizinListe(T){
   if(!DZOK) return dzWait();
