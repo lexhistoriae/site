@@ -710,7 +710,7 @@ function konukSayfa(id){
   const ot={}; vs.forEach(v=>(VKG[v.id]||[]).forEach(o=>{ if(o!==g) ot[o.id]=(ot[o.id]||0)+1; }));
   const dz=KGBY[id]&&DZOK?DZ.find(x=>g.dz?x.id===g.dz:(x.t==="P"&&x.ad===g.ad)):null;
   return `<p class="muted"><a href="#konuklar">Konuklar</a></p>`+head(esc(UPAD(g.ad,"")),KGsub(g)?esc(KGsub(g)):"")+`
-  ${g.tan?`<p style="font-size:19px;max-width:760px;margin-top:-4px">${esc(g.tan)}</p>`:""}
+  ${g.tan?`<p style="font-size:17px;line-height:1.55;max-width:760px;margin-top:-4px">${esc(g.tan)}</p>`:""}
   <div class="sec">KONUK OLDUĞU YAYINLAR</div><div class="grid">${vs.map(vcard).join("")}</div>
   ${Object.keys(kk).length||Object.keys(ot).length||dz?`<div style="margin-top:30px"><div class="sec">ETİKETLER</div>
    ${Object.keys(kk).length?`<div class="chips" style="margin:0 0 10px"><span class="muted" style="align-self:center">Konular:</span>${Object.entries(kk).sort((a,b)=>b[1]-a[1]).map(([k])=>`<a class="chip" href="#konu-${k}" style="text-decoration:none">${esc(KAD(k))}</a>`).join("")}</div>`:""}
