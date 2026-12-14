@@ -79,6 +79,31 @@ form.s button{font-family:"Alfa Slab One",Rockwell,serif;border:0;background:var
 .aq-b q{quotes:none;display:block;font-style:italic;font-size:clamp(18px,2.2vw,23px);line-height:1.3}
 .aq-b small{display:block;margin-top:8px;font-size:13px;letter-spacing:.03em}
 .aq-b small a{color:inherit;text-decoration:none;border-bottom:1px solid var(--red)}.aq-b small a:hover{color:var(--red)}
+
+/* özel günler */
+.tm-l,.tm-r{position:absolute;top:6px;pointer-events:none;z-index:1}.tm-l svg{height:78px;width:auto}.tm-r svg{height:80px;width:auto}
+.tm-l{left:calc(max(48px,4vw) + 190px)}.tm-r{right:calc(max(16px,4vw) + 110px)}
+.band .wrap{position:relative;z-index:2}
+.tm-side{position:absolute;top:230px;pointer-events:none;z-index:0;width:160px}
+.tm-side.l{left:calc((100vw - 1240px)/2 - 175px)}.tm-side.r{right:calc((100vw - 1240px)/2 - 175px)}
+@media(max-width:1600px){.tm-side{display:none}}
+.tm-mob{display:none}
+.tm-txt{text-align:center;font-size:15px;padding:7px 16px;background:var(--ink);color:#f7ecd0;border-top:1px solid #f7ecd033;line-height:1.5}
+.tm-txt b{font-family:"Alfa Slab One";font-weight:400;color:#ebb82f;letter-spacing:.03em;margin-right:6px}
+.tm-txt a{color:#f7ecd0;border-bottom:1px solid #f7ecd088;text-decoration:none}
+.tm-txt.dark,.tm-mob.dark{background:#2a2724;color:#d8d2c4}.tm-txt.dark b{color:#f7ecd0}
+@media(max-width:900px){.tm-l,.tm-r{display:none}.tm-mob{display:block;background:var(--ink);line-height:0;text-align:center;padding-top:6px}.tm-mob svg{width:100%;height:auto;max-width:520px}.tm-txt{border-top:0}}
+.kr{background:#14110d;color:#f7ecd0;margin:34px 0 10px;padding:20px 22px 22px;box-shadow:7px 7px 0 var(--kr);position:relative;overflow:hidden;scroll-margin-top:20px}
+.kr-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px solid #f7ecd033;padding-bottom:10px;margin-bottom:14px}
+.kr-h b{font:400 clamp(26px,4vw,40px)/1 "Alfa Slab One";color:var(--kr2)}
+.kr-h i{font-size:15px;opacity:.8}
+.kr-l{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.kr-l a{scroll-snap-align:start;text-decoration:none;color:#f7ecd0;display:flex;flex-direction:column;gap:6px}
+.kr-l .th{aspect-ratio:16/9;border:2px solid var(--kr)}
+.kr.korku .th{filter:sepia(.35) saturate(.8) contrast(1.05)}
+.kr-l span{font-size:15px;line-height:1.25}
+.kr-l a:hover span{text-decoration:underline}
+@media(max-width:700px){.kr-l{grid-auto-columns:78%}}
 .ner2{background:var(--ink);color:var(--card);padding:20px 24px 24px;margin:34px 0 10px;box-shadow:7px 7px 0 var(--red);position:relative}
 .ner2-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:2px solid rgba(247,236,208,.35);padding-bottom:10px;margin-bottom:18px}
 .ner2-h b{font:400 34px/1 "Alfa Slab One",Rockwell,serif;color:#ebb82f;letter-spacing:.02em}
@@ -381,6 +406,7 @@ function giris(){
   ${sozHTML()}
   ${neredeHTML()}
   ${seckiHTML()}
+  ${rafHTML()}
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;align-items:start">
    <div><div class="sec">ÖNCEKİ VİDEOLAR</div>${YV.slice(1,8).map((x,i)=>`<a class="row${i>=5?" on7":""}" href="#${vh(x.id)}" style="text-decoration:none"><span class="muted">${fdate(x.d)}</span><b>${esc(x.t)}</b></a>`).join("")}<p><a class="af" href="#videolar" style="text-decoration:none">Bütün videolar →</a></p>${PD.length?`<div class="sec">ACÂİB VE GARÂİB · SON BÖLÜM</div><a class="row" href="#${vh(PD[0].id)}" style="text-decoration:none"><span class="muted">${fdate(PD[0].d)}</span><b>${esc(PD[0].t)}</b></a><p><a class="af" href="#acaib" style="text-decoration:none">Bütün bölümler →</a></p>`:""}</div>
    <div><div class="sec">ARŞİVDEN BİR AN</div><div style="background:var(--ink);color:var(--card);padding:18px 20px;box-shadow:6px 6px 0 var(--red)"><div class="af" style="font-size:28px;line-height:1.1">${esc(rc[1])}</div><div class="muted" style="margin-top:8px">${esc(rv.t)} · ${mmss(rc[0])}</div><a href="${yt(rv.id,rc[0])}" class="af" style="display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-size:15px;padding:0 14px;background:var(--paper);color:var(--ink);text-decoration:none">▶ O ana git</a><div style="font-size:14px;margin-top:10px;opacity:.75">Her açılışta arşivden rastgele bir bölüm.</div></div>
@@ -397,6 +423,61 @@ let SK=null, ET=[];
 const YBAD=new Set(["m-apollon-galerisi", "m-auschwitz", "m-avignon", "m-bastille", "m-berlin", "m-cambridge", "m-capitolini-muzesi", "m-cienaga", "m-circus-maximus", "m-conciergerie", "m-delhi", "m-dubai", "m-edinburgh", "m-florida", "m-fujian", "m-giralda", "m-guatavita", "m-illinois", "m-indiana", "m-lancashire", "m-le-chat-noir", "m-madrid", "m-mainz", "m-messina", "m-milano", "m-mississippi", "m-missouri", "m-monte-cassino", "m-moulin-rouge", "m-mountain-meadows", "m-nag-hammadi", "m-napoli", "m-nerudova-caddesi", "m-niagara", "m-notre-dame-katedrali", "m-ohio", "m-orloj-saati", "m-paris", "m-paris-ulu-camii", "m-paris-universitesi", "m-pere-lachaise", "m-philadelphia", "m-piombi-hapishanesi", "m-pisa", "m-pistoia", "m-place-dauphine", "m-pompeii", "m-saint-germain-des-pres", "m-sainte-chapelle", "m-salt-lake-city", "m-san-francisco", "m-san-gimignano", "m-sant-angelo-kalesi", "m-santa-maria-novella", "m-santiago-de-compostela", "m-senigallia", "m-shangri-la", "m-siena", "m-siracusa", "m-tel-aviv", "m-villa-nobel", "m-virginia", "m-washington", "m-windsor", "m-zlata-ulicka", "s-abraham-abulafia", "s-adam-smith", "s-adolf-hitler", "s-adriana-de-mila", "s-africanus-constantinus", "s-agatha-christie", "s-albert-de-pouvourville", "s-albert-einstein", "s-aldus-manutius", "s-ambrosius", "s-amin-maalouf", "s-andreas-vesalius", "s-annie-besant", "s-antonio-salieri", "s-aragonlu-ferdinand", "s-armin-vambery", "s-arsinoe", "s-arthur-miller", "s-augustinus", "s-averell-harriman", "s-aziz-bonifacius", "s-aziz-hieronymus", "s-aziz-petrus", "s-baruch-spinoza", "s-ben-gurion", "s-benito-mussolini", "s-benjamin-franklin", "s-boabdil", "s-borgia-ailesi", "s-boris-johnson", "s-brian-klaas", "s-brigham-young", "s-caesarion", "s-caligula", "s-canterburyli-anselmus", "s-capistranolu-giovanni", "s-caravaggio", "s-carlo-ginzburg", "s-catherine-nixey", "s-cesare-borgia", "s-chaim-weizmann", "s-charles-baudelaire", "s-charles-darwin", "s-charles-dickens", "s-charles-king", "s-charpillon", "s-christopher-nolan", "s-cicero", "s-clovis", "s-cristiano-ronaldo", "s-dalai-lama", "s-david-chalmers", "s-david-graeber", "s-denis-diderot", "s-diego-velazquez", "s-diocletianus", "s-dona-gracia", "s-edward-gibbon", "s-el-cid", "s-elia-kazan", "s-eliezer-ben-yehuda", "s-elijah-muhammad", "s-elizabeth-bathory", "s-emile-zola", "s-eric-hobsbawm", "s-erich-von-daniken", "s-erich-von-falkenhayn", "s-eugene-delacroix", "s-farah-diba", "s-francesco-borgia", "s-francisco-de-vitoria", "s-francisco-de-zurbaran", "s-francisco-goya", "s-franklin-d-roosevelt", "s-friedrich-nietzsche", "s-frithjof-schuon", "s-fulvia", "s-gabriel-garcia-marquez", "s-george-adamski", "s-george-gurdjieff", "s-george-king", "s-giacomo-casanova", "s-gilles-de-rais", "s-giordano-bruno", "s-giotto", "s-giovanni-boccaccio", "s-giovanni-falcone", "s-giovanni-sforza", "s-giulia-farnese", "s-giuseppe-arcimboldo", "s-hannibal", "s-haruki-murakami", "s-heinrich-schliemann", "s-horatius", "s-huston-smith", "s-hypatia", "s-i-justinianus", "s-ii-julius", "s-ii-pius", "s-ii-wilhelm", "s-iii-calixtus", "s-itamar-ben-avi", "s-iv-henri", "s-iv-sixtus", "s-ivan-agueli", "s-jacques-louis-david", "s-jane-digby", "s-jared-diamond", "s-jason-steinhauer", "s-javier-bardem", "s-jiddu-krishnamurti", "s-jofre-borgia", "s-john-mandeville", "s-john-william-polidori", "s-joseph-smith", "s-josephine", "s-juan-borgia", "s-julianus", "s-julius-evola", "s-kardinal-acquaviva", "s-klaus-barbie", "s-lady-flora-hastings", "s-leo-africanus", "s-leonard-bernstein", "s-leonardo-da-vinci", "s-leonardo-dicaprio", "s-lionel-messi", "s-louis-farrakhan", "s-louisa-may-alcott", "s-lucien-febvre", "s-lucrezia-borgia", "s-malipiero", "s-marcantonio-bragadin", "s-marcus-antonius", "s-marcus-aurelius", "s-marie-antoinette", "s-mario-puzo", "s-mark-sedgwick", "s-marquis-de-sade", "s-marsilio-ficino", "s-martin-harris", "s-martin-lings", "s-martin-luther", "s-medici-ailesi", "s-mel-robbins", "s-mendel-beilis", "s-menocchio", "s-michael-jackson", "s-michel-foucault", "s-michelangelo", "s-miguel-de-cervantes", "s-mike-tyson", "s-milman-parry", "s-mircea-eliade", "s-montesquieu", "s-moroni", "s-moses-finley", "s-nabonidus", "s-nahmanides", "s-nelly-clifden", "s-niall-ferguson", "s-niccolo-machiavelli", "s-nikola-tesla", "s-noble-drew-ali", "s-octavianus", "s-oliver-cromwell", "s-olivia-colman", "s-orde-wingate", "s-orsino-orsini", "s-oscar-wilde", "s-osiris", "s-otto-dix", "s-ovidius", "s-owen-davies", "s-pablo-picasso", "s-pamela-digby", "s-paolo-borsellino", "s-papa-francis", "s-paul-pelliot", "s-paul-wittek", "s-pedro-luis-de-borja", "s-philipp-michael-de-newlinski", "s-philippe-pot", "s-pico-della-mirandola", "s-pierre-bourdieu", "s-pieter-bruegel", "s-pompeius", "s-prens-philip", "s-renee-pelagie", "s-richard-wagner", "s-richelieu", "s-robert-oppenheimer", "s-robert-pattinson", "s-robin-hood", "s-rodrigo-borgia", "s-rothschild-ailesi", "s-ryan-gosling", "s-saadia-gaon", "s-salvatore-riina", "s-sandro-botticelli", "s-serapis", "s-sigmund-freud", "s-simon-bolivar", "s-simonetta-vespucci", "s-tacitus", "s-tertullianus", "s-theodosius", "s-thomas-aquinas", "s-thomas-edison", "s-tiberius", "s-titus-burckhardt", "s-titus-livius", "s-vannozza-dei-cattanei", "s-vergilius", "s-victor-hugo", "s-victor-jacobson", "s-viii-innocentius", "s-vincent-van-gogh", "s-vito-cascioferro", "s-vito-genovese", "s-vivant-denon", "s-vladimir-nabokov", "s-voltaire", "s-wallis-simpson", "s-walter-raleigh", "s-william-blake", "s-william-lilly", "s-william-schaw", "s-william-shakespeare", "s-william-wallace", "s-winston-churchill", "s-woodrow-wilson", "s-xiv-louis", "s-yuval-noah-harari", "s-ze-ev-jabotinsky"]);
 const TRK=new Set("Caddesi Camii Kalesi Katedrali Hapishanesi Galerisi Saati ailesi Kardinal Aziz Papa Dr. Tiyatrosu Ulu Emiri Prens Prenses Müzesi Müzeleri Üniversitesi Kilisesi Sarayı Sultan Efendi Bey Paşa Han".split(" "));
 const UPAD=(s,id)=>/^@/.test(s)?s:YBAD.has(id)?s.split(/(\s+)/).map(w=>TRK.has(w)?w.toLocaleUpperCase("tr"):w.toUpperCase()).join(""):s.toLocaleUpperCase("tr");
+const OZ=[
+ {id:"yilbasi",g:md=>md>="12-31"||md<="01-01",b:y=>"MUTLU YILLAR!",x:(y,md)=>`${md>="12-31"?y+1:y} hepimize sağlık ve huzur getirsin.`,raf:"yilbasi"},
+ {id:"ramazan",g:(md,d)=>d>="2027-03-08"&&d<="2027-03-11",b:()=>"RAMAZAN BAYRAMINIZ MÜBAREK OLSUN!",v:"pb120fc191a",l:"Nerede O Eski Ramazanlar?"},
+ {id:"23nisan",g:md=>md==="04-23",b:()=>"23 NİSAN ULUSAL EGEMENLİK VE ÇOCUK BAYRAMI KUTLU OLSUN!",v:"pb51a48fae8",l:"Çocukluğun İcadı"},
+ {id:"1mayis",g:md=>md==="05-01",b:()=>"1 MAYIS EMEK VE DAYANIŞMA GÜNÜ KUTLU OLSUN!",v:"YhHcL4zm_TY",l:"Tarihte Kölelik, İsviçreli Çocuk İşçiler"},
+ {id:"19mayis",g:md=>md==="05-19",b:()=>"19 MAYIS ATATÜRK’Ü ANMA, GENÇLİK VE SPOR BAYRAMI KUTLU OLSUN!",h:"#ad-m-samsun",l:"Samsun’un anıldığı videolar"},
+ {id:"kurban",g:(md,d)=>d>="2027-05-15"&&d<="2027-05-19",b:()=>"KURBAN BAYRAMINIZ MÜBAREK OLSUN!",v:"GVQKhwF1wbA",l:"“Bayram Hatıraları”: Halit Fahri Ozansoy"},
+ {id:"30agustos",g:md=>md==="08-30",b:()=>"30 AĞUSTOS ZAFER BAYRAMI KUTLU OLSUN!",h:"#kronoloji",kr:1920,l:"1920’leri anan cümleler"},
+ {id:"29ekim",g:md=>md==="10-29",b:()=>"CUMHURİYET BAYRAMIMIZ KUTLU OLSUN!",x:y=>`${y-1923}. yıl`,v:"kPARAIDNF94",l:"“Cumhuriyet Fazilettir” Ne Demek?"},
+ {id:"cadilar",g:md=>md>="10-30"&&md<="11-05",b:()=>"CADILAR BAYRAMI ÖZEL",c:"#e8823a",raf:"korku"},
+ {id:"10kasim",g:md=>md==="11-10",b:()=>"MUSTAFA KEMAL ATATÜRK’Ü SAYGI VE ÖZLEMLE ANIYORUZ.",h:"#ad-s-ataturk",l:"Atatürk’ün anıldığı videolar",dark:1},
+ {id:"seb",g:md=>md==="12-17",b:()=>"ŞEB-İ ARÛS MÜBAREK BÂD!",c:"#5cc4a8",raf:"tasavvuf"},
+];
+const RAFLAR={
+ korku:{g:md=>md>="10-30"&&md<="11-05",ad:"KORKU RAFI",alt:"Cadılar Bayramı’na özel: hayaletler, vampirler, büyücüler ve lanetli mumyalar",r1:"#d9641e",r2:"#e8823a",
+  v:["lMwScNhH8QY","pb5ec6bb98d","-TVtMinv13k","5hDNfCGVoZ8","ZvjG1_xVqLY","s6p6YCfn2rE","pb053d41bbc","pbcb6bd980e","pbe8e341614","pb3b594a822","DuQ-gi6rIig","Z1jvw9PEKQg","pb1cf495080","xGfAECmU23A","pbc7db4050c"]},
+ tasavvuf:{g:md=>md==="12-17",ad:"TASAVVUF RAFI",alt:"Şeb-i Arûs’a özel: Mevlânâ, Mevlevîler ve tasavvuf yolları",r1:"#2e9b82",r2:"#5cc4a8",
+  v:["LfN9hZ2M7W8","Hn7bLjGLuus","fjIc6ENbACE","IOrucNS7ZAc","pbd244e7227","BhN8FbedN1E","9G0cmS9bJnc","-P-m_mORWQM","50YbHsYnwFc"]},
+ yilbasi:{g:md=>md>="12-25"||md<="01-02",ad:"YILBAŞI RAFI",alt:"Yeni yıla özel: Noel Baba’dan takvimlere, Pera Palas’ta gece yarısından zaman yolcularına",r1:"#2f6b3a",r2:"#ebb82f",
+  v:["1FtNCeP6oUE","pb053d41abf","yAHF1ab-k5U","fZqT8lOO2mo","jvFRafW4Vmw","pba30cb2169","pb06ce1cf6f","pb9c1b74df9","0EP9YKzIlI4"]}
+};
+const OZTEST=(new URLSearchParams(location.search)).get("ozel");
+function ozAktif(){
+  const d=new Date(Date.now()+3*36e5).toISOString().slice(0,10), md=d.slice(5);
+  if(OZTEST) return OZ.filter(o=>o.id===OZTEST);
+  let A=OZ.filter(o=>o.g(md,d));
+  if(A.length>1) A=A.filter(o=>!["ramazan","kurban"].includes(o.id)); // aynı güne denk gelirse milli gün öne geçer
+  return A;
+}
+let RAFGO=0, KRGO=0;
+function rafHTML(){
+  const md=new Date(Date.now()+3*36e5).toISOString().slice(5,10);
+  const k=OZTEST?(OZ.find(o=>o.id===OZTEST)||{}).raf:Object.keys(RAFLAR).find(k=>RAFLAR[k].g(md)); if(!k) return "";
+  const R=RAFLAR[k]; const vs=R.v.filter(id=>BYID[id]);
+  return `<section class="kr ${k}" id="raf" style="--kr:${R.r1};--kr2:${R.r2}"><div class="kr-h"><b>${R.ad}</b><i>${R.alt}</i></div><div class="kr-l">${vs.map(id=>`<a href="#${vh(id)}"><div class="th" style="${thumb(id)}"></div><span>${esc(BYID[id].t.replace(/^🔴\s*Canlı\s*\|\s*/,""))}</span></a>`).join("")}</div></section>`;
+}
+async function ozUygula(){
+  const A=ozAktif(); if(!A.length) return;
+  const d=new Date(Date.now()+3*36e5), y=d.getUTCFullYear(), md=d.toISOString().slice(5,10);
+  let sv; try{ sv=await (await fetch(`ozel/${A[0].id}.json`)).json(); }catch(e){ return; }
+  const par=A.map(o=>{
+    const R=o.raf?RAFLAR[o.raf]:null;
+    const ln=o.raf?`<a href="#giris" data-raf="1">${R.ad[0]+R.ad.slice(1).toLocaleLowerCase("tr").replace("rafı","Rafı")} →</a>`
+      :`<a href="${o.v?"#"+vh(o.v):o.h}"${o.kr?` data-kr="${o.kr}"`:""}>${o.l} →</a>`;
+    return `<b${o.c?` style="color:${o.c}"`:""}>${o.b(y)}</b>${o.x?o.x(y,md)+" ":""}· Arşivden: ${ln}`;
+  }).join(" &nbsp;·&nbsp; ");
+  const dk=A.some(o=>o.dark)?" dark":"";
+  $(".band").insertAdjacentHTML("afterbegin",`<div class="tm-l">${sv.L}</div><div class="tm-r">${sv.R}</div>`);
+  document.querySelector("header").insertAdjacentHTML("afterend",`<div class="tm-mob${dk}">${sv.M}</div><div class="tm-txt${dk}">${par}</div>`+(sv.S?`<div class="tm-side l">${sv.S}</div><div class="tm-side r">${sv.S}</div>`:""));
+}
+document.addEventListener("click",e=>{
+  const r=e.target.closest("a[data-raf]"); if(r){ if((location.hash||"#giris")==="#giris"){ e.preventDefault(); $("#raf")?.scrollIntoView({behavior:"smooth"}); } else RAFGO=1; return; }
+  const k=e.target.closest("a[data-kr]"); if(k){ KR.sel=+k.dataset.kr; KRGO=1; }
+});
+addEventListener("hashchange",()=>{ if(RAFGO){ RAFGO=0; setTimeout(()=>$("#raf")?.scrollIntoView(),60); } if(KRGO){ KRGO=0; setTimeout(()=>$("#kr-yil")?.scrollIntoView(),60); } });
 const SOZ=[["İyi tarihçi efsanelerdeki insan yiyen dev gibidir. İnsan etinin kokusunu nerede alırsa avının da orada olduğunu bilir.", "Marc Bloch", "Tarihçinin Zanaatı", "SPklN11LcFY", 1415], ["Ben bir antikacı olsaydım gözüm eski şeylerde olurdu. Ancak ben bir tarihçiyim. Bu yüzden hayatı seviyorum.", "Henri Pirenne", "Bloch'un aktarımıyla", "SPklN11LcFY", 1530], ["İnsanlar babalarından ziyade kendi zamanlarına benzerler.", "Arap atasözü", "Bloch'un aktarımıyla", "SPklN11LcFY", 1692], ["Geçmişin bilinmesinin bugünün anlaşılmasına yol açacağı ne kadar kesinse, bugüne tamamen yabancı kalan birinin geçmişi anlamak için harcayacağı çaba da o kadar nafiledir.", "Marc Bloch", "Tarihçinin Zanaatı", "SPklN11LcFY", 1483], ["Büyünün temel kavrayışı modern bilimin kavrayışıyla aynıdır.", "James George Frazer", "Altın Dal", "ZvjG1_xVqLY", 772], ["Dilexit veritatem. (Hakikati sevdi.)", "Marc Bloch'un mezar taşı", "", "SPklN11LcFY", 2625], ["Bir tarihsel olayı, örneğin Borodino Savaşı'nı, ancak ona katılan herkesin faaliyetlerini incelerseniz anlayabilirsiniz.", "Tolstoy", "Ginzburg'un aktarımıyla", "HCxRmIW4if0", 2194], ["Francesco Montereale ile konuştum ve ona gerçek inancın ne olduğunu bilmediğimizi söyledim.", "Menocchio, Engizisyon sorgusunda", "Ginzburg, Peynir ve Kurtlar", "HCxRmIW4if0", 1936], ["Büyü, insanın bilgisinde bir boşluk olduğu fakat yine de yoluna devam etmek zorunda kaldığı yerde tehlikeli uçurumları aşmanın bir yoludur.", "Bronisław Malinowski", "", "ZvjG1_xVqLY", 310], ["Acı çekenlere merhamet göstermek insani bir davranıştır.", "Boccaccio", "Decameron", "hFlveQHd4mo", 2029], ["Pekâlâ, ama batıl inancı ortadan kaldırmayı başardığınızı varsayalım. Yerine ne koyacaksınız?", "Casanova, Voltaire'e", "Hayatımın Hikâyesi", "uL0AzLEGOi4", 1820], ["İnsanlığı onu yiyip bitiren vahşi bir hayvandan kurtaracak olsam, yerine ne koymayı düşündüğüm mü sorulacak?", "Voltaire, Casanova'ya", "Hayatımın Hikâyesi", "uL0AzLEGOi4", 1834], ["Biz Yunanlıların öldüğümüz ve sadece yaşıyor gibi göründüğümüz doğru değil mi? Ya da biz yaşıyoruz da hayat mı öldü?", "Palladas", "Yunan Antolojisi", "aBGRLlvyOGE", 1461], ["Carpe diem demişti Horatius. Ye, iç ve neşeli ol. Çünkü yarın sonsuza dek ölü olacaksın.", "Catherine Nixey", "Karanlık Çağ", "aBGRLlvyOGE", 1393], ["Kasıtsız kanıtlar en iyi kanıtlardır.", "Marc Bloch", "Tarihçinin Zanaatı", "SPklN11LcFY", 2314], ["Bir olana bilgeler birçok unvan verirler.", "Rigveda", "I.164.46", "WBP4FYmYke4", 516], ["Orada hiç şüphesiz sormak yüzünden ölüme mahkûm edilmek tehlikesi de yoktur.", "Sokrates", "Platon, Sokrates'in Savunması", "8Vmx6FMGfAY", 2097], ["Ben bu dünyada bir ağacın altında gölgelenen, sonra da oradan kalkıp giden bir yolcu gibiyim.", "Hz. Muhammed", "Tirmizî, Zühd 44", "7fjLy1-chJk", 1856], ["Sır, talebenin anlamadığı, hocanın anladığı şeydir. Sırların sırrı her ikisinin de anlamadığı şeydir.", "Bir Kabala özdeyişi", "", "fjIc6ENbACE", 678], ["Seni ben biçmedim, seni ben öğütmedim, fırına da ben vermedim. Bunları başkası yaptı ve bana getirdi. Ben şimdi seni günahsızca yiyorum.", "Maniheist seçilmişlerin ekmeğe hitabı", "Acta Archelai", "bJhiS_C0STo", 1444], ["Tanrı zenginlere torpil geçiyor. Ancak ölüm herkes için eşit.", "Vaftiz Babası Ölüm masalı", "Fransız anlatımı", "DuQ-gi6rIig", 1807], ["Oğlum, savaşa gitmezsen uzun yaşar ve mutlu ölürsün. Ancak unutulursun. Fakat gidersen ölümsüz bir savaşçı olursun.", "Thetis, oğlu Akhilleus'a", "İlyada", "YY5XCYEboxI", 2484], ["Onlarla konuşmak, onların arasında yaşamak, onlara soru sormak ne sonsuz bir zevk olacaktır benim için.", "Sokrates", "Platon, Sokrates'in Savunması", "8Vmx6FMGfAY", 2083], ["Evet, kaçacağım ama ellerimle ve ayaklarımla değil.", "Brutus", "Plutarkhos, Brutus", "hihSmqNl8wQ", 1977], ["Özgürlük her zaman farklı düşünen insanlar için özgürlüktür.", "Rosa Luxemburg", "Rus Devrimi", "4H-EUE34Lrk", 2623], ["Bugün öl ki sonsuza dek yaşayabilesin.", "Erken dönem keşişlerin öğüdü", "Nixey'in aktarımıyla", "aBGRLlvyOGE", 1407], ["Özel kötülükler kamusal bir fayda üretebilir.", "Bernard Mandeville", "Arılar Masalı", "uM-5NRewuFg", 1901], ["Ticaret barbarca âdetleri yumuşatır ve parlatır.", "Montesquieu", "Kanunların Ruhu", "uM-5NRewuFg", 2068], ["Hakkımda kötü şeyler yazılmasını unutulmaya tercih ederim.", "Pamela Harriman", "", "iIHF-BUdZE4", 1218], ["Nakışlar dolapta saklıdır, nakkaş ise toprakta gömülü.", "Hattat Aziz Rifâî'nin işlediği Arapça ibare", "", "iBwIU7gfP5I", 235]];
 function sozHTML(){
   const [q,w,k,id,t]=SOZ[Math.floor(Math.random()*SOZ.length)]; const v=BYID[id];
@@ -880,7 +961,7 @@ Promise.all([getJSON("data.json", n=>{ $("#ld").textContent=`Katalog yükleniyor
   WORKS.forEach(w=>{ const kc={}; w.uses.forEach(s=>s.v.k.forEach((k,j)=>kc[k]=(kc[k]||0)+(j?1:2))); w.ks=Object.keys(kc).sort((a,b)=>kc[b]-kc[a]||KIX(a)-KIX(b)); w.k1=w.ks[0]||""; w.key=fold(w.raw+" "+w.uses.map(s=>s.v.t).join(" ")+" "+w.ks.map(KAD).join(" ")); w.mc=w.uses.reduce((a,s)=>a+(s.mc||0),0); });
   $("#tag").textContent=`Videolardaki kaynakların kataloğu · ${V.filter(v=>!v.pd).length} video · ${V.filter(v=>v.pd).length} podcast bölümü · ${WORKS.length} eser`;
   $("#upd").textContent=`Son güncelleme: ${fdate(V[0].d)} tarihli videoya kadar.`;
-  route(); loadDetay();
+  route(); loadDetay(); ozUygula();
 }).catch(()=>{ $("#ld").textContent="Katalog yüklenemedi. Sayfayı yenileyin."; });
 }
 </script>
