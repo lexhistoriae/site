@@ -202,6 +202,19 @@ a.hsl:hover{border-color:var(--ink)}
 .icindekiler a .dots{flex:1;border-bottom:2px dotted rgba(20,17,13,.5);transform:translateY(5px);min-width:10px}
 .icindekiler a em{font-size:15px;color:var(--red);white-space:nowrap}
 .icindekiler a:hover b{color:var(--red)}
+.ak{display:flex;flex-direction:column;gap:8px;background:var(--card);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:16px 18px;text-decoration:none;color:var(--ink)}
+.ak:hover{box-shadow:6px 6px 0 var(--red)}
+.ak-t{font:400 12px/1 "Alfa Slab One",Rockwell,serif;letter-spacing:.1em;color:var(--red)}
+.ak-k{font-size:19px;line-height:1.35}
+.ak-v{font:italic 14px "Old Standard TT",serif;opacity:.8}
+.ak-g{font:400 14px/1 "Alfa Slab One",Rockwell,serif;margin-top:2px}
+.hso{position:relative;display:flex;flex-direction:column;gap:6px;background:#e3b3c3;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:16px 18px}
+.hso-s{position:absolute;top:12px;right:14px;font:400 12px/1 "Alfa Slab One",Rockwell,serif;letter-spacing:.06em;color:#2f6b3a;border:2px solid #2f6b3a;padding:5px 7px;transform:rotate(6deg)}
+.hso-a{font:400 24px/1.1 "Alfa Slab One",Rockwell,serif;padding-right:96px}
+.hso-l{font:400 13px/1.3 "Alfa Slab One",Rockwell,serif;color:var(--ink)}
+.icindekiler a em strong{font:400 23px/1 "Alfa Slab One",Rockwell,serif;color:var(--red);font-weight:400;margin:0 2px}
+.icindekiler a{min-height:58px}
+@media(max-width:1000px){a.row.on7{display:none}}
 @media(max-width:760px){.icindekiler{grid-template-columns:1fr}.icindekiler a b{font-size:17px}.icindekiler a em{font-size:14px}}
 .arsiv{position:absolute;right:max(16px,4vw);top:14px;z-index:2;color:#f2654a;text-decoration:none;font:400 17px/1 "Alfa Slab One",Rockwell,serif;letter-spacing:.24em;margin-right:-.24em}
 .arsiv:hover{color:#ff7a5c}
@@ -331,7 +344,7 @@ function giris(){
   const v=YV[0], nk=ALLS.length, ne=ALLE.length;
   const withCh = YV.filter(x=>x.ch.length>3); const rv = withCh[Math.floor(Math.random()*withCh.length)];
   const rc = rv.ch[1+Math.floor(Math.random()*(rv.ch.length-2))];
-  const gates=[["VİDEOLAR","#videolar",PAPER.videolar,`${YV.length} video, ${PD.length} podcast bölümü`],["KAYNAKLAR","#kaynaklar",PAPER.kaynaklar,`${WORKS.length} eser`],["KRONOLOJİ","#kronoloji",PAPER.kronoloji,`${V.filter(v=>v.p).length} video, ${ne} tarihli anma`],["KONULAR","#konular",PAPER.konular,`${KN.konular.length} konu`],["ŞAHISLAR","#sahislar",PAPER.sahislar,DZOK?`${DZ.filter(x=>x.t==="P").length} kişi`:"kişiler"],["MEKÂNLAR","#mekanlar",PAPER.mekanlar,DZOK?`${DZ.filter(x=>x.t==="M").length} yer`:"yerler"],["KONUKLAR","#konuklar",PAPER.konuklar,KG.length?`${KG.length} konuk`:"konuklar"],["HİLALSHOW","#hilalshow",PAPER.hilalshow,`${HS?HS.oneriler.length:""} öneri`],["HAKKINDA","#hakkinda",PAPER.hakkinda,"kanal ve katalog"]];
+  const gates=[["VİDEOLAR","#videolar",PAPER.videolar,`${YV.length} video · ${PD.length} podcast`],["KAYNAKLAR","#kaynaklar",PAPER.kaynaklar,`${WORKS.length} eser`],["KRONOLOJİ","#kronoloji",PAPER.kronoloji,`${V.filter(v=>v.p).length} video, ${ne} tarihli anma`],["KONULAR","#konular",PAPER.konular,`${KN.konular.length} konu`],["ŞAHISLAR","#sahislar",PAPER.sahislar,DZOK?`${DZ.filter(x=>x.t==="P").length} kişi`:"kişiler"],["MEKÂNLAR","#mekanlar",PAPER.mekanlar,DZOK?`${DZ.filter(x=>x.t==="M").length} yer`:"yerler"],["KONUKLAR","#konuklar",PAPER.konuklar,KG.length?`${KG.length} konuk`:"konuklar"],["HİLALSHOW","#hilalshow",PAPER.hilalshow,`${HS?HS.oneriler.length:""} öneri`],["HAKKINDA","#hakkinda",PAPER.hakkinda,"kanal ve katalog"]];
   return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;align-items:center">
    <div style="display:flex;flex-direction:column;gap:16px">
     <h1 class="af" style="margin:0;font-size:clamp(32px,5vw,56px);line-height:1.02">Videolarda geçen her kitap, kişi, yer ve tarih — dakikasıyla.</h1>
@@ -345,12 +358,17 @@ function giris(){
   </div>
   ${neredeHTML()}
   ${seckiHTML()}
-  <div class="sec">SİTENİN BÖLÜMLERİ</div>
-  <div class="icindekiler">${gates.map(([t,h,c,n])=>`<a href="${h}"><i style="background:${c}"></i><b>${({"VİDEOLAR":"Videolar","KAYNAKLAR":"Kaynaklar","KRONOLOJİ":"Kronoloji","KONULAR":"Konular","ŞAHISLAR":"Şahıslar","MEKÂNLAR":"Mekânlar","KONUKLAR":"Konuklar","HİLALSHOW":"HilalShow","HAKKINDA":"Hakkında"})[t]||t}</b><span class="dots"></span><em>${h==="#kronoloji"?`${ne} tarihli anma`:n}</em></a>`).join("")}</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;align-items:start">
-   <div><div class="sec">ÖNCEKİ VİDEOLAR</div>${YV.slice(1,6).map(x=>`<a class="row" href="#${vh(x.id)}" style="text-decoration:none"><span class="muted">${fdate(x.d)}</span><b>${esc(x.t)}</b></a>`).join("")}<p><a class="af" href="#videolar" style="text-decoration:none">Bütün videolar →</a></p>${PD.length?`<div class="sec">ACÂİB VE GARÂİB · SON BÖLÜM</div><a class="row" href="#${vh(PD[0].id)}" style="text-decoration:none"><span class="muted">${fdate(PD[0].d)}</span><b>${esc(PD[0].t)}</b></a><p><a class="af" href="#acaib" style="text-decoration:none">Bütün bölümler →</a></p>`:""}</div>
-   <div><div class="sec">ARŞİVDEN BİR AN</div><div style="background:var(--ink);color:var(--card);padding:18px 20px;box-shadow:6px 6px 0 var(--red)"><div class="af" style="font-size:28px;line-height:1.1">${esc(rc[1])}</div><div class="muted" style="margin-top:8px">${esc(rv.t)} · ${mmss(rc[0])}</div><a href="${yt(rv.id,rc[0])}" class="af" style="display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-size:15px;padding:0 14px;background:var(--paper);color:var(--ink);text-decoration:none">▶ O ana git</a><div style="font-size:14px;margin-top:10px;opacity:.75">Her açılışta arşivden rastgele bir bölüm.</div></div></div>
-  </div>`;
+   <div><div class="sec">ÖNCEKİ VİDEOLAR</div>${YV.slice(1,8).map((x,i)=>`<a class="row${i>=5?" on7":""}" href="#${vh(x.id)}" style="text-decoration:none"><span class="muted">${fdate(x.d)}</span><b>${esc(x.t)}</b></a>`).join("")}<p><a class="af" href="#videolar" style="text-decoration:none">Bütün videolar →</a></p>${PD.length?`<div class="sec">ACÂİB VE GARÂİB · SON BÖLÜM</div><a class="row" href="#${vh(PD[0].id)}" style="text-decoration:none"><span class="muted">${fdate(PD[0].d)}</span><b>${esc(PD[0].t)}</b></a><p><a class="af" href="#acaib" style="text-decoration:none">Bütün bölümler →</a></p>`:""}</div>
+   <div><div class="sec">ARŞİVDEN BİR AN</div><div style="background:var(--ink);color:var(--card);padding:18px 20px;box-shadow:6px 6px 0 var(--red)"><div class="af" style="font-size:28px;line-height:1.1">${esc(rc[1])}</div><div class="muted" style="margin-top:8px">${esc(rv.t)} · ${mmss(rc[0])}</div><a href="${yt(rv.id,rc[0])}" class="af" style="display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-size:15px;padding:0 14px;background:var(--paper);color:var(--ink);text-decoration:none">▶ O ana git</a><div style="font-size:14px;margin-top:10px;opacity:.75">Her açılışta arşivden rastgele bir bölüm.</div></div>
+    ${(()=>{ const K=WORKS.filter(w=>w.type==="Kitap"&&w.uses.length); if(!K.length) return ""; const w=K[Math.floor(Math.random()*K.length)]; const vs=[...new Map(w.uses.map(u=>[u.v.id,u.v])).values()].sort((a,b)=>b.d.localeCompare(a.d));
+      return `<div class="sec" style="margin-top:34px">ARŞİVDEN BİR KİTAP</div><a class="ak" href="#kunye-${w.h}"><span class="ak-t">KİTAP${w.y?` · ${w.y}`:""}</span><span class="ak-k">${fk(w.raw)}</span><span class="ak-v">${vs.length} videoda kaynak: ${vs.slice(0,2).map(v=>esc(v.t)).join(" · ")}${vs.length>2?" …":""}</span><span class="ak-g">Künyeye git →</span></a>`; })()}
+    ${(()=>{ if(!HS||!HS.oneriler) return ""; const O=HS.oneriler.filter(o=>o[3]==="Öneriyor"&&o[5]&&o[5].length); if(!O.length) return ""; const o=O[Math.floor(Math.random()*O.length)], [vid,t]=o[5][0], vv=BYID[vid];
+      return `<div class="sec" style="margin-top:34px">HİLALSHOW'DAN BİR ÖNERİ</div><div class="hso"><span class="hso-s">ÖNERİYOR</span><span class="ak-t" style="color:var(--ink);opacity:.7">${esc(o[0].toLocaleUpperCase("tr"))}</span><span class="hso-a">${esc(o[1])}</span>${o[2]?`<span class="muted">${esc(o[2])}</span>`:""}${o[4]?`<span style="font-size:15px">${/^[“"]/.test(o[4])?esc(o[4]):`“${esc(o[4])}”`}</span>`:""}<span style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">${vv?`<a class="hso-l" href="${yt(vid,t)}">▶ ${mmss(t)} · ${esc(vv.t.length>48?vv.t.slice(0,46)+"…":vv.t)}</a>`:""}<a class="hso-l" href="#hilalshow">Bütün öneriler →</a></span></div>`; })()}
+   </div>
+  </div>
+  <div class="sec">SİTENİN BÖLÜMLERİ</div>
+  <div class="icindekiler">${gates.map(([t,h,c,n])=>`<a href="${h}"><i style="background:${c}"></i><b>${({"VİDEOLAR":"Videolar","KAYNAKLAR":"Kaynaklar","KRONOLOJİ":"Kronoloji","KONULAR":"Konular","ŞAHISLAR":"Şahıslar","MEKÂNLAR":"Mekânlar","KONUKLAR":"Konuklar","HİLALSHOW":"HilalShow","HAKKINDA":"Hakkında"})[t]||t}</b><span class="dots"></span><em>${esc(h==="#kronoloji"?`${ne} tarihli anma`:n).replace(/(\d+)/g,"<strong>$1</strong>")}</em></a>`).join("")}</div>`;
 }
 let SK=null, ET=[];
 function neredeHTML(){
