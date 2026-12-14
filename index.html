@@ -128,6 +128,24 @@ form.s button{font-family:"Alfa Slab One",Rockwell,serif;border:0;background:var
 .kr-l span{font-size:15px;line-height:1.25}
 .kr-l a:hover span{text-decoration:underline}
 @media(max-width:700px){.kr-l{grid-auto-columns:78%}}
+.kmp{background:var(--card);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--red);padding:20px 24px 24px;margin:34px 0 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:center}
+.kmp-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.kmp-h span{font:400 15px/1.2 "Alfa Slab One",Rockwell,serif;letter-spacing:.12em}
+.kmp-h em{font:400 13px/1 "Alfa Slab One",Rockwell,serif;font-style:normal;letter-spacing:.08em;background:var(--red);color:var(--card);padding:5px 8px}
+.kmp-k{margin:12px 0 0;font:italic 20px/1.25 "Old Standard TT",serif}
+.kmp-b{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:6px 0 4px}
+.kmp-b b{font:400 108px/.9 "Alfa Slab One",Rockwell,serif;color:var(--red);letter-spacing:-.02em}
+.kmp-b span{font:400 42px/1 "Alfa Slab One",Rockwell,serif;letter-spacing:.04em}
+.kmp-n{margin:0 0 14px;font-size:16px}
+.kmp-a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;background:var(--ink);color:var(--card);font:400 16px "Alfa Slab One",Rockwell,serif;letter-spacing:.04em;text-decoration:none}
+.kmp-a:hover{background:var(--red)}
+.kmp-r{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+.kmp-r a{display:flex;flex-direction:column;gap:6px;color:var(--ink);text-decoration:none}
+.kmp-r img{width:100%;height:auto;aspect-ratio:259/420;object-fit:contain;object-position:left bottom;filter:drop-shadow(4px 4px 0 var(--ink));transition:transform .15s}
+.kmp-r a:hover img{transform:translate(-2px,-2px)}
+.kmp-r b{font:400 14px/1.15 "Alfa Slab One",Rockwell,serif;margin-top:6px}
+.kmp-r span{font:italic 14px/1.25 "Old Standard TT",serif}
+@media(max-width:760px){.kmp-h span{font-size:12px;letter-spacing:.08em}.kmp{grid-template-columns:1fr;gap:18px;padding:16px 14px 18px;margin:26px -2px 6px}.kmp-b b{font-size:84px}.kmp-b span{font-size:32px}.kmp-r{gap:10px}.kmp-r b{font-size:12px}.kmp-r span{display:none}}
 .ner2{background:var(--ink);color:var(--card);padding:20px 24px 24px;margin:34px 0 10px;box-shadow:7px 7px 0 var(--red);position:relative}
 .ner2-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:2px solid rgba(247,236,208,.35);padding-bottom:10px;margin-bottom:18px}
 .ner2-h b{font:400 34px/1 "Alfa Slab One",Rockwell,serif;color:#ebb82f;letter-spacing:.02em}
@@ -532,6 +550,7 @@ function giris(){
   </div>
   ${sozHTML()}
   ${neredeHTML()}
+  ${kampanyaHTML()}
   ${seckiHTML()}
   ${rafHTML()}
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;align-items:start">
@@ -611,6 +630,17 @@ function sozHTML(){
   const ad=`<b>${esc(w)}</b>${k?` · <i>${esc(k)}</i>`:""}`;
   const ln=v?`<a href="${yt(id,t)}"${ISP(id)?"":' target="_blank" rel="noopener"'} title="${r?"İlgili video: ":""}${esc(v.t)}${ISP(id)?"":" · "+mmss(t)}">${ad}</a>`:ad;
   return `<figure class="aq-b" style="margin-left:auto;margin-right:auto"><q>${esc(q)}</q><small>— ${ln}</small></figure>`;
+}
+function kampanyaHTML(){
+  const bugun=new Date(Date.now()+3*36e5).toISOString().slice(0,10), BAS="2026-12-15", BIT="2026-12-25";
+  if(bugun>BIT) return "";
+  const n=Math.round((Date.parse(BIT)-Date.parse(bugun))/864e5);
+  const durum=bugun<BAS?(Date.parse(BAS)-Date.parse(bugun)===864e5?"YARIN BAŞLIYOR":"15 ARALIK’TA BAŞLIYOR"):n===0?"SON GÜN":`${n} GÜN KALDI`;
+  const K=[["https://otuken.com.tr/kitap/suret-perdesi-706252","suret-perdesi","Suret Perdesi","Sahne Sanatları ve Dervişler"],
+   ["https://www.otuken.com.tr/fakirizm","fakirizm","Fakirizm","Keramet mi? Düzenbazlık mı?"],
+   ["https://www.otuken.com.tr/ugursuz-rivayetler-10-kitap","kafter","Kafter","Uğursuz Rivayetler setinde (10 kitap)"],
+   ["https://www.otuken.com.tr/tahra-beyin-akillara-durgunluk-veren-maceralari","tahra-bey","Tahra Bey’in Akıllara Durgunluk Veren Maceraları","Hayatıhakikiye Tefrikaları · yayına hazırlayan"]];
+  return `<section class="kmp" aria-label="Ötüken Neşriyat indirimi"><div><div class="kmp-h"><span>ÖTÜKEN NEŞRİYAT · 15–25 ARALIK</span><em>${durum}</em></div><p class="kmp-k">Mustafa B. Bozkurt’un Ötüken’den çıkan kitapları</p><div class="kmp-b"><b>%50</b><span>İNDİRİM</span></div><p class="kmp-n">otuken.com.tr ve Ötüken mobil uygulamasında · kampanya 50.000 kitapla sınırlıdır</p><a class="kmp-a" href="https://www.otuken.com.tr/yazar/mustafa-b-bozkurt-1814" target="_blank" rel="noopener">Ötüken’de kitaplarım<i class=ix></i></a></div><div class="kmp-r">${K.map(([u,f,t,a])=>`<a href="${u}" target="_blank" rel="noopener"><img src="kampanya/${f}.webp" alt="${esc(t)} kapağı" width="259" height="420" loading="lazy"><b>${esc(t)}</b><span>${esc(a)}</span></a>`).join("")}</div></section>`;
 }
 function neredeHTML(){
   const bugun=new Date(Date.now()+3*36e5).toISOString().slice(0,10);
