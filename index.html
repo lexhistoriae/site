@@ -74,6 +74,73 @@ form.s button{font-family:"Alfa Slab One",Rockwell,serif;border:0;background:var
 @media (max-width:760px){ .chips.sc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;-webkit-overflow-scrolling:touch} .chips.sc::-webkit-scrollbar{display:none} .chips.sc>*{flex:0 0 auto} }
 .secki{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
 .nerede{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
+.ner2{background:var(--ink);color:var(--card);padding:20px 24px 24px;margin:34px 0 10px;box-shadow:7px 7px 0 var(--red);position:relative}
+.ner2-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:2px solid rgba(247,236,208,.35);padding-bottom:10px;margin-bottom:18px}
+.ner2-h b{font:400 34px/1 "Alfa Slab One",Rockwell,serif;color:#ebb82f;letter-spacing:.02em}
+.ner2-h span{font:italic 16px "Old Standard TT",serif;opacity:.85}
+.ner2-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ner2-l .tk:first-child{grid-column:1/-1}
+.ner2-x{margin-top:18px}
+.tk-s{display:none}
+@media(min-width:761px){
+ .ner2-l .tk.hs{grid-template-columns:118px minmax(0,1fr) 210px}
+ .ner2-l .tk:first-child .tk-k{display:none}
+ .tk-s{display:flex;flex-direction:column;align-items:center;justify-content:center;grid-column:3;grid-row:1;align-self:center;justify-self:center;padding:14px 18px;background:#2e7d32;color:#fff;box-shadow:4px 4px 0 var(--ink);transform:rotate(-6deg);text-align:center;line-height:1}
+ .tk-s b{font:400 54px/.9 "Alfa Slab One",Rockwell,serif}
+ .tk-s span{font:400 14px/1.1 "Alfa Slab One",Rockwell,serif;letter-spacing:.06em;margin-top:4px;max-width:120px}
+}
+
+@media(min-width:761px){.ner2 .tkr.fz{display:none}.ner2.acik .tkr.fz{display:grid}.ner2.acik .tkr-m2{display:none}}
+.tkr-m2{display:block;margin:12px auto 0;font:400 14px/1 "Alfa Slab One",Rockwell,serif;background:transparent;color:#ebb82f;border:2px solid #ebb82f;padding:10px 16px;cursor:pointer}
+.tkr-m2:hover{background:#ebb82f;color:var(--ink)}
+@media(max-width:760px){.tkr-m2{display:none}}
+.tk-k{background:#2e7d32!important;color:#fff!important;display:inline-block;transform:rotate(-4deg);box-shadow:2px 2px 0 var(--ink)}
+
+.ner2-x>span small{display:none}
+@media(max-width:760px){
+ .ner2-x>span{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+ .ner2-x>span small{display:inline;font:italic 13px "Old Standard TT",serif;letter-spacing:0;color:var(--card);opacity:.75}
+ .tkr-w{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:14px;margin:12px -14px 0;padding:0 14px 10px;scrollbar-width:thin;scrollbar-color:#ebb82f transparent}
+ .tkr{flex:0 0 80%;scroll-snap-align:start;align-items:start;border:1.5px solid rgba(247,236,208,.35);border-bottom:1.5px solid rgba(247,236,208,.35)!important;padding:12px;align-content:start;grid-template-rows:auto 1fr}
+ .tkr-l{align-self:end}
+ .tkr{align-items:start}.tkr-d{margin-top:22px}.ner2-x>span{gap:12px}.ner2-x>span small{margin-left:auto}.tkr{padding:12px 12px 12px 0}
+}
+
+.ner2-x>span{display:block;font:400 14px/1 "Alfa Slab One",Rockwell,serif;letter-spacing:.14em;color:#ebb82f;padding-bottom:8px;border-bottom:2px solid rgba(247,236,208,.35)}
+.tkr{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px dashed rgba(247,236,208,.3)}
+.tkr:last-child{border-bottom:0}
+.tkr-d{background:var(--red);color:#fff;text-align:center;padding:7px 2px 6px;line-height:1}
+.tkr-d b{display:block;font:400 26px/1 "Alfa Slab One",Rockwell,serif}.tkr-d b.r{font-size:18px}
+.tkr-d i{font:700 11px "Old Standard TT",serif;font-style:normal;letter-spacing:.12em}
+.tkr-m{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tkr-m em{font:400 11px/1 "Alfa Slab One",Rockwell,serif;font-style:normal;letter-spacing:.08em;color:#f2654a}
+.tkr-m b{font:400 19px/1.15 "Alfa Slab One",Rockwell,serif;color:var(--card)}
+.tkr-m span{font:italic 14px "Old Standard TT",serif;color:var(--card);opacity:.75}
+.tkr-l{font:400 13px/1 "Alfa Slab One",Rockwell,serif;border:2px solid var(--card);color:var(--card);padding:8px 11px;text-decoration:none;white-space:nowrap}
+.tkr-l:hover{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:760px){.tkr{grid-template-columns:56px minmax(0,1fr);gap:12px}.tkr-l{grid-column:2;justify-self:start;padding:7px 9px}.tkr-m b{font-size:17px}}
+
+.tk.s{min-height:0;grid-template-columns:84px minmax(0,1fr)}.tk.s .tk-d b{font-size:32px}.tk.s .tk-d b.r{font-size:22px}.tk.s .tk-d i{font-size:12px}.tk.s .tk-a{font-size:18px}.tk.s .tk-m{padding:10px 14px 12px 18px;gap:3px}.tk.s .tk-l{font-size:13px;padding:8px 11px;margin-top:5px;box-shadow:2px 2px 0 var(--ink)}.tk.s .tk-k{display:none}
+@media(max-width:760px){.ner2-l{grid-template-columns:1fr;gap:12px}.tk.s{grid-template-columns:72px minmax(0,1fr)}.tk.s .tk-l{align-self:flex-start}}
+
+.tk{display:grid;grid-template-columns:118px minmax(0,1fr);background:var(--card);color:var(--ink);position:relative;min-height:150px}
+.tk-d{background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 6px;border-right:3px dashed var(--card);position:relative}
+.tk-d::before,.tk-d::after{content:"";position:absolute;right:-12px;width:22px;height:22px;border-radius:50%;background:var(--ink)}
+.tk-d::before{top:-11px}.tk-d::after{bottom:-11px}
+.tk-d b{font:400 46px/1 "Alfa Slab One",Rockwell,serif}.tk-d b.r{font-size:30px}
+.tk-d i{font:700 15px/1.2 "Old Standard TT",serif;font-style:normal;letter-spacing:.16em;margin-top:4px}
+.tk-d small{font-size:12px;letter-spacing:.12em;opacity:.85}
+.tk-m{padding:14px 18px 16px 22px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.tk-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tk-t{font:400 12px/1 "Alfa Slab One",Rockwell,serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.tk-k{font:400 12px/1 "Alfa Slab One",Rockwell,serif;letter-spacing:.06em;background:var(--ink);color:#ebb82f;padding:4px 7px;animation:tkp 1.6s ease-in-out infinite}
+@keyframes tkp{50%{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.tk-k{animation:none}}
+.tk-a{font:400 24px/1.12 "Alfa Slab One",Rockwell,serif}
+.tk-l{align-self:flex-start;margin-top:8px;font:400 15px/1 "Alfa Slab One",Rockwell,serif;background:var(--red);color:#fff;padding:11px 16px;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.tk-l:hover{background:var(--ink);color:#ebb82f}
+@media(max-width:760px){.ner2{padding:16px 14px 18px;margin:26px -2px 6px}.ner2-h b{font-size:27px}.tk{grid-template-columns:92px minmax(0,1fr)}.tk-d b{font-size:38px}.tk-d b.r{font-size:24px}.tk-a{font-size:20px}.tk-m{padding:12px 12px 14px 18px}.tk-l{align-self:stretch;text-align:center}}
+
 @media(max-width:760px){.nerede{grid-template-columns:1fr}}
 .etk{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(20,17,13,.35)}
 .etk-d{text-align:center;color:var(--red);border:2.5px solid var(--red);border-radius:5px;padding:6px 2px 5px;transform:rotate(-3deg);background:rgba(255,255,255,.12)}
@@ -276,8 +343,8 @@ function giris(){
     <div style="aspect-ratio:16/9;${thumb(v.id)}display:flex;align-items:center;justify-content:center"><span style="width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px">▶</span></div>
     <span class="af" style="font-size:22px;line-height:1.15">${esc(v.t)}</span><span class="muted">${v.ch.length} bölüm · ${v.s.length} künye · ${v.ev.length} tarihli anma</span></a>
   </div>
-  ${seckiHTML()}
   ${neredeHTML()}
+  ${seckiHTML()}
   <div class="sec">SİTENİN BÖLÜMLERİ</div>
   <div class="icindekiler">${gates.map(([t,h,c,n])=>`<a href="${h}"><i style="background:${c}"></i><b>${({"VİDEOLAR":"Videolar","KAYNAKLAR":"Kaynaklar","KRONOLOJİ":"Kronoloji","KONULAR":"Konular","ŞAHISLAR":"Şahıslar","MEKÂNLAR":"Mekânlar","KONUKLAR":"Konuklar","HİLALSHOW":"HilalShow","HAKKINDA":"Hakkında"})[t]||t}</b><span class="dots"></span><em>${h==="#kronoloji"?`${ne} tarihli anma`:n}</em></a>`).join("")}</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;align-items:start">
@@ -288,15 +355,18 @@ function giris(){
 let SK=null, ET=[];
 function neredeHTML(){
   const bugun=new Date(Date.now()+3*36e5).toISOString().slice(0,10);
-  const L=(ET||[]).filter(e=>(e.bit||e.t)>=bugun).sort((a,b)=>a.t.localeCompare(b.t)).slice(0,6);
+  const L=(ET||[]).filter(e=>(e.bit||e.t)>=bugun).sort((a,b)=>a.t.localeCompare(b.t)).slice(0,8);
   if(!L.length) return "";
   const AY=["OCA","ŞUB","MAR","NİS","MAY","HAZ","TEM","AĞU","EYL","EKİ","KAS","ARA"];
   const gun=d=>{ const [y,m,g]=d.split("-"); return [+g,AY[+m-1],y]; };
-  const row=e=>{ const [g,a,y]=gun(e.t), b=e.bit&&e.bit!==e.t?gun(e.bit):null;
-    return `<div class="etk"><div class="etk-d"><b class="${b?"r":""}">${g}${b?`<span>–${b[0]}</span>`:""}</b><i>${a}${b&&b[1]!==a?`–${b[1]}`:""}</i><small>${y}</small></div>
-    <div class="etk-m"><span class="etk-t">${esc(e.tur||"")}</span><span class="af" style="font-size:19px;line-height:1.15">${esc(e.ad)}</span><span class="muted" style="font-size:15px">${esc([e.saat,e.yer,e.kurum].filter(Boolean).join(" · "))}</span>${e.not?`<span style="font-size:15px">${esc(e.not)}</span>`:""}</div>
-    ${e.link?`<a class="etk-l" href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.dugme||"Ayrıntı")} ↗</a>`:""}</div>`; };
-  return `<div class="sec" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><span>NEREDEYİZ?</span><span class="muted" style="font:italic 15px 'Old Standard TT',serif">Geziler, seminerler, imza günleri</span></div><div class="nerede">${L.map(row).join("")}</div>`;
+  const kalan=d=>{ const n=Math.round((Date.parse(d)-Date.parse(bugun))/864e5); return n<=0?"BUGÜN":n===1?"YARIN":n<=30?`${n} GÜN KALDI`:""; };
+  const kucuk=e=>{ const [g,a]=gun(e.t), b=e.bit&&e.bit!==e.t?gun(e.bit):null;
+    return `<div class="tkr"><div class="tkr-d"><b class="${b?"r":""}">${g}${b?`–${b[0]}`:""}</b><i>${a}${b&&b[1]!==a?`–${b[1]}`:""}</i></div><div class="tkr-m"><em>${esc(e.tur||"")}</em><b>${esc(e.ad)}</b><span>${esc([e.saat,e.yer,e.kurum].filter(Boolean).join(" · "))}</span></div>${e.link?`<a class="tkr-l" href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.dugme||"Ayrıntı")} ↗</a>`:""}</div>`; };
+  const row=(e,ix)=>{ const [g,a,y]=gun(e.t), b=e.bit&&e.bit!==e.t?gun(e.bit):null, k=e.t<=bugun&&e.bit?"DEVAM EDİYOR":kalan(e.t);
+    return `<div class="tk${ix?" s":""}${k&&!ix?" hs":""}"><div class="tk-d"><b class="${b?"r":""}">${g}${b?`–${b[0]}`:""}</b><i>${a}${b&&b[1]!==a?`–${b[1]}`:""}</i><small>${y}</small></div>
+    ${k&&!ix?`<div class="tk-s"><b>${/^\d/.test(k)?k.split(" ")[0]:""}</b><span>${/^\d/.test(k)?"GÜN KALDI":k}</span></div>`:""}<div class="tk-m"><div class="tk-top"><span class="tk-t">${esc(e.tur||"")}</span>${k?`<span class="tk-k">${k}</span>`:""}</div><span class="tk-a">${esc(e.ad)}</span><span class="muted" style="font-size:15px">${esc([e.saat,e.yer,e.kurum].filter(Boolean).join(" · "))}</span>${e.not&&!ix?`<span style="font-size:15px">${esc(e.not)}</span>`:""}
+    ${e.link?`<a class="tk-l" href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.dugme||"Ayrıntı")} ↗</a>`:""}</div></div>`; };
+  return `<section class="ner2"><div class="ner2-h"><b>NEREDEYİZ?</b><span>Geziler, seminerler, imza günleri</span></div><div class="ner2-l">${row(L[0],0)}</div>${L.length>1?`<div class="ner2-x"><span>SONRAKİ<small>${L.length-1} etkinlik · kaydırın →</small></span><div class="tkr-w">${L.slice(1).map((e,i)=>kucuk(e).replace('class="tkr"',`class="tkr${i>=4?" fz":""}"`)).join("")}</div>${L.length>5?`<button class="tkr-m2" id="nerall">Tümünü göster (${L.length-5} daha) ↓</button>`:""}</div>`:""}</section>`;
 }
 
 function seckiHTML(){
@@ -704,6 +774,7 @@ async function loadMetin(){
 }
 
 const SCR={}; let CUR=location.hash||"#giris", NAVCLICK=false;
+document.addEventListener("click",e=>{ if(e.target.closest("#nerall")) e.target.closest(".ner2").classList.add("acik"); });
 document.addEventListener("click",e=>{ const a=e.target.closest('a[href^="#"]'); if(a) NAVCLICK=true; },true);
 addEventListener("scroll",()=>{ SCR[CUR]=scrollY; },{passive:true});
 addEventListener("hashchange",()=>{ const nh=location.hash||"#giris"; const back=!NAVCLICK; NAVCLICK=false; CUR=nh; route();
