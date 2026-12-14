@@ -420,7 +420,7 @@ function videolar(){
   const list=B.filter(v=>(VF.y==="Hepsi"||v.d.startsWith(VF.y))&&(VF.sr==="Hepsi"||v.sr.includes(VF.sr))&&(!VF.bib||v.s.length)&&(!VF.q||fold(v.t).includes(fold(VF.q))));
   const wk={}; B.forEach(v=>{const d=new Date(v.d+"T12:00:00"); const y=d.getFullYear(); const j=new Date(y,0,1); const w=Math.min(52,Math.floor(((d-j)/864e5)/7)); (wk[y]??={})[w]=(wk[y][w]||[]).concat(v.t);});
   const cal=Object.keys(wk).sort().reverse().map(y=>`<div style="display:grid;grid-template-columns:52px repeat(53,minmax(0,1fr));gap:2px;align-items:center"><span class="af" style="font-size:14px">${y}</span>${Array.from({length:53},(_,w)=>`<span title="${wk[y][w]?esc(wk[y][w].join(" · ")):""}" style="height:20px;border:1px solid rgba(20,17,13,.3);background:${wk[y][w]?"var(--red)":"transparent"}"></span>`).join("")}</div>`).join("");
-  return head(PM?"ACÂİB VE GARÂİB":"VİDEOLAR",PM?`<i>Tarihte Acâib ve Garâib</i>, Podbee Media için hazırlanan haftalık podcast ve videocast. ${NP} bölüm; bölümlerde geçen kişi, yer ve tarihler sitenin dizinlerinde.`:`Kanalın videoları; yıla ve seriye göre süzülebilir. Şimdilik ${NY} video, arşiv eklendikçe artacak.`)+`
+  return head(PM?"ACÂİB VE GARÂİB":"VİDEOLAR",PM?`<i>Tarihte Acâib ve Garâib</i>, Podbee Media için hazırlanan haftalık podcast ve videocast. ${NP} bölüm; bölümlerde geçen kişi, yer ve tarihler sitenin dizinlerinde.`:`Lex Historiae’nin ${NY} videosu. Yıla ya da seriye göre süzebilirsiniz.`)+`
   <div class="vk"><a href="#videolar" aria-current="${!PM}"><b>YouTube</b><span>${NY} video</span></a><a href="#acaib" aria-current="${PM}"><b>Acâib ve Garâib</b><span>${NP} bölüm · Podbee</span></a></div>
   ${PM?`<p style="margin:0 0 14px"><a href="https://podbeemedia.com/podcast/tarihte-acaib-ve-garaib" class="af" style="font-size:15px">Bütün bölümler Podbee'de ↗</a> <span class="muted">· podcast uygulamalarından da dinlenebilir</span></p>`:""}
   <div class="chips sc">${["Hepsi",...years].map(y=>`<button class="chip" data-vy="${y}" aria-pressed="${VF.y===y}">${y} · ${y==="Hepsi"?B.length:B.filter(v=>v.d.startsWith(y)).length}</button>`).join("")}${PM?"":`<button class="chip" id="vbib" aria-pressed="${VF.bib}">Kaynakçalı olanlar</button>`}</div>
@@ -521,7 +521,7 @@ function kaynaklar(){
   ${L.length>KF.n?`<button class="more" id="kmore">Daha fazla göster (${L.length-KF.n})</button>`:""}
   <div class="sec">KÜNYELER HANGİ YILLARDAN?</div>
   <div style="overflow-x:auto"><div style="min-width:560px;display:grid;grid-template-columns:repeat(${dk.length},minmax(0,1fr));gap:5px;align-items:end;height:200px;border-bottom:2px solid var(--ink)">${dk.map(d=>`<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%"><span style="font-size:12px;font-weight:700">${dec[d]}</span><div style="width:100%;height:${dec[d]/mx*150}px;background:${d>=1990?"var(--red)":"var(--ink)"}"></div><span style="font-size:11px">${d}</span></div>`).join("")}</div></div>
-  <p class="muted">Künyedeki en geç baskı yılına göre, onar yıllık dilimler (1850 sonrası).</p>`;
+  <p class="muted">Eserlerin basım yıllarına göre dağılımı (1850 sonrası, onar yıllık).</p>`;
 }
 let KR={sel:null,bin:null,n:12};
 const fy = y => y<0?"MÖ "+(-y).toLocaleString("tr"):String(y);
@@ -544,7 +544,7 @@ function mevzu(){
   <div class="sec" id="kr-yy">YÜZYILLARA GÖRE VİDEOLAR</div>
   <div style="overflow-x:auto"><div style="min-width:720px;display:grid;grid-template-columns:repeat(${BINS.length},minmax(0,1fr));gap:3px;align-items:end;height:190px;border-bottom:2px solid var(--ink)">${cnt.map((c,i)=>`<button data-bin="${i}" aria-label="${BINS[i][0]}: ${c.length} video" style="height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;background:none;border:0;padding:0;cursor:pointer"><span style="font-size:12px;font-weight:700">${c.filter(narrow).length||""}</span><span style="width:100%;height:${c.filter(v=>!narrow(v)).length/mx*140}px;background:repeating-linear-gradient(135deg,rgba(20,17,13,.35) 0 2px,transparent 2px 5px);outline:${i===KR.bin?"3px solid var(--ink)":"0"}"></span><span style="width:100%;height:${c.filter(narrow).length/mx*140}px;background:${i===KR.bin?"var(--red)":"var(--ink)"};outline:${i===KR.bin?"3px solid var(--ink)":"0"};margin-top:-3px"></span></button>`).join("")}</div>
   <div style="min-width:720px;display:grid;grid-template-columns:repeat(${BINS.length},minmax(0,1fr));gap:3px;font-size:11px;font-weight:700;text-align:center;margin-top:4px">${BINS.map(b=>`<span style="line-height:1.1">${b[0].replace(" yy","")}</span>`).join("")}</div></div>
-  <p class="muted">Dolu kısım o dönemi odağına alan videolar (en çok 300 yıllık dönem; sayı bunlarındır), taralı kısım o dönemden geçen geniş anlatılar. Bir sütuna tıklayın.</p>
+  <p class="muted">Dolu kısım doğrudan o dönemi anlatan videolar, taralı kısım o dönemden de geçen geniş anlatılar. Bir sütuna tıklayın.</p>
   <div class="card" id="kr-v" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="af" style="font-size:30px">${bl.toLocaleUpperCase("tr")}</span><span class="muted">${list.filter(narrow).length} + ${list.filter(v=>!narrow(v)).length} video · ${ba<-1e8?"":fy(ba)+"–"}${fy(bb)}</span></div>
    ${[["BU DÖNEMİ ANLATAN VİDEOLAR",list.filter(narrow)],["BU DÖNEMDEN GEÇEN GENİŞ ANLATILAR",list.filter(v=>!narrow(v))]].filter(g=>g[1].length).map(([t,L],gi)=>`<div class="af" style="font-size:15px;margin:16px 0 4px">${t} · ${L.length}</div>`+L.slice(0,gi?Math.max(0,KR.n-list.filter(narrow).length):KR.n).map(v=>`<div class="row" style="grid-template-columns:minmax(0,1fr)"><div><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><a class="af" href="#${vh(v.id)}" style="text-decoration:none;font-size:17px;line-height:1.15">${esc(v.t)}</a><span class="af" style="font-size:14px;color:var(--red);white-space:nowrap">${fspan(v.p[0],v.p[1])}</span></div><div class="muted">${esc(v.p[2])}</div>${bar(v)}</div></div>`).join("")).join("")||`<p class="muted">Bu dönemi anlatan video yok.</p>`}
    ${list.length>KR.n?`<button class="more" id="kmorev">Daha fazla göster (${list.length-KR.n})</button>`:""}
@@ -560,7 +560,7 @@ function kronoloji(){
   const rows=cents.map(c=>`<div style="display:grid;grid-template-columns:88px repeat(10,minmax(0,1fr));gap:3px;align-items:center"><span class="af" style="font-size:13px;white-space:nowrap">${c<0?`MÖ ${-c}. yy`:`${c+1}. yy`}</span>${[...Array(10).keys()].map(k=>{const y=c*100+k*10, n=(dec[y]||[]).length; return `<button class="dec" data-dec="${y}" aria-label="${y<0?"MÖ "+(-y):y}’ler, ${n} anma" style="height:24px;border:${y===KR.sel?"3px solid var(--ink)":"1px solid rgba(20,17,13,.28)"};background:${shade(n)};color:${n>3?"#fff":"var(--ink)"};font-size:11px;font-weight:700;padding:0;cursor:${n?"pointer":"default"}">${n||""}</button>`;}).join("")}</div>`).join("");
   const _x=[["ANTİK ÇAĞ","– 476",e=>e.y<476],["ORTA ÇAĞ","476 – 1453",e=>e.y>=476&&e.y<1453],["ERKEN MODERN","1453 – 1789",e=>e.y>=1453&&e.y<1789],["UZUN 19. YY","1789 – 1914",e=>e.y>=1789&&e.y<1914],["20. VE 21. YY","1914 –",e=>e.y>=1914]].map(([n,r,f])=>[n,r,ALLE.filter(f).length]);
   const sel=(dec[KR.sel]||[]).sort((a,b)=>a.y-b.y);
-  return head("KRONOLOJİ",`Videoların anlattığı dönemler ve videolarda anılan yıllar. ${V.filter(v=>v.p).length} video bir döneme yerleştirildi; ${ALLE.length} tarihli anma.`)+mevzu()+`
+  return head("KRONOLOJİ",`Videoların anlattığı dönemler ve videolarda anılan ${ALLE.length.toLocaleString("tr")} tarih, çağlara ve yüzyıllara göre.`)+mevzu()+`
   <div class="sec" id="kr-yil" style="margin-top:44px">VİDEOLARDA ANILAN YILLAR</div>
   <p style="margin:0 0 10px">Altyazılarda tarihiyle geçen her cümle, kendi onyılında. Bir video başka dönemlerden de söz eder; bu harita onları gösterir.</p>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:30px;align-items:start">
@@ -572,11 +572,11 @@ function kronoloji(){
     ${sel.map(e=>`<div class="row" style="grid-template-columns:62px minmax(0,1fr)"><span class="af" style="font-size:20px">${e.y<0?"MÖ "+(-e.y):e.y}</span><div>“${esc(e.text)}”<div><a class="t" href="${yt(e.v.id,e.t)}">▶ ${mmss(e.t)}</a> · <a href="#${vh(e.v.id)}" style="font-size:15px">${esc(e.v.t)}</a></div></div></div>`).join("")}
    </div>
   </div>
-  <p class="muted">Satırlar videoda söylenen cümlenin kendisidir; tarihler altyazıdan saniyesiyle çıkarılmıştır.</p>`;
+  <p class="muted">Her satır videoda söylenen cümlenin kendisi; ▶ işaretine tıklayınca video o saniyeden açılır.</p>`;
 }
 function konular(){
   const L=KN.konular.map(k=>({...k,vs:V.filter(v=>v.k.includes(k.id)),ws:WORKS.filter(w=>w.ks.includes(k.id))}));
-  return head("KONULAR",`Kanalın ${V.filter(v=>!v.pd).length} videosu ve ${V.filter(v=>v.pd).length} podcast bölümü ${KN.konular.length} ana konuda. Bir video birden fazla konuya girebilir; eserler geçtikleri videoların konularını alır.`)+`
+  return head("KONULAR",`Kanalın ${V.filter(v=>!v.pd).length} videosu ve ${V.filter(v=>v.pd).length} podcast bölümü ${KN.konular.length} ana konuda. Bir video birden fazla konuda yer alabilir. Her konunun sayfasında o konudaki videolar ve kaynak eserler birlikte.`)+`
   <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))">${L.map(k=>`<a class="card" href="#konu-${k.id}" style="text-decoration:none;display:flex;flex-direction:column;gap:8px"><span class="af" style="font-size:24px;line-height:1.05">${esc(k.ad)}</span><span style="font-size:16px">${esc(k.acik)}</span><span class="af" style="font-size:14px;color:var(--red);margin-top:auto">${k.vs.length} video · ${k.ws.length} eser</span></a>`).join("")}</div>`;
 }
 function konu(id){
@@ -599,7 +599,7 @@ function konuklar(){
   return head("KONUKLAR",`Kanala konuk olan ${KG.length} akademisyen, yazar, araştırmacı ve sanatçı; konuk oldukları yayınlarla birlikte.`)+`
   <div class="chips"><span class="muted" style="align-self:center">Sırala:</span>${[["son","En son konuk olan"],["abc","Alfabe"],["cok","En çok konuk olan"]].map(([k,t])=>`<button class="chip" data-kgs="${k}" aria-pressed="${KGF.sort===k}">${t}</button>`).join("")}</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px">${L.map(g=>`<a href="#konuk-${g.id}" class="card" style="text-decoration:none;display:flex;flex-direction:column;gap:4px"><span class="af" style="font-size:20px;line-height:1.15">${esc(g.ad)}</span>${KGsub(g)?`<span style="font-size:15px">${esc(KGsub(g))}</span>`:""}<span class="muted" style="margin-top:auto">${g.v.length>1?`${g.v.length} yayın · son: `:""}${fdate(KGlast(g))}</span></a>`).join("")}</div>
-  <p class="muted" style="margin-top:18px">Unvan ve kurum bilgileri, konuğun kendi sayfaları, üniversite ve yayınevi kayıtları ile yayın açıklamalarından derlendi; teyit edilemeyen bilgi yazılmadı. Unvanlar zamanla değişebilir.</p>`;
+  <p class="muted" style="margin-top:18px">Unvan ve kurum bilgileri konukların kendi sayfalarından, üniversite ve yayınevi kayıtlarından alındı. Zamanla değişmiş olabilir.</p>`;
 }
 function konukSayfa(id){
   const g=KGBY[id]; if(!g) return `<p class="loading">Konuk bulunamadı. <a href="#konuklar">Konuklara dön</a></p>`;
@@ -632,7 +632,7 @@ function dizinListe(T){
   <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:0 22px">${L.slice(0,F.n).map(x=>`<a class="row" href="#ad-${x.id}" style="text-decoration:none;grid-template-columns:minmax(0,1fr) auto"><span><b>${esc(x.ad)}</b> ${dzEt(x.e)}</span><span class="af" style="font-size:14px;color:var(--red)">${x.v.length} video</span></a>`).join("")}</div>
   ${L.length>F.n?`<p><button class="more" id="dmore">Daha fazla göster (${L.length-F.n} kaldı)</button></p>`:""}
   ${L.length?"":`<p class="muted">Bu adla bir kayıt yok. Arama kutusuyla bütün videoların metninde de arayabilirsiniz.</p>`}
-  <p class="muted" style="margin-top:18px">Liste altyazılardan çıkarılıp elden geçirildi. Anma sayıları otomatik eşleşmeye dayanır; adaşlar ya da benzer sözcükler yüzünden birkaç anma yanlış kişiye düşmüş olabilir.</p>`;
+  <p class="muted" style="margin-top:18px">Anma sayıları videoların altyazılarından sayılır. Adaşlar yüzünden nadiren bir anma yanlış kişiye düşebilir; fark ederseniz <a href="mailto:info@lexhistoriae.com">info@lexhistoriae.com</a> adresine yazın.</p>`;
 }
 const DZX={};
 function dzShard(id){ let h=5381; for(const c of id) h=((h*33)^c.charCodeAt(0))>>>0; const n=String(h%32).padStart(2,"0");
@@ -650,7 +650,7 @@ function dizinAd(id){
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px;align-items:start">
    <div><div class="sec">GEÇTİĞİ VİDEOLAR</div>${x.v.map(([vid,n],j)=>{ const [t,ex]=DZX[id][j]||[null,null]; const v=BYID[vid]; if(!v) return ""; return `<div class="row" style="grid-template-columns:72px minmax(0,1fr)">${t!=null?`<a class="t" href="${yt(vid,t)}">▶ ${mmss(t)}</a>`:`<span class="muted" style="font-size:13px">açıklama</span>`}<div><a href="#${vh(vid)}"><b>${esc(v.t)}</b></a> <span class="muted">· ${fdate(v.d)}${n>1?` · ${n} kez`:""}</span>${ex&&t!=null?`<div style="font-size:16px">“…${esc(ex)}…”</div>`:""}</div></div>`; }).join("")}</div>
    <div>${rel("P").length?`<div class="sec">BİRLİKTE ANILAN KİŞİLER</div><div class="chips">${chipL(rel("P"))}</div>`:""}${rel("M").length?`<div class="sec">BİRLİKTE ANILAN YERLER</div><div class="chips">${chipL(rel("M"))}</div>`:""}
-    <p class="muted" style="margin-top:16px">Sayılar, iki kaydın aynı videoda kaç kez birlikte geçtiğidir. Dakikalar ilk anıldığı yerdir; tıklayınca video o saniyeden açılır.</p>
+    <p class="muted" style="margin-top:16px">Sayı, ikisinin aynı videolarda kaç kez birlikte anıldığını gösterir. Dakikaya tıklayınca video ilk anıldığı yerden açılır.</p>
     <p><button class="chip" data-q="${esc(x.ad.replace(/^Hz\. /,""))}">Bütün metinlerde “${esc(x.ad.replace(/^Hz\. /,""))}” ara</button></p></div>
   </div>`;
 }
@@ -675,7 +675,7 @@ function ara(){
   const tot=Object.values(R).reduce((a,b)=>a+b.length,0);
   const box=(t,arr)=>`<div class="card" style="margin-bottom:22px"><div style="display:flex;justify-content:space-between;border-bottom:3px solid var(--ink);padding-bottom:4px"><span class="af" style="font-size:18px">${t.toLocaleUpperCase("tr")}</span><span class="af" style="color:var(--red)">${arr.length}</span></div>${arr.slice(0,AF.type===t?400:8).join("")||`<p class="muted">Sonuç yok.</p>`}${arr.length>8&&AF.type!==t?`<button class="chip" data-af="${t}" style="margin-top:8px">Hepsini göster (${arr.length})</button>`:""}</div>`;
   const keys=Object.keys(R).filter(k=>AF.type==="Hepsi"||AF.type===k);
-  return `<p style="font-size:18px">“${esc(q)}” için <b>${tot}</b> sonuç${METIN&&MPART[0]>=MPART[1]?"":`<span class="muted" id="mload"> · videoların tam metninde aranıyor${MPART[1]?` (${MPART[0]}/${MPART[1]})`:""}…</span>`}. <span class="muted">Yazım farkları (â, î, ı/i, ş/s…) gözetilmez.</span></p>
+  return `<p style="font-size:18px">“${esc(q)}” için <b>${tot}</b> sonuç${METIN&&MPART[0]>=MPART[1]?"":`<span class="muted" id="mload"> · videoların tam metninde aranıyor${MPART[1]?` (${MPART[0]}/${MPART[1]})`:""}…</span>`}. <span class="muted">Şapkalı harfler ve ı/i, ş/s gibi farklar aramayı etkilemez.</span></p>
   <div class="chips">${["Hepsi",...Object.keys(R)].map(t=>`<button class="chip" data-af="${t}" aria-pressed="${AF.type===t}">${t}${t==="Hepsi"?` · ${tot}`:` · ${R[t].length}`}</button>`).join("")}</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:0 26px;align-items:start">${keys.map(k=>box(k,R[k])).join("")}</div>`;
 }
@@ -747,9 +747,9 @@ function hakkinda(){
   <div class="sec">BU KATALOG</div>
   <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:10px 0;margin-bottom:18px">${[[nv,"video"],[nk,"eser"],[nch,"bölüm"],[ne,"tarihli anma"]].map(([n,l])=>`<div><div class="af" style="font-size:clamp(24px,4vw,40px);color:var(--red);line-height:1">${n}</div><div style="font-size:14px">${l}</div></div>`).join("")}</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px">
-   <div><div class="af" style="font-size:18px;margin-bottom:6px">Künyeler</div><p style="margin:0">Videoların YouTube açıklamalarındaki kaynakça ve ileri okuma listelerinden alınır, Chicago biçimine getirilir; eksik bilgiler katalog ve yayınevi kayıtlarından teyit edilerek tamamlanır. Yazarın adı videoda geçiyorsa geçtiği cümle ve dakika künyenin altına eklenir.</p></div>
+   <div><div class="af" style="font-size:18px;margin-bottom:6px">Künyeler</div><p style="margin:0">Videoların YouTube açıklamalarındaki kaynakça ve ileri okuma listelerinden alınır, Chicago biçimine getirilir; eksik bilgiler kütüphane ve yayınevi kayıtlarından tamamlanır. Yazarın adı videoda geçiyorsa geçtiği cümle ve dakika künyenin altına eklenir.</p></div>
    <div><div class="af" style="font-size:18px;margin-bottom:6px">Bölümler ve tarihler</div><p style="margin:0">Bölümler açıklamadaki zaman damgalarından gelir. Kronolojideki tarihler ve cümleler videoların altyazılarından, söylendiği saniyeyle çıkarılır; cümleler değiştirilmez.</p></div>
-   <div><div class="af" style="font-size:18px;margin-bottom:6px">Güncelleme</div><p style="margin:0">Yeni videolar yayımlandıkça katalog güncellenir. Şahıs ve mekân dizini altyazılardan çıkarılıp elden geçirilir; anma sayıları otomatik eşleşmeye dayandığı için adaşlar yüzünden birkaç anma yanlış kayda düşmüş olabilir. Konukların unvan ve kurum bilgileri kendi sayfalarından, üniversite ve yayınevi kayıtlarından ve yayın açıklamalarından derlendi.</p></div>
+   <div><div class="af" style="font-size:18px;margin-bottom:6px">Güncelleme</div><p style="margin:0">Yeni videolar yayımlandıkça katalog güncellenir. Kişi ve yer sayıları altyazılardan sayıldığı için adaşlar yüzünden nadiren bir anma yanlış kişiye düşebilir; düzeltme için bize yazabilirsiniz. Konukların unvan ve kurum bilgileri kendi sayfalarından, üniversite ve yayınevi kayıtlarından alındı.</p></div>
   </div>
   <div class="sec">İLETİŞİM</div>
   <p style="font-size:18px;margin:0"><a href="mailto:info@lexhistoriae.com">info@lexhistoriae.com</a> · <a href="https://www.instagram.com/lexhistoriaeig">Instagram @lexhistoriaeig</a> · <a href="https://x.com/lexhistoriae">X @lexhistoriae</a></p>`;
@@ -778,7 +778,7 @@ function hilalshow(){
      <div style="border-top:1px solid rgba(20,17,13,.35);padding-top:6px;display:flex;flex-wrap:wrap;gap:6px 8px">${x.an.map(([id,t])=>`<a class="t hsl" href="${yt(id,t)}" style="white-space:normal">${t==null?"▶ açıklamada":"▶ "+mmss(t)} · ${BYID[id]?(EP.has(id)?fdate(BYID[id].d).replace(/^\d+ /,""):esc(BYID[id].t.replace(/\s*\[[^\]]*\]/g,"").slice(0,48))):""}</a>`).join("")}</div>
     </div>`;}).join("")}</div>
   ${F.length>HF.n?`<button class="more" id="hmore">Daha fazla göster (${F.length-HF.n})</button>`:""}
-  <p class="muted">Görüşler videolarda söylendiği gibi özetlenmiştir; ▶ bağlantısı konuşulan ana gider. Videonun kaynakçasındaki eserler burada değil, Kaynaklar’dadır. Etkinlik tarihleri yayın dönemine aittir.</p>
+  <p class="muted">Görüşler videolarda söylendiği gibi özetlendi; ▶ işareti önerinin konuşulduğu ana götürür. Sergi ve oyun tarihleri yayının yapıldığı döneme aittir. Videolarda kaynak olarak kullanılan kitaplar için <a href="#kaynaklar">Kaynaklar</a>’a bakın.</p>
   <div id="s-hb" style="margin-top:30px"><div class="sec">BÖLÜMLER</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:8px">${eps.map((v,i)=>`<a href="#${vh(v.id)}" class="card" style="text-decoration:none;display:flex;flex-direction:column;gap:4px"><span class="af" style="font-size:13px;color:var(--red)">${/Sıfır Bilgi/.test(v.t)?"SIFIR BİLGİ":/w\. Hilal/.test(v.t)?"SOHBET":"HİLALSHOW"} · ${fdate(v.d).toLocaleUpperCase("tr")}</span><span class="af" style="font-size:18px;line-height:1.15">${esc(v.t.replace(/\s*\[HilalShow\]|\s*\(Sıfır Bilgi\)/,""))}</span><span class="muted">${L.filter(x=>x.an.some(a=>a[0]===v.id)).length} öneri</span></a>`).join("")}</div></div>`;
 }
