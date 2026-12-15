@@ -228,6 +228,26 @@ form.s button{font-family:"Alfa Slab One",Rockwell,serif;border:0;background:var
 @media(max-width:760px){ .band::after{content:"";position:absolute;right:0;top:70px;width:44px;height:60px;background:linear-gradient(to right,rgba(0,0,0,0),var(--paper) 75%);pointer-events:none;z-index:3} }
 a.hsl{display:inline-flex;align-items:center;min-height:40px;padding:4px 10px;border:1.5px solid rgba(20,17,13,.35);text-decoration:none;line-height:1.2}
 a.hsl:hover{border-color:var(--ink)}
+.evler{position:absolute;right:max(16px,4vw);top:14px;z-index:2;display:flex;align-items:baseline;gap:10px}
+.evler .arsiv{position:static;margin-right:0}
+.evler .evc{color:#f7ecd0;opacity:.35;font-size:14px}
+.evler .yzg{color:#f7ecd0;opacity:.8;text-decoration:none;font:400 13px/1 "Alfa Slab One",Rockwell,serif;letter-spacing:.2em}
+.evler .yzg i{font-style:normal;letter-spacing:0;margin-left:3px}
+.evler .yzg:hover{opacity:1;color:#f2654a}
+@media(max-width:760px){.evler{right:14px;top:16px;flex-direction:column;align-items:flex-end;gap:7px}.evler .arsiv{font-size:13px;letter-spacing:.16em;margin-right:-.16em}.evler .yzg{font-size:10.5px;letter-spacing:.12em}.evler .evc{display:none}}
+.yzbl{margin:44px 0 0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border:2px solid var(--ink);background:var(--card);box-shadow:6px 6px 0 var(--ink)}
+.yzbl .ana{padding:22px 26px;text-decoration:none;color:inherit;display:block;border-right:2px solid var(--ink)}
+.yzbl .k{font:400 13px/1 "Alfa Slab One",Rockwell,serif;letter-spacing:.1em;color:var(--red)}
+.yzbl h3{margin:10px 0 8px;font:400 30px/1.1 "Alfa Slab One",Rockwell,serif}
+.yzbl p{margin:0;font-style:italic;font-size:17px;line-height:1.45}
+.yzbl .git{display:inline-block;margin-top:14px;font:700 15px "Old Standard TT",serif;border-bottom:2px solid var(--red)}
+.yzbl .yan{padding:18px 22px;display:flex;flex-direction:column;gap:2px}
+.yzbl .yan a{text-decoration:none;color:inherit;padding:9px 0;border-bottom:1px solid rgba(20,17,13,.2)}
+.yzbl .yan a b{display:block;font:400 17px/1.2 "Alfa Slab One",Rockwell,serif}
+.yzbl .yan small{color:#6b5f4c;font-size:13.5px}
+.yzbl .yan .tum{border:0;margin-top:auto;font-weight:700;font-size:15px}
+@media(max-width:760px){.yzbl{grid-template-columns:1fr}.yzbl .ana{border-right:0;border-bottom:2px solid var(--ink);padding:18px}.yzbl h3{font-size:24px}.yzbl .yan{padding:12px 18px}}
+.yzbl .k em{font-style:normal;color:#6b5f4c;letter-spacing:.04em}
 .yzr{display:flex;gap:22px;align-items:center;margin:0 0 30px}
 .vk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:2px solid var(--ink);margin:0 0 16px;max-width:620px}
 .vk a{display:flex;flex-direction:column;padding:10px 14px;text-decoration:none;color:var(--ink);background:var(--card)}
@@ -297,7 +317,7 @@ a.hsl:hover{border-color:var(--ink)}
 </style>
 <header>
  <div class="band">
-  <a class="arsiv" href="#giris" aria-label="Lex Historiae Arşiv, ana sayfa">ARŞİV</a>
+  <div class="evler"><a class="arsiv" href="#giris" aria-label="Lex Historiae Arşiv, ana sayfa">ARŞİV</a><span class="evc">|</span><a class="yzg" href="https://blog.lexhistoriae.com" aria-label="Lex Historiae Yazılar">YAZILAR<i>↗</i></a></div>
   <img class="mask" src="maskot.webp" alt="Lex Historiae maskotu" width="168" height="168">
   <div class="wrap">
    <a class="home" href="#giris" aria-label="Ana sayfa"><img class="logo" src="logo.webp" alt="Lex Historiae" width="241" height="70"></a>
@@ -378,7 +398,7 @@ footer ul{list-style:none;margin:0;padding:0;font-size:16px;line-height:1.55}
    <li><a href="https://www.otuken.com.tr/fakirizm"><i>Fakirizm: Keramet mi? Düzenbazlık mı?</i></a> · Ötüken, 2023</li>
    <li><a href="https://www.otuken.com.tr/tahra-beyin-akillara-durgunluk-veren-maceralari"><i>Tahra Bey’in Akıllara Durgunluk Veren Maceraları</i></a> (yay. haz.) · Ötüken, 2023</li>
    <li><a href="https://www.kitapyurdu.com/kitap/milli-irade-millet-ve-demokrasi-uzerine-yeniden-dusunmek/628719.html"><i>Millî İrade</i></a> · Mavi Gök Yayınları, 2022</li></ul></div>
-  <div><h4><a href="#hakkinda" style="color:inherit">LEX HISTORIAE ARŞİVİ</a></h4><p style="margin:0;font-size:15px;line-height:1.45">Lex Historiae, Mustafa B. Bozkurt'un 2021'de kurduğu tarih kanalı. Videolarda, canlı yayınlarda ve <i>Tarihte Acâib ve Garâib</i> bölümlerinde anlatılanların dayandığı kaynaklar bu arşivde toplanıyor: her eser Chicago künyesiyle, her kişi, yer ve tarih anıldığı dakikayla. Düzeltme ve önerileriniz için e-posta adresimize yazabilirsiniz.</p><p class="muted" id="upd" style="margin-top:8px"></p></div>
+  <div><h4><a href="#hakkinda" style="color:inherit">LEX HISTORIAE ARŞİVİ</a></h4><p style="margin:0;font-size:15px;line-height:1.45">Lex Historiae, Mustafa B. Bozkurt'un 2021'de kurduğu tarih kanalı. Videolarda, canlı yayınlarda ve <i>Tarihte Acâib ve Garâib</i> bölümlerinde anlatılanların dayandığı kaynaklar bu arşivde toplanıyor: her eser Chicago künyesiyle, her kişi, yer ve tarih anıldığı dakikayla. Düzeltme ve önerileriniz için e-posta adresimize yazabilirsiniz.</p><p style="margin:10px 0 0;font-size:15px">Yayınlardaki sohbetlerden doğan ve doğrudan kaleme aldığım yazılar: <a href="https://blog.lexhistoriae.com" style="color:inherit;font-weight:700">blog.lexhistoriae.com ↗</a></p><p class="muted" id="upd" style="margin-top:8px"></p></div>
  </div>
  <div class="wrap ilt-bar"><h4>İLETİŞİM</h4><ul class="ilt"><li><a href="mailto:info@lexhistoriae.com"><span class="ilt-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 5h18v14H3z"/><path fill="none" stroke="currentColor" stroke-width="2" d="m3 6 9 7 9-7"/></svg></span><span class="ilt-m"><b>info@lexhistoriae.com</b><small>E-posta</small></span></a></li><li><a href="https://www.youtube.com/@lexhistoriae"><span class="ilt-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span><span class="ilt-m"><b>YouTube</b><small>Lex Historiae</small></span></a></li><li><a href="https://podbee.com/podcast/tarihte-acaib-ve-garaib"><span class="ilt-i"><img src="podbee-ikon-krem.png" alt="" width="22" height="11" style="width:22px;height:auto"></span><span class="ilt-m"><b>Podbee</b><small>Acâib ve Garâib</small></span></a></li><li><a href="https://www.instagram.com/lexhistoriaeig"><span class="ilt-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span class="ilt-m"><b>Instagram</b><small>@lexhistoriaeig</small></span></a></li><li><a href="https://x.com/lexhistoriae"><span class="ilt-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></span><span class="ilt-m"><b>X</b><small>@lexhistoriae</small></span></a></li><li><a href="https://independent.academia.edu/mustafabbozkurt"><span class="ilt-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M22.033 21.18L13.77.459H7.869l1.049 2.623L1.836 21.18C1.574 22.098.787 22.23 0 22.361v1.18h6.82v-1.18C4.984 22.23 3.934 21.967 4.721 20c.131-.131.656-1.574 1.311-3.41h8.393l1.18 3.016c.131.525.262.918.262 1.311 0 1.049-.918 1.443-2.623 1.443v1.18H24v-1.18c-.918-.13-1.705-.393-1.967-1.18zM6.82 14.361a363.303 363.303 0 0 0 3.279-8.525l3.41 8.525H6.82z"/></svg></span><span class="ilt-m"><b>Academia</b><small>mustafabbozkurt</small></span></a></li><li><a href="https://www.youtube.com/@lexhistoriaekesit"><span class="ilt-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span><span class="ilt-m"><b>Kesitler</b><small>YouTube</small></span></a></li></ul></div>
 <div class="wrap telif">© 2021–<span id="telif-yil">2026</span> Mustafa B. Bozkurt · Lex Historiae’nin resmî sitesi. Alıntılar ve künyeler kaynaklarına aittir.</div>
@@ -553,6 +573,7 @@ function giris(){
   ${neredeHTML()}
   ${kampanyaHTML()}
   ${seckiHTML()}
+  ${yazilardanHTML()}
   ${rafHTML()}
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;align-items:start">
    <div><div class="sec">ÖNCEKİ VİDEOLAR</div>${YV.slice(1,8).map((x,i)=>`<a class="row${i>=5?" on7":""}" href="#${vh(x.id)}" style="text-decoration:none"><span class="muted">${fdate(x.d)}</span><b>${esc(x.t)}</b></a>`).join("")}<p><a class="af" href="#videolar" style="text-decoration:none">Bütün videolar →</a></p>${PD.length?`<div class="sec">ACÂİB VE GARÂİB · SON BÖLÜM</div><a class="row" href="#${vh(PD[0].id)}" style="text-decoration:none"><span class="muted">${fdate(PD[0].d)}</span><b>${esc(PD[0].t)}</b></a><p><a class="af" href="#acaib" style="text-decoration:none">Bütün bölümler →</a></p>`:""}</div>
@@ -632,6 +653,16 @@ function sozHTML(){
   const ln=v?`<a href="${yt(id,t)}"${ISP(id)?"":' target="_blank" rel="noopener"'} title="${r?"İlgili video: ":""}${esc(v.t)}${ISP(id)?"":" · "+mmss(t)}">${ad}</a>`:ad;
   return `<figure class="aq-b" style="margin-left:auto;margin-right:auto"><q>${esc(q)}</q><small>— ${ln}</small></figure>`;
 }
+function yazilardanHTML(){
+  if(!YZ||!YZ.length) return "";
+  const tr=t=>t==="kalemden"?"KALEMDEN":"SOHBETTEN", gun=d=>d?fdate(d):"";
+  const a=YZ[0], d=YZ.slice(1,4);
+  return `<div class="sec" style="margin-top:44px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><span>YAZILARDAN</span><span class="muted" style="font:italic 15px 'Old Standard TT',serif">Lex Historiae Yazılar · blog.lexhistoriae.com</span></div>
+  <div class="yzbl" style="margin-top:0"><a class="ana" href="${esc(a.url)}"><span class="k">SON YAZI · ${tr(a.tur)}${a.dizi?` · ${esc(a.dizi.toLocaleUpperCase("tr"))}`:""}${a.tarih?` <em>· ${gun(a.tarih)}</em>`:""}</span><h3>${esc(a.baslik)}</h3>${(a.spot||a.ozet)?`<p>${esc(a.spot||a.ozet)}</p>`:""}<span class="git">Yazıyı oku ↗</span></a>
+  <div class="yan">${d.map(x=>`<a href="${esc(x.url)}"><b>${esc(x.baslik)}</b><small>${x.tur==="kalemden"?"Kalemden":"Sohbetten"}${x.dizi?` · ${esc(x.dizi)}`:""} · ${gun(x.tarih)}</small></a>`).join("")}<a class="tum" href="https://blog.lexhistoriae.com/yazilar/">Bütün yazılar ↗</a></div></div>`;
+}
+let YZ=null;
+function loadYZ(){ fetch("https://blog.lexhistoriae.com/yazilar.json").then(r=>r.ok?r.json():[]).then(j=>{ YZ=Array.isArray(j)?j.filter(x=>x&&x.url&&/^https:\/\/blog\.lexhistoriae\.com\//.test(x.url)&&x.baslik):[]; if(/^#(giris|numune)?$/.test(location.hash||"#")) rerender(true); }).catch(()=>{ YZ=[]; }); }
 function kampanyaHTML(){
   const bugun=new Date(Date.now()+3*36e5).toISOString().slice(0,10), BAS="2026-12-15", BIT="2026-12-25";
   if(bugun>BIT) return "";
@@ -1123,7 +1154,7 @@ Promise.all([getJSON("data.json", n=>{ $("#ld").textContent=`Katalog yükleniyor
   WORKS.forEach(w=>{ const kc={}; w.uses.forEach(s=>s.v.k.forEach((k,j)=>kc[k]=(kc[k]||0)+(j?1:2))); w.ks=Object.keys(kc).sort((a,b)=>kc[b]-kc[a]||KIX(a)-KIX(b)); w.k1=w.ks[0]||""; w.key=fold(w.raw+" "+w.uses.map(s=>s.v.t).join(" ")+" "+w.ks.map(KAD).join(" ")); w.mc=w.uses.reduce((a,s)=>a+(s.mc||0),0); });
   $("#tag").textContent=`Videolardaki kaynakların kataloğu · ${V.filter(v=>!v.pd).length} video · ${V.filter(v=>v.pd).length} podcast bölümü · ${WORKS.length} eser`;
   $("#upd").textContent=`Son güncelleme: ${fdate(V[0].d)} tarihli videoya kadar.`;
-  route(); loadDetay(); loadKO(); ozUygula(); { const y=document.getElementById("telif-yil"); if(y) y.textContent=Math.max(2026,new Date().getFullYear()); }
+  route(); loadDetay(); loadKO(); loadYZ(); ozUygula(); { const y=document.getElementById("telif-yil"); if(y) y.textContent=Math.max(2026,new Date().getFullYear()); }
 }).catch(()=>{ $("#ld").textContent="Katalog yüklenemedi. Sayfayı yenileyin."; });
 
 (()=>{
