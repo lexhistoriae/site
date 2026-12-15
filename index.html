@@ -235,7 +235,9 @@ window.gazino=function(){
   <select id="gz-sec" aria-label="Türe göre süz"><option value="">Bütün program</option><option value="ok">Okunanlar</option><option value="mi">Mırıldananlar</option><option value="di">Dinletilenler</option><option value="an">Adı anılanlar</option><option value="ai">Yapay zekâ müzikleri</option><option value="on">Öneriler</option></select>
   <ol id="gz-ol"></ol>
   <nav class="gzp-sy" id="gz-sy" aria-label="Program sayfaları"></nav>
- </section></div>
+ </section>
+ <section class="gzon" aria-label="Şarkı önerin"><h3>BİR ŞARKI ÖNERİN</h3><p>Programda olmasını istediğiniz bir şarkı mı var? Yazın, uygun görülürse Öneriler’e eklenir.</p>
+  <form id="gzon-f"><input name="eser" required placeholder="Şarkının adı" aria-label="Şarkının adı"><input name="ses" placeholder="Okuyan (isteğe bağlı)" aria-label="Okuyan"><input class="gt" name="yt" placeholder="YouTube bağlantısı (isteğe bağlı)" aria-label="YouTube bağlantısı"><button type="submit">Öneriyi gönder</button></form></section></div>
  <p class="gz-dip">Programda canlı yayınlarda geçen ${window.GZN} şarkı ve ${window.GZO} öneri var. Sayfa açılınca hiçbir şey çalmaz; sayfadan çıkınca müzik durur. Kayıtlar YouTube'dan oynatılır, bazılarında reklam çıkabilir.</p>`;
 };
 function liste(){return ORD.filter(i=>!S.k||GZ[i][3]===S.k)}
@@ -617,6 +619,38 @@ a.hsl:hover{border-color:var(--ink)}
 /* Canlı yayın işareti: YouTube başlığındaki "🔴 Canlı |" yerine */
 .cnl{display:inline-flex;align-items:center;gap:.38em;font:400 max(10px,.5em)/1 "Alfa Slab One",Rockwell,serif;letter-spacing:.1em;text-transform:uppercase;color:#b8322a;border:1.5px solid currentColor;padding:.34em .55em .3em;margin-right:.6em;vertical-align:.22em;white-space:nowrap}
 .cnl::before{content:"";width:.7em;height:.7em;border-radius:50%;background:currentColor;flex:none}
+/* Okur geri bildirimi: düzeltme / kaynak önerisi ve Gazino şarkı önerisi (yalnızca yöneticiye gider, sitede yayımlanmaz) */
+.dzk{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:34px 0 26px;padding:14px 18px;border:2px dashed var(--ink);background:rgba(255,250,240,.55)}
+.dzk p{margin:0;font-size:16px}
+.dzk button{font:400 15px/1 "Alfa Slab One",Rockwell,serif;background:var(--ink);color:var(--paper);border:0;padding:12px 16px;cursor:pointer;box-shadow:3px 3px 0 var(--red)}
+.dzk button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--red)}
+#dzort{position:fixed;inset:0;background:rgba(20,17,13,.5);z-index:90;display:none}#dzort.ac{display:block}
+#dzm{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:91;width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 40px);overflow:auto;background:var(--card);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);display:none}
+#dzm.ac{display:block}
+#dzm .dzh{display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:var(--paper);padding:14px 18px;border-bottom:6px solid var(--red)}
+#dzm .dzh h2{margin:0;font:400 19px/1.1 "Alfa Slab One",Rockwell,serif;letter-spacing:.04em}
+#dzm .dzh button{background:none;border:0;color:var(--paper);font-size:30px;line-height:1;cursor:pointer}
+#dzm form{padding:16px 18px 20px;display:flex;flex-direction:column;gap:12px}
+#dzm .dzs{font-size:15px;margin:0;color:#4a4033}
+#dzm .dzs b{font-family:"Alfa Slab One",Rockwell,serif;font-weight:400}
+#dzm label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:15px}
+#dzm label small{font-weight:400;font-style:italic;color:#6b5f4c}
+#dzm select,#dzm textarea,#dzm input{font:16px/1.4 "Old Standard TT",serif;color:var(--ink);background:#fffaf0;border:2px solid var(--ink);padding:9px 10px;border-radius:0}
+#dzm textarea{min-height:120px;resize:vertical}
+#dzm .dzg{align-self:flex-start;font:400 16px/1 "Alfa Slab One",Rockwell,serif;background:var(--red);color:#fff;border:2px solid var(--ink);padding:12px 20px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+#dzm .dzn{font-size:13.5px;color:#6b5f4c;margin:0;font-style:italic}
+#dzm .dzok{padding:26px 22px 28px;text-align:center}
+#dzm .dzok b{display:block;font:400 22px/1.15 "Alfa Slab One",Rockwell,serif;margin-bottom:8px}
+@media(max-width:760px){#dzm{top:auto;bottom:0;left:0;transform:none;width:100vw;max-height:88vh;border-width:3px 0 0;box-shadow:none}}
+.gzon{margin:0 0 54px;padding:20px 22px;background:var(--zy);color:var(--kr);border:5px solid #1f1c19;box-shadow:inset 0 0 0 6px var(--zy),inset 0 0 0 8px var(--kr)}
+.gzon h3{margin:4px 0 4px;text-align:center;font:400 clamp(18px,2.2vw,24px)/1 "Alfa Slab One",Rockwell,serif;letter-spacing:.03em}
+.gzon>p{margin:0 0 14px;text-align:center;font-style:italic;font-size:15px;opacity:.85}
+.gzon form{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.gzon input,.gzon textarea{font:16px/1.35 "Old Standard TT",serif;background:rgba(255,250,240,.95);color:#1f1c19;border:2px solid #1f1c19;padding:9px 10px;border-radius:0}
+.gzon .gt{grid-column:1/-1}
+.gzon button{grid-column:1/-1;justify-self:center;font:400 16px/1 "Alfa Slab One",Rockwell,serif;background:var(--fk);color:var(--fkt);border:2px solid #1f1c19;padding:12px 22px;cursor:pointer;box-shadow:3px 3px 0 #1f1c19}
+.gzon .gzok{grid-column:1/-1;text-align:center;font:400 18px/1.2 "Alfa Slab One",Rockwell,serif}
+@media(max-width:760px){.gzon form{grid-template-columns:1fr}}
 /* LH Gazinosu sekmesi: fes, "Gazino"nun son o harfinin üstünde */
 nav.main a.gzt .o{position:relative;display:inline-block}
 nav.main a.gzt .o svg{position:absolute;left:50%;top:-.56em;width:1.1em;height:1.1em;transform:translateX(-50%) rotate(-7deg);transition:transform .2s;pointer-events:none}
@@ -1514,6 +1548,54 @@ document.addEventListener("change",e=>{ const f=e.target.dataset&&e.target.datas
   addEventListener("keydown",e=>{ if(e.key==="Escape") kapa(); });
   addEventListener("hashchange",kapa); addEventListener("resize",yer); requestAnimationFrame(yer); setTimeout(yer,800);
 })();
+
+/* ---- Okur geri bildirimi ---- */
+const GERI_API = "https://geri.lexhistoriae.com";   /* Cloudflare servisi kurulunca adresi buraya yazılır; boşken (önizleme) hiçbir şey gönderilmez */
+async function geriGonder(tur, veri){
+  if(!GERI_API) return true;
+  try{ const r=await fetch(GERI_API+"/geri",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tur,...veri,sayfa:location.href})}); return r.ok; }catch(e){ return false; }
+}
+const DZ_KONU={video:["Künyede ya da kaynakçada hata","Eksik kaynak","Dakika ya da tarih hatası","Kişi ya da yer eşleşmesi yanlış","Diğer"],
+  kunye:["Künye bilgisi yanlış ya da eksik","Bu eser başka videolarda da geçiyor","Diğer"],
+  ad:["Bu kişi ya da yer yanlış eşleşmiş","Eksik video","Diğer"]};
+function dzKur(){
+  if(document.getElementById("dzm")) return;
+  document.body.insertAdjacentHTML("beforeend",`<div id="dzort"></div><div id="dzm" role="dialog" aria-modal="true" aria-labelledby="dzbas"><div class="dzh"><h2 id="dzbas">DÜZELTME / KAYNAK ÖNER</h2><button type="button" id="dzx" aria-label="Kapat">×</button></div><div id="dzic"></div></div>`);
+  document.getElementById("dzort").onclick=dzKapa; document.getElementById("dzx").onclick=dzKapa;
+  addEventListener("keydown",e=>{ if(e.key==="Escape") dzKapa(); });
+}
+function dzKapa(){ const m=document.getElementById("dzm"); if(m){ m.classList.remove("ac"); document.getElementById("dzort").classList.remove("ac"); } }
+function dzAc(tip,baslik){
+  dzKur();
+  document.getElementById("dzic").innerHTML=`<form id="dzf"><p class="dzs">Sayfa: <b>${esc(baslik)}</b></p>
+   <label>Konu<select name="konu">${DZ_KONU[tip].map(k=>`<option>${k}</option>`).join("")}</select></label>
+   <label>Açıklama<textarea name="metin" required placeholder="Neyin yanlış ya da eksik olduğunu yazın."></textarea></label>
+   <label>Dayandığınız kaynak <small>isteğe bağlı: kitap, makale, belge ya da bağlantı</small><input name="kaynak"></label>
+   <label>E-posta <small>isteğe bağlı; yalnızca yanıt vermek için, hiçbir yerde görünmez</small><input name="eposta" type="email"></label>
+   <button class="dzg" type="submit">Gönder</button>
+   <p class="dzn">Bu not sitede yayımlanmaz; yalnızca Mustafa B. Bozkurt’a ulaşır.</p></form>`;
+  document.getElementById("dzm").classList.add("ac"); document.getElementById("dzort").classList.add("ac");
+  const f=document.getElementById("dzf");
+  f.onsubmit=async e=>{ e.preventDefault(); const v=Object.fromEntries(new FormData(f)); v.baslik=baslik; const ok=await geriGonder("duzeltme",v);
+    document.getElementById("dzic").innerHTML=ok?`<div class="dzok"><b>Teşekkürler.</b>Notunuz ulaştı; kontrol edilip gerekirse sayfa düzeltilecek.</div>`:`<div class="dzok"><b>Gönderilemedi.</b>Lütfen biraz sonra yeniden deneyin ya da info@lexhistoriae.com adresine yazın.</div>`; };
+  setTimeout(()=>f.querySelector("textarea").focus(),60);
+}
+function dzYerlestir(){
+  const h=location.hash, tip=h.startsWith("#video-")?"video":h.startsWith("#kunye-")?"kunye":h.startsWith("#ad-")?"ad":null;
+  if(!tip) return; const main=document.querySelector("main"); if(!main||main.querySelector(".dzk")) return;
+  const h1=main.querySelector("h1"), hk=h1?h1.cloneNode(true):null; if(hk) hk.querySelectorAll(".cnl").forEach(x=>x.remove()); const bas=(hk&&hk.textContent)||document.title;
+  const kutu=document.createElement("div"); kutu.className="dzk";
+  kutu.innerHTML=`<p>Bu sayfada bir yanlış ya da eksik mi gördünüz?</p><button type="button">Düzeltme / kaynak öner</button>`;
+  kutu.querySelector("button").onclick=()=>dzAc(tip,bas.trim());
+  /* etiket grupları sayfanın en altında kalsın: kutu onların hemen üstüne */
+  const et=main.querySelector("#s-ad")||[...main.querySelectorAll(".sec")].reverse().find(x=>/ETİKET|İLGİLİ|BİRLİKTE/.test(x.textContent));
+  if(et) et.parentNode.insertBefore(kutu,et); else main.appendChild(kutu);
+}
+function gzOneri(){}
+document.addEventListener("submit",async e=>{ const f=e.target; if(!f||f.id!=="gzon-f") return; e.preventDefault();
+  const v=Object.fromEntries(new FormData(f)); const ok=await geriGonder("sarki",v);
+  f.innerHTML=ok?`<div class="gzok">Teşekkürler, öneriniz ulaştı.</div>`:`<div class="gzok">Gönderilemedi; biraz sonra yeniden deneyin.</div>`; });
+{ const _r2=route; route=function(){ _r2(); try{ dzKapa(); dzYerlestir(); gzOneri(); }catch(e){ console.error(e); } }; }
 
 const H0=location.hash; const DETP=NEEDDET.test(H0)?fetch("detay.json").then(r=>r.json()):null; const DZP=/^#(sahislar|mekanlar|ad-)/.test(H0)?fetch("dizin.json").then(r=>r.json()):null;
 Promise.all([getJSON("data.json", n=>{ $("#ld").textContent=`Katalog yükleniyor… ${Math.round(n/1024)} KB`; }), fetch("donem.json").then(r=>r.json()).catch(()=>({})), fetch("hilal.json").then(r=>r.json()).catch(()=>null), fetch("kunye.json").then(r=>r.json()).catch(()=>({})), fetch("konu.json").then(r=>r.json()).catch(()=>({konular:[],v:{}})), fetch("konuk.json").then(r=>r.json()).catch(()=>[]), fetch("seri.json").then(r=>r.json()).catch(()=>({ad:{}})), fetch("secki.json").then(r=>r.json()).catch(()=>null), fetch("etkinlik.json").then(r=>r.json()).catch(()=>[])]).then(([d,P,H,KUj,KNj,KGj,SRj,SKj,ETj])=>{ SERI=SRj.ad||{}; SERION=SRj.on||[]; SK=SKj; ET=ETj||[]; HS=H; KU=KUj; KN=KNj; KG=KGj; KG.forEach(g=>{ KGBY[g.id]=g; g.v.forEach(vid=>(VKG[vid]=VKG[vid]||[]).push(g)); }); loadDizin();
