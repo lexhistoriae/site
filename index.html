@@ -236,7 +236,7 @@ window.gazino=function(){
   <ol id="gz-ol"></ol>
   <nav class="gzp-sy" id="gz-sy" aria-label="Program sayfaları"></nav>
  </section></div>
- <p class="gz-dip">Sayfa açılınca hiçbir şey çalmaz; sayfadan çıkınca müzik durur. Kayıtlar YouTube'dan oynatılır, bazılarında reklam çıkabilir.</p>`;
+ <p class="gz-dip">Programda canlı yayınlarda geçen ${window.GZN} şarkı ve ${window.GZO} öneri var. Sayfa açılınca hiçbir şey çalmaz; sayfadan çıkınca müzik durur. Kayıtlar YouTube'dan oynatılır, bazılarında reklam çıkabilir.</p>`;
 };
 function liste(){return ORD.filter(i=>!S.k||GZ[i][3]===S.k)}
 function ciz(){
@@ -245,7 +245,7 @@ function ciz(){
  const L=liste(), n=Math.max(1,Math.ceil(L.length/SAY)); S.sy=Math.min(S.sy,n-1);
  ol.innerHTML=L.slice(S.sy*SAY,S.sy*SAY+SAY).map(i=>`<li data-i="${i}"${i===S.cur?' class="on"':""}><button><b>${ge(GZ[i][0])}</b><span class="dots"></span><i>${ge(GZ[i][1])}</i></button></li>`).join("");
  const sy=document.getElementById("gz-sy");
- sy.innerHTML=n<2?"":`<button data-sy="${S.sy-1}"${S.sy?"":" disabled"} aria-label="Önceki sayfa">‹</button>${Array.from({length:n},(_,k)=>`<button data-sy="${k}"${k===S.sy?' aria-current="page"':""}>${k+1}</button>`).join("")}<button data-sy="${S.sy+1}"${S.sy<n-1?"":" disabled"} aria-label="Sonraki sayfa">›</button><span>${L.length} şarkı</span>`;
+ sy.innerHTML=n<2?"":`<button data-sy="${S.sy-1}"${S.sy?"":" disabled"} aria-label="Önceki sayfa">‹</button>${Array.from({length:n},(_,k)=>`<button data-sy="${k}"${k===S.sy?' aria-current="page"':""}>${k+1}</button>`).join("")}<button data-sy="${S.sy+1}"${S.sy<n-1?"":" disabled"} aria-label="Sonraki sayfa">›</button>`;
  bilgi();
 }
 function sayfaya(){const L=liste(),k=L.indexOf(S.cur); if(k<0)return; const y=Math.floor(k/SAY); if(y!==S.sy){S.sy=y;ciz()}}
@@ -823,11 +823,11 @@ function giris(){
       return `<div class="sec" style="margin-top:34px">HİLALSHOW'DAN BİR ÖNERİ</div><div class="hso"><span class="hso-s">ÖNERİYOR</span><span class="ak-t" style="color:var(--ink);opacity:.7">${esc(o[0].toLocaleUpperCase("tr"))}</span><span class="hso-a">${esc(o[1])}</span>${o[2]?`<span class="muted">${esc(o[2])}</span>`:""}${o[4]?`<span style="font-size:15px">${/^[“"]/.test(o[4])?esc(o[4]):`“${esc(o[4])}”`}</span>`:""}<span style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">${vv?`<a class="hso-l" href="${yt(vid,t)}"><i class=ip></i>${mmss(t)} · ${esc(vv.t.length>48?vv.t.slice(0,46)+"…":vv.t)}</a>`:""}<a class="hso-l" href="#hilalshow">Bütün öneriler →</a></span></div>`; })()}
    </div>
   </div>
-  <a class="gzk" href="#gazino" aria-label="LH Gazinosu: canlı yayınlardan ${window.GZN} şarkı">
+  <a class="gzk" href="#gazino" aria-label="LH Gazinosu">
    <img src="gazino-lacivert-600.webp" width="600" height="400" alt="" loading="lazy">
    <span class="gzk-ad"><span class="gzk-lex">LEX HISTORIAE</span><span class="gzk-t">Gazinosu</span></span>
    <span class="gzk-pr"><span class="gzk-pb">✦ Bu akşam programda ✦</span><ul>${window.gzOrnek(6)}</ul></span>
-   <span class="gzk-sag"><em>Canlı yayınlardan ${window.GZN} şarkı</em><b>Dinle →</b></span>
+   <span class="gzk-sag"><em>Mustafa B. Bozkurt iftiharla sunar...</em><b>Dinle →</b></span>
   </a>
   <div class="sec">SİTENİN BÖLÜMLERİ</div>
   <div class="icindekiler">${gates.map(([t,h,c,n])=>`<a href="${h}"><i style="background:${c}"></i><b>${({"VİDEOLAR":"Videolar","KAYNAKLAR":"Kaynaklar","KRONOLOJİ":"Kronoloji","KONULAR":"Konular","ŞAHISLAR":"Şahıslar","MEKÂNLAR":"Mekânlar","KONUKLAR":"Konuklar","HİLALSHOW":"HilalShow","HAKKINDA":"Hakkında"})[t]||t}</b><span class="dots"></span><em>${esc(h==="#kronoloji"?`${ne} tarihli anma`:n).replace(/(\d+)/g,"<strong>$1</strong>")}</em></a>`).join("")}</div>`;
