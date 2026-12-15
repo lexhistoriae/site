@@ -572,20 +572,13 @@ a.hsl:hover{border-color:var(--ink)}
  .bpan a[aria-current=page]{outline:3px solid #f4e6c8;outline-offset:2px}
  .bk-giris{background:#ebb82f}.bk-videolar{background:#e6d6b0}.bk-kaynaklar{background:#b9b6ad}.bk-kronoloji{background:#f1ebdd}.bk-konular{background:#a9c896}.bk-sahislar{background:#eda48a}.bk-mekanlar{background:#d6bf8e}.bk-konuklar{background:#8fc1bd}.bk-hakkinda{background:#dcd0b8}
  .bpan .bk-tam{grid-column:1/-1;min-height:46px}
- .bpan .bk-hs{align-items:center;justify-content:center;background:#e3b3c3;color:#a3245c;border:0;transform:rotate(-2.5deg);text-align:center;font-size:19px;padding:6px;
-  -webkit-mask:radial-gradient(circle,transparent 2.6px,#000 3px) -5px -5px/10px 10px,linear-gradient(#000 0 0) padding-box;mask:radial-gradient(circle,transparent 2.6px,#000 3px) -5px -5px/10px 10px,linear-gradient(#000 0 0);mask-clip:border-box,content-box;mask-composite:add;
-  box-shadow:inset 0 0 0 8px #f7ecd0,inset 0 0 0 9.5px #a3245c}
- .bpan .bk-hs>span{display:block}
- .bpan .bk-hs small{display:block;font:italic 11px/1 "Old Standard TT",serif;color:#14110d;letter-spacing:.08em;margin-top:4px}
- .bpan .bk-hs[aria-current=page]{outline:0;box-shadow:inset 0 0 0 8px #f7ecd0,inset 0 0 0 9.5px #14110d}
- .bpan .bk-gz{flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#1f3150 radial-gradient(circle,rgba(244,230,200,.16) 1px,transparent 1.6px) 0 0/7px 7px;border:2px solid #000;box-shadow:3px 3px 0 #b8322a;text-align:center}
- .bpan .bk-gz .gzl{font:400 27px/1 "Lobster",cursive;color:#f4e6c8;text-shadow:2px 2px 0 #b8322a;padding-top:8px}
+ .bpan .bk-hs{background:#e3b3c3}
+ .bpan .bk-hs .yz{font:400 .7em/1 "Old Standard TT",serif;color:#14110d;margin-left:2px;transform:translateY(-.78em) rotate(-10deg)}
+ .bpan .bk-gz{background:#1f3150;color:#f4e6c8}
  .bpan .bk-gz .o{position:relative;display:inline-block}
- .bpan .bk-gz .o svg{position:absolute;left:50%;top:-.5em;width:.95em;height:.95em;transform:translateX(-50%) rotate(-8deg)}
+ .bpan .bk-gz .o svg{position:absolute;left:50%;top:-.6em;width:1.05em;height:1.05em;transform:translateX(-50%) rotate(-7deg)}
  .bpan .bk-gz svg .g{fill:#c8392e;stroke:#f4e6c8;stroke-width:1.3;stroke-linejoin:round}
  .bpan .bk-gz svg .p{fill:none;stroke:#ebb82f;stroke-width:1.5;stroke-linecap:round}
- .bpan .bk-gz small{font:italic 10.5px/1.1 "Old Standard TT",serif;color:#f4e6c8;opacity:.85}
- .bpan .bk-gz[aria-current=page]{outline:3px solid #f4e6c8;outline-offset:2px}
 }
 /* LH Gazinosu sekmesi: fes, "Gazino"nun son o harfinin üstünde */
 nav.main a.gzt .o{position:relative;display:inline-block}
@@ -621,7 +614,7 @@ nav.main a.gzt[aria-current=page] svg .g{stroke:var(--ink)}
   </div>
  </div>
  <button class="tumu" id="tumu" aria-expanded="false" aria-controls="bpan" aria-label="Bütün bölümler"><i></i>TÜMÜ</button>
- <nav class="bpan" id="bpan" aria-label="Bütün bölümler" hidden><a href="#giris" class="bk-giris">Ana Sayfa</a><a href="#videolar" class="bk-videolar">Videolar</a><a href="#kaynaklar" class="bk-kaynaklar">Kaynaklar</a><a href="#kronoloji" class="bk-kronoloji">Kronoloji</a><a href="#konular" class="bk-konular">Konular</a><a href="#sahislar" class="bk-sahislar">Şahıslar</a><a href="#mekanlar" class="bk-mekanlar">Mekânlar</a><a href="#konuklar" class="bk-konuklar">Konuklar</a><a href="#hilalshow" class="bk-hs"><span>HilalShow<small>★ tavsiyeler ★</small></span></a><a href="#gazino" class="bk-gz"><span class="gzl">Gazin<span class="o">o<svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M6.2 9.2Q12 7.2 17.8 9.2L19.3 20.2Q12 21.9 4.7 20.2Z"/><path class="p" d="M12 8.3C14.6 5.9 17.6 6.2 18.9 9.4L19.2 14.2M18.4 14l-.5 2.4M19.2 14.1v2.5M20 14l.5 2.3"/></svg></span></span><small>Mustafa B. Bozkurt iftiharla sunar</small></a><a href="#hakkinda" class="bk-hakkinda bk-tam">Hakkında</a></nav>
+ <nav class="bpan" id="bpan" aria-label="Bütün bölümler" hidden><a href="#giris" class="bk-giris">Ana Sayfa</a><a href="#videolar" class="bk-videolar">Videolar</a><a href="#kaynaklar" class="bk-kaynaklar">Kaynaklar</a><a href="#kronoloji" class="bk-kronoloji">Kronoloji</a><a href="#konular" class="bk-konular">Konular</a><a href="#sahislar" class="bk-sahislar">Şahıslar</a><a href="#mekanlar" class="bk-mekanlar">Mekânlar</a><a href="#konuklar" class="bk-konuklar">Konuklar</a><a href="#hilalshow" class="bk-hs">HilalShow<span class="yz" aria-hidden="true">★</span></a><a href="#gazino" class="bk-gz">Gazin<span class="o">o<svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M6.2 9.2Q12 7.2 17.8 9.2L19.3 20.2Q12 21.9 4.7 20.2Z"/><path class="p" d="M12 8.3C14.6 5.9 17.6 6.2 18.9 9.4L19.2 14.2M18.4 14l-.5 2.4M19.2 14.1v2.5M20 14l.5 2.3"/></svg></span></a><a href="#hakkinda" class="bk-hakkinda bk-tam">Hakkında</a></nav>
  <div class="stripe"></div>
  <div class="wrap sub">
   <span class="tag" id="tag">Videolardaki kaynakların kataloğu</span>
