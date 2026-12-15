@@ -1010,28 +1010,41 @@ function hakkinda(){
     ["“2504 Yıllık Bir Eser: Yılanlı Sütun.”","2026"]]],
    ["Sabah Ülkesi","Üç Aylık Kültür-Sanat ve Felsefe Dergisi",[["“Çocukluk: Keşif mi İcat mı?”","2025"]]]];
   const seri=[["Heretikler","İlginç dinî topluluklar, inançlar ve mezhepler."],["Dedikodu Saati","Saray dedikoduları ve tarihin sıra dışı şahsiyetleri."],["Bi’ Tavsiye","Bir kitap üzerinden tarihî ve kültürel meselelerin incelenmesi."],["El-Cevap","Güncel meselelerden hareketle tarihî sorulara cevaplar."]];
-  const dbtn=(href,t)=>`<a href="${href}" class="af" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:15px;align-self:flex-start">${t}</a>`;
+  const dbtn=(href,t)=>`<a href="${href}" class="af" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--ink);color:#ebb82f;text-decoration:none;font-size:15px;align-self:flex-start">${t}</a>`;
   return head("HAKKINDA","Kanal, podcast, yazar ve bu katalog.")+`
   <div class="yzr">
    <img src="yazar.webp" alt="Mustafa B. Bozkurt" width="140" height="140">
    <div><div class="af yzr-ad">MUSTAFA B. BOZKURT</div><div class="yzr-un">Araştırmacı-Yazar, YouTuber</div></div>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;align-items:start">
-   <div class="card" style="display:flex;flex-direction:column;gap:10px">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="af" style="font-size:28px;line-height:1">LEX HISTORIAE</span><span class="af" style="color:var(--red)">2021–</span></div>
-    <p style="margin:0;font-size:18px">Tarih, kültür, sanat, dinler tarihi ve düşünce tarihi üzerine araştırmaya dayalı video-essay ve belgesel çalışmaları.</p>
-    <div class="af" style="font-size:15px;margin-top:6px">YAYIN SERİLERİ</div>
-    ${seri.map(([n,d])=>`<div class="row" style="grid-template-columns:130px minmax(0,1fr)"><b>${n}</b><span>${d}</span></div>`).join("")}
-    <p style="margin:6px 0 0"><b>Kurucu, hazırlayan ve sunan:</b> Mustafa B. Bozkurt</p>
-    <div style="border-top:2px solid var(--ink);padding-top:10px;margin-top:4px"><div class="af" style="font-size:18px">LEX HISTORIAE KESİTLER</div><p style="margin:4px 0 0">Canlı yayınlar, tarih ve kültür sohbetleri, kitap değerlendirmeleri ve konuklu programlar.</p></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap">${dbtn("https://www.youtube.com/channel/UCXcMI73LF_DpttzRVhtgPTw","<i class=ip></i>Lex Historiae")}${dbtn("https://www.youtube.com/@lexhistoriaekesit","<i class=ip></i>Lex Historiae Kesitler")}</div>
+  <section style="border:3px solid var(--ink);box-shadow:8px 8px 0 var(--red);background:var(--card);margin:0 0 34px">
+   <div style="background:var(--ink);border-bottom:6px solid var(--red);padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+    <img src="logo.webp" alt="Lex Historiae" width="241" height="70" style="height:clamp(46px,7vw,70px);width:auto;display:block">
+    <span class="af" style="color:#ebb82f;font-size:clamp(18px,2.4vw,26px);letter-spacing:.04em">2021–</span>
    </div>
+   <div style="padding:20px 22px 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px 36px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:12px">
+     <p style="margin:0;font-size:clamp(19px,2vw,23px);line-height:1.4">Tarih, kültür, sanat, dinler tarihi ve düşünce tarihi üzerine araştırmaya dayalı video-essay ve belgesel çalışmaları.</p>
+     <p style="margin:0"><b>Kurucu, hazırlayan ve sunan:</b> Mustafa B. Bozkurt</p>
+     ${dbtn("https://www.youtube.com/channel/UCXcMI73LF_DpttzRVhtgPTw","<i class=ip></i>YouTube'da izle")}
+    </div>
+    <div>
+     <div class="af" style="font-size:15px;margin-bottom:2px">YAYIN SERİLERİ</div>
+     ${seri.map(([n,d])=>`<div class="row" style="grid-template-columns:130px minmax(0,1fr)"><b>${n}</b><span>${d}</span></div>`).join("")}
+    </div>
+   </div>
+  </section>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;align-items:stretch">
    <div style="background:var(--ink);color:var(--card);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--red);padding:16px 18px;display:flex;flex-direction:column;gap:10px">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="af" style="font-size:28px;line-height:1;color:var(--paper)">TARİHTE ACÂİB VE GARÂİB</span><span class="af" style="color:#e86a5c">2025–</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="af" style="font-size:28px;line-height:1;color:#ebb82f">TARİHTE ACÂİB VE GARÂİB</span><span class="af" style="color:#e86a5c">2025–</span></div>
     <p style="margin:0;font-size:18px">Tarihin sıra dışı hadiseleri, ilginç şahsiyetleri, unutulmuş hikâyeleri ve kültürel meseleleri üzerine haftalık podcast ve videocast serisi.</p>
     <p style="margin:0"><b>Yaratıcı, hazırlayan ve sunan:</b> Mustafa B. Bozkurt</p>
     <p style="margin:0"><b>Yapım:</b> Podbee Media</p>
-    <a href="https://podbee.com/podcast/tarihte-acaib-ve-garaib" class="af" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:15px;align-self:flex-start"><i class=ip></i>Podbee’de dinle</a>
+    <a href="https://podbee.com/podcast/tarihte-acaib-ve-garaib" class="af" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#ebb82f;color:var(--ink);text-decoration:none;font-size:15px;align-self:flex-start;margin-top:auto"><i class=ip></i>Podbee’de dinle</a>
+   </div>
+   <div style="background:#1f6b4f;color:var(--card);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="af" style="font-size:28px;line-height:1;color:var(--card)">LEX HISTORIAE KESİTLER</span><span class="af" style="color:#ebb82f">2024–</span></div>
+    <p style="margin:0;font-size:18px">Spontan sohbetler, Kick yayınlarının tekrarları ve canlı yayınlardan kesitler.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto"><a href="https://www.youtube.com/@lexhistoriaekesit" class="af" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--card);color:#1f6b4f;text-decoration:none;font-size:15px"><i class=ip></i>Kesitler kanalında izle</a><a href="https://blog.lexhistoriae.com/sohbetten/" class="af" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--card);color:var(--card);text-decoration:none;font-size:15px">Sohbetten yazıları ↗</a></div>
    </div>
   </div>
   <div class="sec" style="margin-top:40px">YAYINLAR</div>
