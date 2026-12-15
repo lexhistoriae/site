@@ -553,6 +553,27 @@ a.hsl:hover{border-color:var(--ink)}
 @media(min-width:761px){nav.main{gap:2px 0;width:100%;justify-content:space-between;align-items:center} nav.main a{padding:8px 7px} nav.main a.hs{margin:0}}
 @media(min-width:761px) and (max-width:1340px){nav.main a{font-size:13.5px;padding:6px 5px}}
 @media(min-width:1600px){nav.main a{font-size:16.5px}}
+/* LH Gazinosu sekmesi: fes, "Gazino"nun son o harfinin üstünde */
+nav.main a.gzt .o{position:relative;display:inline-block}
+nav.main a.gzt .o svg{position:absolute;left:50%;top:-.56em;width:1.1em;height:1.1em;transform:translateX(-50%) rotate(-7deg);transition:transform .2s;pointer-events:none}
+nav.main a.gzt:hover .o svg{transform:translateX(-50%) rotate(6deg) translateY(-2px)}
+nav.main a.gzt svg .g{fill:#c8392e;stroke:#f4e6c8;stroke-width:1.3;stroke-linejoin:round}
+nav.main a.gzt svg .p{fill:none;stroke:#ebb82f;stroke-width:1.5;stroke-linecap:round}
+nav.main a.gzt[aria-current=page] svg .g{stroke:var(--ink)}
+@media(max-width:760px){nav.main a.gzt svg .g{stroke:var(--ink)}nav.main a.gzt svg .p{stroke:#b8862a}nav.main a.gzt[aria-current=page] svg .g{stroke:var(--paper)}}
+/* Dar masaüstü: maskot küçülüp sola yaklaşır, sekmeler maskota yaklaşır */
+@media(min-width:761px) and (max-width:1340px){
+ .band{--ml:clamp(22px,calc(6vw - 26px),54px);--ms:clamp(122px,calc(7.4vw + 67px),168px)}
+ .mask{left:var(--ml);width:var(--ms);height:var(--ms)}
+ .band .wrap{--pl:calc(var(--ml) + var(--ms) + 18px)}
+}
+/* Menü tek satıra sığmadığında iki satır, tuğla düzeni: alt satırdaki her sekme üstteki iki sekmenin tam ortasında */
+@media(min-width:761px) and (max-width:1200px){
+ .band .wrap{height:auto;min-height:150px;padding-block:16px 14px;gap:10px}
+ nav.main{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px 0;justify-items:center;align-items:center}
+ nav.main a{grid-column:span 2;white-space:nowrap}
+ nav.main a:nth-of-type(7){grid-column:2 / span 2}
+}
 </style>
 <header>
  <div class="band">
@@ -561,7 +582,7 @@ a.hsl:hover{border-color:var(--ink)}
   <div class="wrap">
    <a class="home" href="#giris" aria-label="Ana sayfa"><img class="logo" src="logo.webp" alt="Lex Historiae" width="241" height="70"></a>
    <nav class="main" id="nav">
-    <a href="#giris">Ana Sayfa</a><a href="#videolar">Videolar</a><a href="#kaynaklar">Kaynaklar</a><a href="#kronoloji">Kronoloji</a><a href="#konular">Konular</a><a href="#sahislar">Şahıslar</a><a href="#mekanlar">Mekânlar</a><a href="#konuklar">Konuklar</a><a href="#hilalshow" class="hs"><span>HilalShow<small>★ tavsiyeler ★</small></span></a><a href="#hakkinda">Hakkında</a>
+    <a href="#giris">Ana Sayfa</a><a href="#videolar">Videolar</a><a href="#kaynaklar">Kaynaklar</a><a href="#kronoloji">Kronoloji</a><a href="#konular">Konular</a><a href="#sahislar">Şahıslar</a><a href="#mekanlar">Mekânlar</a><a href="#konuklar">Konuklar</a><a href="#hilalshow" class="hs"><span>HilalShow<small>★ tavsiyeler ★</small></span></a><a href="#gazino" class="gzt" title="LH Gazinosu">Gazin<span class="o">o<svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M6.2 9.2Q12 7.2 17.8 9.2L19.3 20.2Q12 21.9 4.7 20.2Z"/><path class="p" d="M12 8.3C14.6 5.9 17.6 6.2 18.9 9.4L19.2 14.2M18.4 14l-.5 2.4M19.2 14.1v2.5M20 14l.5 2.3"/></svg></span></a><a href="#hakkinda">Hakkında</a>
    </nav>
   </div>
  </div>
