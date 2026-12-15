@@ -580,6 +580,19 @@ a.hsl:hover{border-color:var(--ink)}
  .bpan .bk-gz svg .g{fill:#c8392e;stroke:#f4e6c8;stroke-width:1.3;stroke-linejoin:round}
  .bpan .bk-gz svg .p{fill:none;stroke:#ebb82f;stroke-width:1.5;stroke-linecap:round}
 }
+@media(min-width:761px) and (max-width:1340px){header{--ml:clamp(22px,calc(6vw - 26px),54px);--ms:clamp(122px,calc(7.4vw + 67px),168px)} .sub{padding-left:calc(var(--ml) + var(--ms) + 18px)}}
+@media(min-width:761px) and (max-width:1100px){.sub .tg-say{display:none} .sub .tag{white-space:nowrap} form.s input{width:200px}}
+.kyr{display:grid;grid-template-columns:78px repeat(10,minmax(0,1fr)) 34px;gap:2px;align-items:center;min-height:20px}
+.kyr-y{font:400 12px/1 "Alfa Slab One",Rockwell,serif;white-space:nowrap}
+.kyr-n{font:italic 12px/1 "Old Standard TT",serif;text-align:right;color:#6b5f4c}
+.kyr .dec{height:14px;border:0;padding:0;cursor:pointer}
+.kyr .dec:disabled{cursor:default}
+.kyr .dec.on{outline:2.5px solid var(--ink);outline-offset:1px;position:relative;z-index:1}
+.kyr .dec:not(:disabled):hover{outline:1.5px solid var(--ink)}
+.kyr-b{font:400 10px/1 "Alfa Slab One",Rockwell,serif;text-align:center;color:#6b5f4c;min-height:14px}
+.filmhead .head{margin-bottom:10px}
+.film{height:20px;margin:0 0 24px;background:#14110d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='20'%3E%3Crect x='5' y='3' width='8' height='4' rx='1' fill='%23e6d6b0'/%3E%3Crect x='5' y='13' width='8' height='4' rx='1' fill='%23e6d6b0'/%3E%3C/svg%3E") 0 0/18px 20px repeat-x}
+@media(max-width:760px){.film{height:16px;background-size:14px 16px;margin-bottom:18px}}
 /* LH Gazinosu sekmesi: fes, "Gazino"nun son o harfinin üstünde */
 nav.main a.gzt .o{position:relative;display:inline-block}
 nav.main a.gzt .o svg{position:absolute;left:50%;top:-.56em;width:1.1em;height:1.1em;transform:translateX(-50%) rotate(-7deg);transition:transform .2s;pointer-events:none}
@@ -1002,7 +1015,7 @@ function videolar(){
   const list=B.filter(v=>(VF.y==="Hepsi"||v.d.startsWith(VF.y))&&(VF.sr==="Hepsi"||v.sr.includes(VF.sr))&&(!VF.bib||v.s.length)&&(!VF.q||fold(v.t).includes(fold(VF.q))));
   const wk={}; B.forEach(v=>{const d=new Date(v.d+"T12:00:00"); const y=d.getFullYear(); const j=new Date(y,0,1); const w=Math.min(52,Math.floor(((d-j)/864e5)/7)); (wk[y]??={})[w]=(wk[y][w]||[]).concat(v.t);});
   const cal=Object.keys(wk).sort().reverse().map(y=>`<div style="display:grid;grid-template-columns:52px repeat(53,minmax(0,1fr));gap:2px;align-items:center"><span class="af" style="font-size:14px">${y}</span>${Array.from({length:53},(_,w)=>`<span title="${wk[y][w]?esc(wk[y][w].join(" · ")):""}" style="height:20px;border:1px solid rgba(20,17,13,.3);background:${wk[y][w]?"var(--red)":"transparent"}"></span>`).join("")}</div>`).join("");
-  return head(PM?"ACÂİB VE GARÂİB":BL?"BELGESELLER":"VİDEOLAR",BL?`Lex Historiae’nin belgeselleri, gezi notları ve tarih vlogları: ${NB} video.`:PM?`<i>Tarihte Acâib ve Garâib</i>, Podbee Media için hazırlanan haftalık podcast ve videocast. ${NP} bölüm; bölümlerde geçen kişi, yer ve tarihler sitenin dizinlerinde.`:`Lex Historiae’nin ${NY} videosu. Yıla ya da seriye göre süzebilirsiniz.`)+`
+  return `<div class="filmhead">`+head(PM?"ACÂİB VE GARÂİB":BL?"BELGESELLER":"VİDEOLAR",BL?`Lex Historiae’nin belgeselleri, gezi notları ve tarih vlogları: ${NB} video.`:PM?`<i>Tarihte Acâib ve Garâib</i>, Podbee Media için hazırlanan haftalık podcast ve videocast. ${NP} bölüm; bölümlerde geçen kişi, yer ve tarihler sitenin dizinlerinde.`:`Lex Historiae’nin ${NY} videosu. Yıla ya da seriye göre süzebilirsiniz.`)+`<div class="film" aria-hidden="true"></div></div>`+`
   <div class="vk vk3"><a href="#videolar" aria-current="${!PM&&!BL}"><b>YouTube</b><span>${NY} video</span></a><a href="#acaib" aria-current="${PM}"><b>Acâib ve Garâib</b><span>${NP} bölüm · Podbee</span></a><a href="#belgeseller" aria-current="${BL}"><b>Belgeseller</b><span>${NB} video</span></a></div>
   ${PM?`<p style="margin:0 0 14px"><a href="https://podbeemedia.com/podcast/tarihte-acaib-ve-garaib" class="af" style="font-size:15px">Bütün bölümler Podbee'de<i class=ix></i></a> <span class="muted">· podcast uygulamalarından da dinlenebilir</span></p>`:""}
   <div class="fb"><form class="s" id="vf"><input id="vfq" type="search" value="${esc(VF.q)}" placeholder="${PM?"Bölüm":"Video"} başlığında ara" aria-label="Başlıkta ara" style="width:100%"><button>SÜZ</button></form>${SEL("vy",VF.y,[["Hepsi","Yıl: hepsi"],...years.map(y=>[y,y+" · "+B.filter(v=>v.d.startsWith(y)).length])],"Yıl")}${PM?"":(()=>{ const c={}; B.forEach(v=>v.sr.forEach(k=>c[k]=(c[k]||0)+1)); const ks=Object.keys(c).filter(k=>SERI[k]).sort((a,b)=>SON(a)-SON(b)||c[b]-c[a]||SERI[a].localeCompare(SERI[b],"tr")); return ks.length?SEL("vs",ks.includes(VF.sr)?VF.sr:"Hepsi",[["Hepsi","Seri: hepsi"],...ks.map(k=>[k,SERI[k]+" · "+c[k]])],"Seri"):""; })()}${PM?"":SEL("vb",VF.bib?"1":"0",[["0","Kaynakça: hepsi"],["1","Yalnızca kaynakçalı"]],"Kaynakça")}</div>
@@ -1139,7 +1152,7 @@ function kronoloji(){
   const shade=n=>!n?"transparent":n===1?"#efc4b8":n<=3?"#e08a78":n<=6?"#c44a35":"#8f1f14";
   const minC=Math.floor(Math.min(...ALLE.map(e=>e.y))/100);
   const cents=[]; for(let c=Math.min(minC,0);c<=20;c++){ if(c<0 && ![...Array(10).keys()].some(k=>dec[c*100+k*10])) continue; cents.push(c); }
-  const rows=cents.map(c=>`<div style="display:grid;grid-template-columns:88px repeat(10,minmax(0,1fr));gap:3px;align-items:center"><span class="af" style="font-size:13px;white-space:nowrap">${c<0?`MÖ ${-c}. yy`:`${c+1}. yy`}</span>${[...Array(10).keys()].map(k=>{const y=c*100+k*10, n=(dec[y]||[]).length; return `<button class="dec" data-dec="${y}" aria-label="${y<0?"MÖ "+(-y):y}’ler, ${n} anma" style="height:24px;border:${y===KR.sel?"3px solid var(--ink)":"1px solid rgba(20,17,13,.28)"};background:${shade(n)};color:${n>3?"#fff":"var(--ink)"};font-size:11px;font-weight:700;padding:0;cursor:${n?"pointer":"default"}">${n||""}</button>`;}).join("")}</div>`).join("");
+  const rows=cents.map(c=>{ const top=[...Array(10).keys()].reduce((t,k)=>t+(dec[c*100+k*10]||[]).length,0); return `<div class="kyr"><span class="kyr-y">${c<0?`MÖ ${-c}. yy`:`${c+1}. yy`}</span>${[...Array(10).keys()].map(k=>{const y=c*100+k*10, n=(dec[y]||[]).length; return `<button class="dec${y===KR.sel?" on":""}" data-dec="${y}" aria-label="${y<0?"MÖ "+(-y):y}’ler, ${n} anma" title="${y<0?"MÖ "+(-y):y}’ler · ${n} anma" style="background:${n?shade(n):"rgba(20,17,13,.07)"}"${n?"":" disabled"}></button>`;}).join("")}<span class="kyr-n">${top||""}</span></div>`; }).join("");
   const _x=[["ANTİK ÇAĞ","– 476",e=>e.y<476],["ORTA ÇAĞ","476 – 1453",e=>e.y>=476&&e.y<1453],["ERKEN MODERN","1453 – 1789",e=>e.y>=1453&&e.y<1789],["UZUN 19. YY","1789 – 1914",e=>e.y>=1789&&e.y<1914],["20. VE 21. YY","1914 –",e=>e.y>=1914]].map(([n,r,f])=>[n,r,ALLE.filter(f).length]);
   const sel=(dec[KR.sel]||[]).sort((a,b)=>a.y-b.y);
   return head("KRONOLOJİ",`Videoların anlattığı dönemler ve videolarda anılan ${ALLE.length.toLocaleString("tr")} tarih, çağlara ve yüzyıllara göre.`)+mevzu()+`
@@ -1147,8 +1160,8 @@ function kronoloji(){
   <p style="margin:0 0 10px">Altyazılarda tarihiyle geçen her cümle, kendi onyılında. Bir video başka dönemlerden de söz eder; bu harita onları gösterir.</p>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:30px;align-items:start">
    <div style="display:flex;flex-direction:column;gap:3px">
-    <div style="display:grid;grid-template-columns:88px repeat(10,minmax(0,1fr));gap:3px;font-size:11px;font-weight:700;text-align:center"><span></span>${[...Array(10).keys()].map(k=>`<span>${k}0</span>`).join("")}</div>${rows}
-    <p class="muted">Kareler onyılları gösterir; sayı o onyılda kaç kez tarih anıldığıdır. Bir kareye tıklayın.</p>
+    <div class="kyr kyr-b"><span></span>${[...Array(10).keys()].map(k=>`<span>${k}0</span>`).join("")}<span>top.</span></div>${rows}
+    <p class="muted">Her şerit bir yüzyıl, her parça bir onyıl; renk koyulaştıkça o onyılda daha çok tarih anılıyor. Satır sonundaki sayı yüzyılın toplamıdır. Bir parçaya tıklayın.</p>
    </div>
    <div class="card" id="kr-l" style="max-height:min(900px,85vh);overflow-y:auto"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="af" style="font-size:30px">${KR.sel<0?"MÖ "+(-KR.sel):KR.sel}’LER</span><span class="muted">${sel.length} anma</span></div>
     ${sel.map(e=>`<div class="row" style="grid-template-columns:62px minmax(0,1fr)"><span class="af" style="font-size:20px">${e.y<0?"MÖ "+(-e.y):e.y}</span><div>“${esc(e.text)}”<div><a class="t" href="${yt(e.v.id,e.t)}"><i class=ip></i>${mmss(e.t)}</a> · <a href="#${vh(e.v.id)}" style="font-size:15px">${esc(e.v.t)}</a></div></div></div>`).join("")}
@@ -1485,7 +1498,7 @@ Promise.all([getJSON("data.json", n=>{ $("#ld").textContent=`Katalog yükleniyor
     while(WBY[h]&&WBY[h].k!==k) h+="x"; let w=WBY[h]; if(!w){ w=WBY[h]={k,h,raw:s.raw,type:s.type,kind:s.kind,y:s.y,note:s.note,url:s.url,nm:new Set(),uses:[],v:s.v}; WORKS.push(w); }
     if(s.kind==="Kaynakça") w.kind="Kaynakça"; else if(s.kind==="İleri okuma"&&w.kind==="Videoda anılan") w.kind="İleri okuma"; (s.nm||[]).forEach(n=>w.nm.add(n)); w.uses.push(s); s.w=w; });
   WORKS.forEach(w=>{ const kc={}; w.uses.forEach(s=>s.v.k.forEach((k,j)=>kc[k]=(kc[k]||0)+(j?1:2))); w.ks=Object.keys(kc).sort((a,b)=>kc[b]-kc[a]||KIX(a)-KIX(b)); w.k1=w.ks[0]||""; w.key=fold(w.raw+" "+w.uses.map(s=>s.v.t).join(" ")+" "+w.ks.map(KAD).join(" ")); w.mc=w.uses.reduce((a,s)=>a+(s.mc||0),0); });
-  $("#tag").textContent=`Videolardaki kaynakların kataloğu · ${V.filter(v=>!v.pd).length} video · ${V.filter(v=>v.pd).length} podcast bölümü · ${WORKS.length} eser`;
+  $("#tag").innerHTML=`Videolardaki kaynakların kataloğu<span class="tg-say"> · ${V.filter(v=>!v.pd).length} video · ${V.filter(v=>v.pd).length} podcast bölümü · ${WORKS.length} eser</span>`;
   $("#upd").textContent=`Son güncelleme: ${fdate(V[0].d)} tarihli videoya kadar.`;
   route(); loadDetay(); loadKO(); loadYZ(); ozUygula(); { const y=document.getElementById("telif-yil"); if(y) y.textContent=Math.max(2026,new Date().getFullYear()); }
 }).catch(()=>{ $("#ld").textContent="Katalog yüklenemedi. Sayfayı yenileyin."; });
