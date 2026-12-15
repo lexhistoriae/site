@@ -248,6 +248,8 @@ a.hsl:hover{border-color:var(--ink)}
 .yzbl .yan .tum{border:0;margin-top:auto;font-weight:700;font-size:15px}
 @media(max-width:760px){.yzbl{grid-template-columns:1fr}.yzbl .ana{border-right:0;border-bottom:2px solid var(--ink);padding:18px}.yzbl h3{font-size:24px}.yzbl .yan{padding:12px 18px}}
 .yzbl .k em{font-style:normal;color:#6b5f4c;letter-spacing:.04em}
+.yzbl .k .tsoh{color:#1f6b4f}.yzbl .k .tkal{color:#23407a}
+.yzbl .yan small .tsoh{color:#1f6b4f;font-weight:700}.yzbl .yan small .tkal{color:#23407a;font-weight:700}
 .yzr{display:flex;gap:22px;align-items:center;margin:0 0 30px}
 .vk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:2px solid var(--ink);margin:0 0 16px;max-width:620px}
 .vk a{display:flex;flex-direction:column;padding:10px 14px;text-decoration:none;color:var(--ink);background:var(--card)}
@@ -658,8 +660,8 @@ function yazilardanHTML(){
   const tr=t=>t==="kalemden"?"KALEMDEN":"SOHBETTEN", gun=d=>d?fdate(d):"";
   const a=YZ[0], d=YZ.slice(1,4);
   return `<div class="sec" style="margin-top:44px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><span>YAZILARDAN</span><span class="muted" style="font:italic 15px 'Old Standard TT',serif">Lex Historiae Yazılar · blog.lexhistoriae.com</span></div>
-  <div class="yzbl" style="margin-top:0"><a class="ana" href="${esc(a.url)}"><span class="k">SON YAZI · ${tr(a.tur)}${a.dizi?` · ${esc(a.dizi.toLocaleUpperCase("tr"))}`:""}${a.tarih?` <em>· ${gun(a.tarih)}</em>`:""}</span><h3>${esc(a.baslik)}</h3>${(a.spot||a.ozet)?`<p>${esc(a.spot||a.ozet)}</p>`:""}<span class="git">Yazıyı oku ↗</span></a>
-  <div class="yan">${d.map(x=>`<a href="${esc(x.url)}"><b>${esc(x.baslik)}</b><small>${x.tur==="kalemden"?"Kalemden":"Sohbetten"}${x.dizi?` · ${esc(x.dizi)}`:""} · ${gun(x.tarih)}</small></a>`).join("")}<a class="tum" href="https://blog.lexhistoriae.com/yazilar/">Bütün yazılar ↗</a></div></div>`;
+  <div class="yzbl" style="margin-top:0"><a class="ana" href="${esc(a.url)}"><span class="k">SON YAZI · <span class="${a.tur==="kalemden"?"tkal":"tsoh"}">${tr(a.tur)}</span>${a.dizi?` · ${esc(a.dizi.toLocaleUpperCase("tr"))}`:""}${a.tarih?` <em>· ${gun(a.tarih)}</em>`:""}</span><h3>${esc(a.baslik)}</h3>${(a.spot||a.ozet)?`<p>${esc(a.spot||a.ozet)}</p>`:""}<span class="git">Yazıyı oku ↗</span></a>
+  <div class="yan">${d.map(x=>`<a href="${esc(x.url)}"><b>${esc(x.baslik)}</b><small>${x.tur==="kalemden"?`<span class="tkal">Kalemden</span>`:`<span class="tsoh">Sohbetten</span>`}${x.dizi?` · ${esc(x.dizi)}`:""} · ${gun(x.tarih)}</small></a>`).join("")}<a class="tum" href="https://blog.lexhistoriae.com/yazilar/">Bütün yazılar ↗</a></div></div>`;
 }
 let YZ=null;
 function loadYZ(){ fetch("https://blog.lexhistoriae.com/yazilar.json").then(r=>r.ok?r.json():[]).then(j=>{ YZ=Array.isArray(j)?j.filter(x=>x&&x.url&&/^https:\/\/blog\.lexhistoriae\.com\//.test(x.url)&&x.baslik):[]; if(/^#(giris|numune)?$/.test(location.hash||"#")) rerender(true); }).catch(()=>{ YZ=[]; }); }
