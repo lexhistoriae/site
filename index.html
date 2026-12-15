@@ -593,6 +593,19 @@ a.hsl:hover{border-color:var(--ink)}
 .filmhead .head{margin-bottom:10px}
 .film{height:20px;margin:0 0 24px;background:#14110d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='20'%3E%3Crect x='5' y='3' width='8' height='4' rx='1' fill='%23e6d6b0'/%3E%3Crect x='5' y='13' width='8' height='4' rx='1' fill='%23e6d6b0'/%3E%3C/svg%3E") 0 0/18px 20px repeat-x}
 @media(max-width:760px){.film{height:16px;background-size:14px 16px;margin-bottom:18px}}
+.ana-alt{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:34px;align-items:start}
+.acs{display:block;background:var(--ink);color:#f4e6c8;text-decoration:none;box-shadow:6px 6px 0 var(--red);margin-bottom:12px}
+.acs-k{display:block;aspect-ratio:16/9}
+.acs-i{display:flex;flex-direction:column;gap:6px;padding:12px 16px 14px}
+.acs-d{font:400 12px/1 "Alfa Slab One",Rockwell,serif;letter-spacing:.08em;color:#ebb82f}
+.acs-t{font:400 21px/1.15 "Alfa Slab One",Rockwell,serif}
+.acs-g{font:400 14px/1 "Alfa Slab One",Rockwell,serif;color:#ebb82f}
+.arsv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch;margin-bottom:46px}
+.arsv>*{min-width:0}
+.arsv-an{display:flex;flex-direction:column;gap:8px;background:var(--ink);color:var(--card);padding:16px 18px;box-shadow:6px 6px 0 var(--red)}
+.arsv-git{display:inline-flex;align-self:flex-start;align-items:center;gap:4px;min-height:40px;margin-top:auto;font-size:14px;padding:0 12px;background:var(--paper);color:var(--ink);text-decoration:none}
+.arsv .hso-a{font-size:21px;padding-right:90px}
+@media(max-width:900px){.ana-alt{grid-template-columns:1fr}.arsv{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(84%,360px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 8px 12px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}.arsv::-webkit-scrollbar{display:none}.arsv>*{scroll-snap-align:start}}
 /* LH Gazinosu sekmesi: fes, "Gazino"nun son o harfinin üstünde */
 nav.main a.gzt .o{position:relative;display:inline-block}
 nav.main a.gzt .o svg{position:absolute;left:50%;top:-.56em;width:1.1em;height:1.1em;transform:translateX(-50%) rotate(-7deg);transition:transform .2s;pointer-events:none}
@@ -877,14 +890,18 @@ function giris(){
   ${seckiHTML()}
   ${yazilardanHTML()}
   ${rafHTML()}
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;align-items:start">
-   <div><div class="sec">ÖNCEKİ VİDEOLAR</div>${YV.slice(1,8).map((x,i)=>`<a class="row${i>=5?" on7":""}" href="#${vh(x.id)}" style="text-decoration:none"><span class="muted">${fdate(x.d)}</span><b>${esc(x.t)}</b></a>`).join("")}<p><a class="af" href="#videolar" style="text-decoration:none">Bütün videolar →</a></p>${PD.length?`<div class="sec">ACÂİB VE GARÂİB · SON BÖLÜM</div><a class="row" href="#${vh(PD[0].id)}" style="text-decoration:none"><span class="muted">${fdate(PD[0].d)}</span><b>${esc(PD[0].t)}</b></a><p><a class="af" href="#acaib" style="text-decoration:none">Bütün bölümler →</a></p>`:""}</div>
-   <div><div class="sec">ARŞİVDEN BİR AN</div><div style="background:var(--ink);color:var(--card);padding:18px 20px;box-shadow:6px 6px 0 var(--red)"><div class="af" style="font-size:28px;line-height:1.1">${esc(rc[1])}</div><div class="muted" style="margin-top:8px">${esc(rv.t)} · ${mmss(rc[0])}</div><a href="${yt(rv.id,rc[0])}" class="af" style="display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-size:15px;padding:0 14px;background:var(--paper);color:var(--ink);text-decoration:none"><i class=ip></i>O ana git</a><div style="font-size:14px;margin-top:10px;opacity:.75">Her açılışta arşivden rastgele bir bölüm.</div></div>
-    ${(()=>{ const K=WORKS.filter(w=>w.type==="Kitap"&&w.uses.length); if(!K.length) return ""; const w=K[Math.floor(Math.random()*K.length)]; const vs=[...new Map(w.uses.map(u=>[u.v.id,u.v])).values()].sort((a,b)=>b.d.localeCompare(a.d));
-      return `<div class="sec" style="margin-top:34px">ARŞİVDEN BİR KİTAP</div><a class="ak" href="#kunye-${w.h}"><span class="ak-t">KİTAP${w.y?` · ${w.y}`:""}</span><span class="ak-k">${fk(w.raw)}</span><span class="ak-v">${vs.length} videoda kaynak: ${vs.slice(0,2).map(v=>esc(v.t)).join(" · ")}${vs.length>2?" …":""}</span><span class="ak-g">Künyeye git →</span></a>`; })()}
-    ${(()=>{ if(!HS||!HS.oneriler) return ""; const O=HS.oneriler.filter(o=>o[3]==="Öneriyor"&&o[5]&&o[5].length); if(!O.length) return ""; const o=O[Math.floor(Math.random()*O.length)], [vid,t]=o[5][0], vv=BYID[vid];
-      return `<div class="sec" style="margin-top:34px">HİLALSHOW'DAN BİR ÖNERİ</div><div class="hso"><span class="hso-s">ÖNERİYOR</span><span class="ak-t" style="color:var(--ink);opacity:.7">${esc(o[0].toLocaleUpperCase("tr"))}</span><span class="hso-a">${esc(o[1])}</span>${o[2]?`<span class="muted">${esc(o[2])}</span>`:""}${o[4]?`<span style="font-size:15px">${/^[“"]/.test(o[4])?esc(o[4]):`“${esc(o[4])}”`}</span>`:""}<span style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">${vv?`<a class="hso-l" href="${yt(vid,t)}"><i class=ip></i>${mmss(t)} · ${esc(vv.t.length>48?vv.t.slice(0,46)+"…":vv.t)}</a>`:""}<a class="hso-l" href="#hilalshow">Bütün öneriler →</a></span></div>`; })()}
-   </div>
+  <div class="ana-alt">
+   <div><div class="sec">ÖNCEKİ VİDEOLAR</div>${YV.slice(1,8).map((x,i)=>`<a class="row${i>=5?" on7":""}" href="#${vh(x.id)}" style="text-decoration:none"><span class="muted">${fdate(x.d)}</span><b>${esc(x.t)}</b></a>`).join("")}<p><a class="af" href="#videolar" style="text-decoration:none">Bütün videolar →</a></p></div>
+   ${PD.length?`<div><div class="sec">ACÂİB VE GARÂİB · SON BÖLÜM</div><a class="acs" href="#${vh(PD[0].id)}"><span class="acs-k" style="${thumb(PD[0].id)}"></span><span class="acs-i"><span class="acs-d">${fdate(PD[0].d).toLocaleUpperCase("tr")}</span><span class="acs-t">${esc(PD[0].t)}</span><span class="acs-g">Bölüme git →</span></span></a>
+    ${PD.slice(1,3).map(x=>`<a class="row" href="#${vh(x.id)}" style="text-decoration:none"><span class="muted">${fdate(x.d)}</span><b>${esc(x.t)}</b></a>`).join("")}<p><a class="af" href="#acaib" style="text-decoration:none">Bütün bölümler →</a></p></div>`:""}
+  </div>
+  <div class="sec" style="margin-top:36px">ARŞİVDEN</div>
+  <div class="arsv">
+   <div class="arsv-an"><span class="ak-t" style="color:#ebb82f">BİR AN</span><div class="af" style="font-size:22px;line-height:1.12">${esc(rc[1])}</div><div class="muted" style="color:inherit;opacity:.75">${esc(rv.t)} · ${mmss(rc[0])}</div><a href="${yt(rv.id,rc[0])}" class="af arsv-git"><i class=ip></i>O ana git</a></div>
+   ${(()=>{ const K=WORKS.filter(w=>w.type==="Kitap"&&w.uses.length); if(!K.length) return ""; const w=K[Math.floor(Math.random()*K.length)]; const vs=[...new Map(w.uses.map(u=>[u.v.id,u.v])).values()].sort((a,b)=>b.d.localeCompare(a.d));
+      return `<a class="ak" href="#kunye-${w.h}"><span class="ak-t">BİR KİTAP${w.y?` · ${w.y}`:""}</span><span class="ak-k">${fk(w.raw)}</span><span class="ak-v">${vs.length} videoda kaynak: ${vs.slice(0,2).map(v=>esc(v.t)).join(" · ")}${vs.length>2?" …":""}</span><span class="ak-g">Künyeye git →</span></a>`; })()}
+   ${(()=>{ if(!HS||!HS.oneriler) return ""; const O=HS.oneriler.filter(o=>o[3]==="Öneriyor"&&o[5]&&o[5].length); if(!O.length) return ""; const o=O[Math.floor(Math.random()*O.length)], [vid,t]=o[5][0], vv=BYID[vid];
+      return `<div class="hso"><span class="hso-s">ÖNERİYOR</span><span class="ak-t" style="color:var(--ink);opacity:.7">HİLALSHOW · ${esc(o[0].toLocaleUpperCase("tr"))}</span><span class="hso-a">${esc(o[1])}</span>${o[2]?`<span class="muted">${esc(o[2])}</span>`:""}${o[4]?`<span style="font-size:15px">${/^[“"]/.test(o[4])?esc(o[4]):`“${esc(o[4])}”`}</span>`:""}<span style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px">${vv?`<a class="hso-l" href="${yt(vid,t)}"><i class=ip></i>${mmss(t)} · izle</a>`:""}<a class="hso-l" href="#hilalshow">Bütün öneriler →</a></span></div>`; })()}
   </div>
   <a class="gzk" href="#gazino" aria-label="LH Gazinosu">
    <img src="gazino-lacivert-600.webp" width="600" height="400" alt="" loading="lazy">
