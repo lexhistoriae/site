@@ -269,6 +269,17 @@ a.hsl:hover{border-color:var(--ink)}
 .kt-s{font-size:14px;font-style:italic;line-height:1.25;margin-top:8px}
 .kt-n{font-size:12px;font-weight:700;letter-spacing:.05em;margin-top:6px;text-transform:uppercase}
 .kt-p{margin-top:auto;padding-top:8px;border-top:1px solid currentColor;font-size:13px;font-weight:700}
+.kk{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink)}
+.kk-c{display:flex;align-items:flex-end;aspect-ratio:258/420;margin-bottom:10px}
+.kk-c img{width:100%;height:100%;object-fit:contain;object-position:left bottom;filter:drop-shadow(5px 5px 0 var(--ink));transition:transform .15s}
+.kk:hover .kk-c img,.kk:hover .kk-c .kt{transform:translate(-3px,-3px)}
+.kk-c .kt{width:100%;height:100%;aspect-ratio:auto}
+.kk-y{font-size:14px;color:var(--red);letter-spacing:.04em}
+.kk-t{font-size:17px;line-height:1.12}
+.kk-s{font-style:italic;font-size:14px;line-height:1.25}
+.kk-n{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.kk-p{font-size:13px;font-weight:700;color:#6b5f4c}
+@media(max-width:760px){.raf:has(.kk){grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px}.kk-t{font-size:14px}.kk-y{font-size:12.5px}.kk-p,.kk-n{font-size:11px}}
 .ys{display:flex;align-items:baseline;gap:12px;margin:0;border-bottom:3px solid var(--ink);padding-bottom:4px}
 .ys .af{font-size:20px}.ys small{font-size:14px;opacity:.75}
 .mk{display:grid;grid-template-columns:78px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid rgba(20,17,13,.25)}
@@ -978,6 +989,7 @@ function ara(){
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:0 26px;align-items:start">${keys.map(k=>box(k,R[k])).join("")}</div>`;
 }
 
+const KAPAK={"Kafter":"kafter","Dakikalar İçinde Mistisizm":"mistisizm","Suret Perdesi":"suret-perdesi","Tahra Bey’in Akıllara Durgunluk Veren Maceraları":"tahra-bey","Fakirizm":"fakirizm","Millî İrade":"milli-irade"};
 function hakkinda(){
   const nv=V.filter(v=>!v.pd).length, nk=WORKS.length, ne=ALLE.length, nch=V.reduce((a,v)=>a+v.ch.length,0);
   const kitap=[
@@ -1049,7 +1061,7 @@ function hakkinda(){
   </div>
   <div class="sec" style="margin-top:40px">YAYINLAR</div>
   <div class="ys"><span class="af">KİTAPLAR</span><small>${kitap.length} kitap</small></div>
-  <div class="raf">${kitap.map(([u,t,st,n,y,yil],i)=>`<a class="kt k${i%3}" href="${u}"><span class="af kt-y">${yil}</span><span class="af kt-t${t.length>30?" uz":""}">${t}</span>${st?`<span class="kt-s">${st}</span>`:""}${n?`<span class="kt-n">${n}</span>`:""}<span class="kt-p">${y}</span></a>`).join("")}</div>
+  <div class="raf">${kitap.map(([u,t,st,n,y,yil],i)=>{ const k=KAPAK[t]; return `<a class="kk" href="${u}"><span class="kk-c">${k?`<img src="kitap/${k}.webp" alt="${t}${st?": "+st:""} kapağı" loading="lazy">`:`<span class="kt k${i%3}"><span class="af kt-y">${yil}</span><span class="af kt-t${t.length>30?" uz":""}">${t}</span>${st?`<span class="kt-s">${st}</span>`:""}<span class="kt-p">${y}</span></span>`}</span><span class="af kk-y">${yil}</span><span class="af kk-t">${t}</span>${n?`<span class="kk-n">${n}</span>`:t==="Kafter"?`<span class="kk-n">Uğursuz Rivayetler derlemesinde</span>`:""}<span class="kk-p">${y}</span></a>`; }).join("")}</div>
   <div class="ys"><span class="af">AKADEMİK MAKALELER VE KİTAP BÖLÜMLERİ</span></div>
   <div style="margin-bottom:34px">${makale.map(([y,t,v])=>`<div class="mk"><div class="af mk-y">${y}</div><div><div class="mk-t">${t}</div><div class="mk-v">${v}</div></div></div>`).join("")}</div>
   <div class="ys"><span class="af">DERGİ YAZILARI</span><small>${dergi.reduce((a,d)=>a+d[2].length,0)} yazı</small></div>
