@@ -1192,11 +1192,13 @@ Promise.all([getJSON("data.json", n=>{ $("#ld").textContent=`Katalog yükleniyor
 (()=>{
 const KEY="lhDefter";
 let D; try{ D=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ D={}; }
-D.f=D.f||{}; D.k=D.k||{}; D.n=D.n||{};
+D.f=D.f||{}; D.k=D.k||{}; D.n=D.n||{}; D.e=D.e||{};
+const BLOG="https://blog.lexhistoriae.com";
+const hr=id=>id.startsWith("yazi-")?`${BLOG}/${id.slice(5)}/`:`#${id}`;
 let TAB="f", YTP=null;
 const kaydet=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(D)); }catch(e){} rozet(); if($("#dfp").classList.contains("ac")) ciz(); };
 const notDolu=o=>o&&o.x&&o.x.trim();
-const say=()=>Object.keys(D.f).length+Object.keys(D.k).length+Object.values(D.n).filter(notDolu).length;
+const say=()=>Object.keys(D.f).length+Object.keys(D.k).length+Object.keys(D.e).length+Object.values(D.n).filter(notDolu).length;
 const tost=m=>{ const t=$("#dftost"); t.textContent=m; t.classList.add("ac"); clearTimeout(tost.t); tost.t=setTimeout(()=>t.classList.remove("ac"),1800); };
 function rozet(){ const n=say(), b=$("#dfb"); b.classList.toggle("bos",!n); b.innerHTML=`<span class="ic"></span>${n?`<b>${n}</b>`:""}`; }
 /* dakika: 18:40 ya da 1:02:15 */
@@ -1213,7 +1215,7 @@ function sayfa(){
   if(h.startsWith("konuk-")){ const g=KGBY[h.slice(6)]; return g&&{ty:"Konuk",id:h,t:g.ad}; }
   return null;
 }
-const SIRA=["Video","Acâib ve Garâib","Şahıs","Mekân","Konu","Konuk"];
+const SIRA=["Video","Acâib ve Garâib","Yazı","Şahıs","Mekân","Konu","Konuk"];
 const kayBtn=s=>`<button class="chip dfkay${D.f[s.id]?" on":""}" data-dfbm="${s.id}"><i></i>${D.f[s.id]?"Kaydedildi":"Kaydet"}</button>`;
 const kunBtn=h=>`<button class="chip dfkay${D.k[h]?" on":""}" data-dfk="${h}"><i></i>${D.k[h]?"Kaynakçamda":"Kaynakçama ekle"}</button>`;
 /* YouTube oynatıcısı (gömülü) */
@@ -1264,18 +1266,18 @@ function kapa(){ $("#dfqr").classList.remove("ac"); $("#dfp").classList.remove("
 const notHTML=(id,x)=>{ const vid=id.startsWith("video-")?unvh(id):null, v=vid&&BYID[vid]; const t=esc(x.length>240?x.slice(0,240)+"…":x);
   return v&&!v.pd ? t.replace(DKRE,(m,...g)=>`<a href="${yt(vid,dkSn([m,...g]))}" target="_blank" rel="noopener">${m}</a>`) : t; };
 function ciz(){
-  const nf=Object.keys(D.f).length, nk=Object.keys(D.k).length, nn=Object.values(D.n).filter(notDolu).length;
+  const nf=Object.keys(D.f).length, nk=Object.keys(D.k).length+Object.keys(D.e).length, nn=Object.values(D.n).filter(notDolu).length;
   $("#dftab").innerHTML=[["f","Favoriler",nf],["k","Kaynakçam",nk],["n","Notlar",nn]].map(([k,t,n])=>`<a data-dftab="${k}" aria-current="${TAB===k}"><b>${t}</b><span>${n} kayıt</span></a>`).join("");
   $("#dfuy").innerHTML = say()>=10&&(!D.yd||Date.now()-D.yd>30*864e5) ? `<p class="uyar"><b>●</b> Kayıtlarınız yalnızca bu tarayıcıda. Arada bir <b style="color:inherit">Defterimi indir</b> ile yedekleyin.</p>` : "";
   let h="";
   if(TAB==="f"){ const L=Object.entries(D.f).sort((a,b)=>b[1].at-a[1].at);
-    h = L.length ? SIRA.map(ty=>{ const A=L.filter(([,o])=>o.ty===ty); return A.length?`<div class="grp">${ty.toLocaleUpperCase("tr")}</div>`+A.map(([id,o])=>`<div class="it"><div><a href="#${id}">${esc(o.t)}</a></div><button class="sil" data-dfsil="f:${id}" aria-label="Çıkar">×</button></div>`).join(""):""; }).join("")
+    h = L.length ? SIRA.map(ty=>{ const A=L.filter(([,o])=>o.ty===ty); return A.length?`<div class="grp">${ty.toLocaleUpperCase("tr")}</div>`+A.map(([id,o])=>`<div class="it"><div><a href="${hr(id)}">${esc(o.t)}</a></div><button class="sil" data-dfsil="f:${id}" aria-label="Çıkar">×</button></div>`).join(""):""; }).join("")
       : `<p class="bos">Henüz kayıt yok. Video sayfalarındaki <b>Kaydet</b> düğmesiyle ya da şahıs, mekân, konu başlıklarının yanındaki ayraçla buraya ekleyebilirsiniz.</p>`; }
   if(TAB==="k"){ const L=kListe();
-    h = L.length ? L.map(w=>`<div class="it"><div><a href="#kunye-${w.h}">${fk(w.raw)}</a><small>${esc(w.type)}${w.uses.length?` · ${w.uses.length} videoda`:""}</small></div><button class="sil" data-dfsil="k:${w.h}" aria-label="Çıkar">×</button></div>`).join("")
+    h = L.length ? L.map(w=>`<div class="it"><div>${w.dis?`<span>${fk(w.raw)}</span><small>Yazılar · <a href="${BLOG}/${w.slug}/">${esc(w.post)}</a></small>`:`<a href="#kunye-${w.h}">${fk(w.raw)}</a><small>${esc(w.type)}${w.uses.length?` · ${w.uses.length} videoda`:""}</small>`}</div><button class="sil" data-dfsil="${w.dis?"e":"k"}:${w.h}" aria-label="Çıkar">×</button></div>`).join("")
       : `<p class="bos">Kaynakçanız boş. Künyelerin yanındaki küçük ayraçla eser ekleyin; listeyi sonra Chicago biçiminde kopyalayabilir ya da Zotero'ya aktarabilirsiniz.</p>`; }
   if(TAB==="n"){ const L=Object.entries(D.n).filter(([,o])=>notDolu(o)).sort((a,b)=>b[1].at-a[1].at);
-    h = L.length ? L.map(([id,o])=>`<div class="it"><div><a href="#${id}">${esc(o.t)}</a><small>${esc(o.ty)} · ${new Date(o.at).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})}</small><div class="nt">${notHTML(id,o.x)}</div></div><button class="sil" data-dfsil="n:${id}" aria-label="Sil">×</button></div>`).join("")
+    h = L.length ? L.map(([id,o])=>`<div class="it"><div><a href="${hr(id)}">${esc(o.t)}</a><small>${esc(o.ty)} · ${new Date(o.at).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})}</small><div class="nt">${notHTML(id,o.x)}</div></div><button class="sil" data-dfsil="n:${id}" aria-label="Sil">×</button></div>`).join("")
       : `<p class="bos">Henüz not yok. Video ve kaynak sayfalarının altındaki <b>Not ekle</b> satırına yazdıklarınız burada toplanır.</p>`; }
   $("#dfg").innerHTML=h;
   $("#dfa").innerHTML = TAB==="k"
@@ -1284,7 +1286,7 @@ function ciz(){
 }
 /* dışa aktarma */
 const indir=(ad,metin,tip)=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([metin],{type:tip})); a.download=ad; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),3000); };
-const kListe=()=>Object.keys(D.k).map(h=>WBY[h]).filter(Boolean).sort((a,b)=>plain(a.raw).localeCompare(plain(b.raw),"tr"));
+const kListe=()=>[...Object.keys(D.k).map(h=>WBY[h]).filter(Boolean),...Object.entries(D.e).map(([h,o])=>({dis:1,h,raw:o.x,post:o.t,slug:o.s,type:"Yazılar",uses:[]}))].sort((a,b)=>plain(a.raw).localeCompare(plain(b.raw),"tr"));
 let RISJ=null;
 const risAl=()=>RISJ||(RISJ=fetch("kunye_ris.json").then(r=>r.json()).catch(()=>({})));
 const risYaz=(w,R)=>{ const T=R[w.k]||[["TY","GEN"],["N1",plain(w.raw)]]; return T.map(([t,v])=>`${t}  - ${v}`).join("\r\n")+"\r\nER  - "; };
@@ -1293,7 +1295,7 @@ const unb64=s=>decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"
 const b64b=u=>{ let s=""; for(let i=0;i<u.length;i+=8192) s+=String.fromCharCode.apply(null,u.subarray(i,i+8192)); return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); };
 const unb64b=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
 async function akis(veri,cs){ return new Uint8Array(await new Response(new Blob([veri]).stream().pipeThrough(cs)).arrayBuffer()); }
-async function tasimaLink(){ const j=JSON.stringify({f:D.f,k:D.k,n:D.n}), kok=location.origin+location.pathname+"#defter=";
+async function tasimaLink(){ const j=JSON.stringify({f:D.f,k:D.k,n:D.n,e:D.e}), kok=location.origin+location.pathname+"#defter=";
   try{ if(window.CompressionStream) return kok+"z."+b64b(await akis(new TextEncoder().encode(j),new CompressionStream("deflate-raw"))); }catch(e){}
   return kok+b64(j); }
 async function linkCoz(h){ if(h.startsWith("z.")) return JSON.parse(new TextDecoder().decode(await akis(unb64b(h.slice(2)),new DecompressionStream("deflate-raw")))); return JSON.parse(unb64(h)); }
@@ -1309,12 +1311,12 @@ async function fontCSSAl(kok){ const satir=[];
   return satir.join(""); }
 async function defterHTML(){
   const kok=location.origin+location.pathname, bugun=tarihTR(new Date()), fontCSS=await fontCSSAl(kok);
-  const veri=JSON.stringify({lhDefter:1,f:D.f,k:D.k,n:D.n}).replace(/</g,"\\u003c");
+  const veri=JSON.stringify({lhDefter:1,f:D.f,k:D.k,n:D.n,e:D.e}).replace(/</g,"\\u003c");
   const F=Object.entries(D.f).sort((a,b)=>b[1].at-a[1].at), K=kListe(), N=Object.entries(D.n).filter(([,o])=>notDolu(o)).sort((a,b)=>b[1].at-a[1].at);
-  const fav=F.length?SIRA.map(ty=>{ const A=F.filter(([,o])=>o.ty===ty); return A.length?`<h3>${esc(ty)}</h3><ul>${A.map(([id,o])=>`<li><a href="${kok}#${id}">${esc(o.t)}</a></li>`).join("")}</ul>`:""; }).join(""):`<p class="bos">Favori yok.</p>`;
+  const fav=F.length?SIRA.map(ty=>{ const A=F.filter(([,o])=>o.ty===ty); return A.length?`<h3>${esc(ty)}</h3><ul>${A.map(([id,o])=>`<li><a href="${id.startsWith("yazi-")?hr(id):kok+"#"+id}">${esc(o.t)}</a></li>`).join("")}</ul>`:""; }).join(""):`<p class="bos">Favori yok.</p>`;
   const kay=K.length?`<ol class="kay">${K.map(w=>`<li>${fk(w.raw)}</li>`).join("")}</ol>`:`<p class="bos">Kaynakça boş.</p>`;
   const nt=N.length?N.map(([id,o])=>{ const vid=id.startsWith("video-")?unvh(id):null, v=vid&&BYID[vid]; let x=esc(o.x); if(v&&!v.pd) x=x.replace(DKRE,(m,...g)=>`<a href="${yt(vid,dkSn([m,...g]))}">${m}</a>`);
-    return `<div class="not"><a href="${kok}#${id}"><b>${esc(o.t)}</b></a><small>${esc(o.ty)} · ${tarihTR(new Date(o.at))}</small><p>${x}</p></div>`; }).join(""):`<p class="bos">Not yok.</p>`;
+    return `<div class="not"><a href="${id.startsWith("yazi-")?hr(id):kok+"#"+id}"><b>${esc(o.t)}</b></a><small>${esc(o.ty)} · ${tarihTR(new Date(o.at))}</small><p>${x}</p></div>`; }).join(""):`<p class="bos">Not yok.</p>`;
   return `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Defterim · Lex Historiae | Arşiv · ${bugun}</title>
 <style>${fontCSS}
 body{margin:0;background:#f7ecd0;color:#14110d;font:17px/1.5 "Old Standard TT",Georgia,serif}main{max-width:760px;margin:0 auto;padding:0 20px 40px}
@@ -1341,13 +1343,14 @@ async function tasiPanel(){
   q.dataset.url=url; q.classList.add("ac");
 }
 /* dışarıdan gelen (bağlantı, dosya) kayıtlar yalnızca beklenen biçimdeyse alınır */
-const IDRE=/^(?:video-[\w-]{1,40}|kunye-[a-z0-9]{1,24}|ad-[a-z0-9-]{1,80}|konu-[a-z0-9-]{1,60}|konuk-[a-z0-9-]{1,60})$/;
+const IDRE=/^(?:yazi-[a-z0-9-]{1,90}|video-[\w-]{1,40}|kunye-[a-z0-9]{1,24}|ad-[a-z0-9-]{1,80}|konu-[a-z0-9-]{1,60}|konuk-[a-z0-9-]{1,60})$/;
 const TURLER=[...SIRA,"Kaynak"];
 function temiz(t,k,v){ if(!v||typeof v!=="object") return null; const at=Number(v.at)||0;
   if(t==="k") return /^[a-z0-9]{1,24}$/.test(k)?{at}:null;
+  if(t==="e") return /^e[a-z0-9]{1,16}$/.test(k)&&typeof v.x==="string"&&/^[a-z0-9-]{1,90}$/.test(String(v.s||""))?{x:v.x.slice(0,800),t:String(v.t??"").slice(0,300),s:v.s,at}:null;
   if(!IDRE.test(k)||!TURLER.includes(v.ty)) return null;
   const o={ty:v.ty,t:String(v.t??"").slice(0,300),at}; if(t==="n") o.x=String(v.x??"").slice(0,20000); return o; }
-function birlestir(o){ let n=0; ["f","k","n"].forEach(t=>Object.entries((o&&o[t])||{}).forEach(([k,v])=>{ const c=temiz(t,k,v); if(c&&(!D[t][k]||c.at>(D[t][k].at||0))){ D[t][k]=c; n++; } })); kaydet(); return n; }
+function birlestir(o){ let n=0; ["f","k","n","e"].forEach(t=>Object.entries((o&&o[t])||{}).forEach(([k,v])=>{ const c=temiz(t,k,v); if(c&&(!D[t][k]||c.at>(D[t][k].at||0))){ D[t][k]=c; n++; } })); kaydet(); return n; }
 async function ihrac(e){
   if(e==="kopya"){ const t=kListe().map(w=>plain(w.raw)).join("\n\n"); try{ await navigator.clipboard.writeText(t); tost("Kaynakça panoya kopyalandı"); }catch(x){ tost("Kopyalanamadı"); } }
   if(e==="txt") indir("kaynakcam.txt",kListe().map(w=>plain(w.raw)).join("\n\n"),"text/plain;charset=utf-8");
@@ -1360,6 +1363,10 @@ async function ihrac(e){
 }
 if(location.hash.startsWith("#defter=")){ const h=location.hash.slice(8); history.replaceState(null,"",location.pathname+"#giris");
   linkCoz(h).then(o=>{ const n=birlestir(o); setTimeout(()=>{ route(); tost(n+" kayıt defterinize eklendi"); ac(); },600); }).catch(()=>setTimeout(()=>tost("Bağlantı okunamadı"),600)); }
+/* bloğun köprüsü ya da başka bir sekme defteri değiştirince bu sayfa da güncellenir */
+addEventListener("storage",e=>{ if(e.key!==KEY) return; let y={}; try{ y=JSON.parse(e.newValue)||{}; }catch(x){} D.f=y.f||{}; D.k=y.k||{}; D.n=y.n||{}; D.e=y.e||{}; D.yd=y.yd; rozet(); if($("#dfp").classList.contains("ac")) ciz(); });
+const dfHash=g=>{ if(location.hash!=="#defterim") return; history.replaceState(null,"",location.pathname+"#giris"); setTimeout(()=>{ route(); ac(); },g); };
+dfHash(600); addEventListener("hashchange",()=>dfHash(0));
 /* olaylar */
 document.addEventListener("click",e=>{
   if(e.target.closest("#dfg a")&&!e.target.closest(".nt a")){ kapa(); return; }

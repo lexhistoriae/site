@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Defterim köprüsü · Lex Historiae</title></head><body>
+<script>
+/* Lex Historiae Yazılar (blog.lexhistoriae.com) ile arşivin Defterim'i arasındaki köprü.
+   Blog bu sayfayı görünmez bir çerçevede açar; defter yine yalnızca okurun tarayıcısında, arşivin adresinde durur.
+   Blog yalnızca yazı kayıtlarını (yazi-…) ve yazılardan eklenen kaynakça satırlarını yazabilir; arşivin öteki kayıtlarına dokunamaz. */
+(()=>{
+const KEY="lhDefter";
+const IZIN=["https://blog.lexhistoriae.com"];
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) IZIN.push("http://localhost:8790","http://127.0.0.1:8790");
+const oku=()=>{ let D={}; try{ D=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){} D.f=D.f||{}; D.k=D.k||{}; D.n=D.n||{}; D.e=D.e||{}; return D; };
+const ozet=D=>({f:D.f,n:D.n,e:D.e,nk:Object.keys(D.k).length});
+const YID=/^yazi-[a-z0-9-]{1,90}$/, EID=/^e[a-z0-9]{1,16}$/;
+function temiz(t,k,v){
+  if(!v||typeof v!=="object") return null; const at=Number(v.at)||Date.now();
+  if((t==="f"||t==="n")&&YID.test(k)&&v.ty==="Yazı"){ const o={ty:"Yazı",t:String(v.t??"").slice(0,300),at}; if(t==="n") o.x=String(v.x??"").slice(0,20000); return o; }
+  if(t==="e"&&EID.test(k)&&typeof v.x==="string"&&/^[a-z0-9-]{1,90}$/.test(String(v.s||""))) return {x:v.x.slice(0,800),t:String(v.t??"").slice(0,300),s:v.s,at};
+  return null;
+}
+const yolla=(w,o)=>IZIN.forEach(o2=>{ try{ w.postMessage(o,o2); }catch(e){} });
+addEventListener("message",e=>{
+  if(!IZIN.includes(e.origin)) return;
+  const m=e.data||{};
+  if(m.lhDefter==="al"){ e.source.postMessage({lhDefter:"veri",D:ozet(oku())},e.origin); return; }
+  if(m.lhDefter==="yaz"&&["f","n","e"].includes(m.t)&&typeof m.k==="string"){
+    const D=oku();
+    if(m.v===null){ if((m.t==="e"?EID:YID).test(m.k)) delete D[m.t][m.k]; }
+    else { const c=temiz(m.t,m.k,m.v); if(!c) return; D[m.t][m.k]=c; }
+    try{ localStorage.setItem(KEY,JSON.stringify(D)); }catch(x){}
+    e.source.postMessage({lhDefter:"veri",D:ozet(D)},e.origin);
+  }
+});
+/* arşiv başka bir sekmede defteri değiştirirse blog da güncellenir */
+addEventListener("storage",e=>{ if(e.key===KEY&&parent!==window) yolla(parent,{lhDefter:"veri",D:ozet(oku())}); });
+if(parent!==window) yolla(parent,{lhDefter:"hazir"});
+})();
+</script></body></html>
