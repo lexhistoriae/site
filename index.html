@@ -204,11 +204,14 @@ const GZ=[["Drama Köprüsü", "Ruhi Su", "NBz9dq4XjAs", "ok"], ["Yine de Şahla
 const GZT={ok:"Okunan",mi:"Mırıldanan",di:"Dinletilen",an:"Adı anılan",ai:"Yapay zekâ müziği",on:"Öneri"};
 const ge=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const S={cur:0,cal:false,kar:false,k:"",p:null,api:"yok",sy:0};
+let ORD=GZ.map((_,i)=>i);
+const karistir=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 window.GZN=GZ.filter(x=>x[3]!=="on").length; window.GZO=GZ.filter(x=>x[3]==="on").length;
 window.gzOrnek=function(n){const a=GZ.map((_,i)=>i).filter(i=>GZ[i][3]!=="ai");for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n).map(i=>`<li><b>${ge(GZ[i][0].replace(/\s*\(.*?\)\s*/g,""))}</b><i>${ge(GZ[i][1].replace(/\s*\(.*?\)\s*/g,""))}</i></li>`).join("")};
 const R="lacivert", SAY=20;
 window.gazino=function(){
  S.p=null; S.cal=false;
+ ORD=karistir(GZ.map((_,i)=>i)); S.cur=ORD[0]; S.sy=0; S.k="";
  setTimeout(ciz,0);
  return `<div class="gzr" data-renk="${R}"><section class="gzs" aria-label="LH Gazinosu"><span class="gzs-ns" aria-hidden="true"></span>
  <header class="gzs-bas">
@@ -235,7 +238,7 @@ window.gazino=function(){
  </section></div>
  <p class="gz-dip">Sayfa açılınca hiçbir şey çalmaz; sayfadan çıkınca müzik durur. Kayıtlar YouTube'dan oynatılır, bazılarında reklam çıkabilir.</p>`;
 };
-function liste(){return GZ.map((_,i)=>i).filter(i=>!S.k||GZ[i][3]===S.k)}
+function liste(){return ORD.filter(i=>!S.k||GZ[i][3]===S.k)}
 function ciz(){
  const ol=document.getElementById("gz-ol"); if(!ol) return;
  document.getElementById("gz-sec").value=S.k;
