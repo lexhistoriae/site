@@ -572,7 +572,7 @@ a.hsl:hover{border-color:var(--ink)}
  .bpan:not([hidden]){display:grid;position:absolute;left:0;right:0;top:var(--bt,122px);z-index:9;grid-template-columns:1fr 1fr;gap:10px;padding:14px 12px 16px;background:var(--ink);border-bottom:6px solid var(--red);box-shadow:0 18px 30px rgba(0,0,0,.35)}
  .bpan a{display:flex;align-items:flex-end;min-height:58px;padding:9px 11px;border:2px solid #000;box-shadow:3px 3px 0 #000;color:#14110d;text-decoration:none;font:400 16.5px/1.05 "Alfa Slab One",Rockwell,serif}
  .bpan a[aria-current=page]{outline:3px solid #f4e6c8;outline-offset:2px}
- .bk-giris{background:#ebb82f}.bk-videolar{background:#e6d6b0}.bk-kaynaklar{background:#b9b6ad}.bk-kronoloji{background:#f1ebdd}.bk-konular{background:#a9c896}.bk-sahislar{background:#eda48a}.bk-mekanlar{background:#d6bf8e}.bk-konuklar{background:#8fc1bd}.bk-hakkinda{background:#dcd0b8}
+ .bk-giris{background:#ebb82f}.bk-videolar{background:#e6d6b0}.bk-kaynaklar{background:#b9b6ad}.bk-kronoloji{background:#f1ebdd}.bk-konular{background:#a9c896}.bk-sahislar{background:#eda48a}.bk-mekanlar{background:#d6bf8e}.bk-konuklar{background:#8fc1bd}.bk-hakkinda{background:#dcd0b8}.bk-havadis{background:#efe6d2}
  .bpan .bk-tam{grid-column:1/-1;min-height:46px}
  .bpan .bk-hs{background:#e3b3c3}
  .bpan .bk-hs .yz{font:400 .7em/1 "Old Standard TT",serif;color:#14110d;margin-left:2px;transform:translateY(-.78em) rotate(-10deg)}
@@ -651,6 +651,43 @@ a.hsl:hover{border-color:var(--ink)}
 .gzon button{grid-column:1/-1;justify-self:center;font:400 16px/1 "Alfa Slab One",Rockwell,serif;background:var(--fk);color:var(--fkt);border:2px solid #1f1c19;padding:12px 22px;cursor:pointer;box-shadow:3px 3px 0 #1f1c19}
 .gzon .gzok{grid-column:1/-1;text-align:center;font:400 18px/1.2 "Alfa Slab One",Rockwell,serif}
 @media(max-width:760px){.gzon form{grid-template-columns:1fr}}
+/* Havadis */
+.sub .tag.tg-kay{flex:1;min-width:0;overflow:hidden;height:1.5em;position:relative}
+.tg-ic{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .38s ease,opacity .38s ease}
+.tg-ic.cik{transform:translateY(-100%);opacity:0}.tg-ic.gir{transform:translateY(100%);opacity:0;transition:none}
+.tg-hv{text-decoration:none;font-style:normal}
+.tg-hv b{font:400 12px/1 "Alfa Slab One",Rockwell,serif;letter-spacing:.08em;background:var(--ink);color:var(--paper);padding:3px 6px 2px;margin-right:8px;vertical-align:2px}
+.tg-hv span{font-style:italic}
+.tg-hv:hover span{color:var(--red)}
+
+.hvd{margin:30px 0 4px;border-top:4px double var(--ink);border-bottom:4px double var(--ink);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:stretch}
+.hvd-h{background:var(--ink);color:var(--paper);font:400 21px/1 "Alfa Slab One",Rockwell,serif;letter-spacing:.06em;padding:0 18px;display:flex;align-items:center;text-decoration:none;margin:6px 0}
+.hvd-h:hover{color:var(--paper);background:var(--red)}
+.hvd-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.hvd-i{padding:11px 16px 12px;border-left:1px solid rgba(20,17,13,.45);display:flex;flex-direction:column;gap:5px;text-decoration:none}
+.hvd-i:first-child{border-left:0}
+.hvd-i em{font:400 11.5px/1 "Alfa Slab One",Rockwell,serif;font-style:normal;letter-spacing:.08em;color:var(--red)}
+.hvd-i b{font:700 16.5px/1.22 "Old Standard TT",serif}
+.hvd-i:hover b{color:var(--red)}
+.hvd-t{display:flex;align-items:center;padding:0 16px;border-left:1px solid rgba(20,17,13,.45);font:400 14px/1 "Alfa Slab One",Rockwell,serif;text-decoration:none;white-space:nowrap}
+.hvb{text-align:center;border-top:6px solid var(--ink);border-bottom:2px solid var(--ink);padding:16px 0 14px;margin:6px 0 10px;position:relative}
+.hvb::after{content:"";position:absolute;left:0;right:0;bottom:-7px;border-bottom:2px solid var(--ink)}
+.hvb-u{display:block;font:400 13px/1 "Alfa Slab One",Rockwell,serif;letter-spacing:.24em;color:var(--red)}
+.hvb-a{margin:6px 0 4px;font:400 clamp(54px,9vw,104px)/.95 "Alfa Slab One",Rockwell,serif;letter-spacing:.01em}
+.hvb-c{font:italic 400 19px/1.2 "Old Standard TT",serif}
+.hvs{display:flex;flex-direction:column;border-top:2px solid var(--ink)}
+.hv{display:grid;grid-template-columns:88px minmax(0,1fr);gap:22px;padding:16px 0 18px;border-bottom:1px solid rgba(20,17,13,.45)}
+.hv-d{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:2px}
+.hv-d b{font:400 44px/1 "Alfa Slab One",Rockwell,serif}
+.hv-d i{font:700 14px/1.2 "Old Standard TT",serif;font-style:normal;letter-spacing:.16em;margin-top:3px}
+.hv-m{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.hv-t{font:400 12px/1 "Alfa Slab One",Rockwell,serif;letter-spacing:.1em;color:var(--red)}
+.hv-a{margin:0;font:700 22px/1.2 "Old Standard TT",serif}
+.hv-m p{margin:0;font-size:17px;line-height:1.4;max-width:62ch}
+.hv-l{margin-top:4px;font:400 14px/1 "Alfa Slab One",Rockwell,serif;text-decoration:none;border:2px solid var(--ink);padding:8px 12px;box-shadow:3px 3px 0 var(--ink);background:var(--card);display:inline-flex;gap:6px;align-items:center}
+.hv-l:hover{background:var(--ink);color:var(--card)}
+@media(max-width:900px){.hvd{grid-template-columns:1fr;border-top-width:4px}.hvd-h{justify-content:space-between;padding:10px 14px;margin:6px 0 0;font-size:19px}.hvd-l{grid-template-columns:1fr}.hvd-i{border-left:0;border-top:1px solid rgba(20,17,13,.45);padding:10px 4px 11px}.hvd-i:first-child{border-top:0}.hvd-t{border-left:0;border-top:1px solid rgba(20,17,13,.45);padding:10px 4px;justify-content:flex-end}}
+@media(max-width:760px){.hv{grid-template-columns:62px minmax(0,1fr);gap:14px}.hv-d b{font-size:34px}.hv-a{font-size:20px}}
 /* LH Gazinosu sekmesi: fes, "Gazino"nun son o harfinin üstünde */
 nav.main a.gzt .o{position:relative;display:inline-block}
 nav.main a.gzt .o svg{position:absolute;left:50%;top:-.56em;width:1.1em;height:1.1em;transform:translateX(-50%) rotate(-7deg);transition:transform .2s;pointer-events:none}
@@ -685,7 +722,7 @@ nav.main a.gzt[aria-current=page] svg .g{stroke:var(--ink)}
   </div>
  </div>
  <button class="tumu" id="tumu" aria-expanded="false" aria-controls="bpan" aria-label="Bütün bölümler"><i></i>TÜMÜ</button>
- <nav class="bpan" id="bpan" aria-label="Bütün bölümler" hidden><a href="#giris" class="bk-giris">Ana Sayfa</a><a href="#videolar" class="bk-videolar">Videolar</a><a href="#kaynaklar" class="bk-kaynaklar">Kaynaklar</a><a href="#kronoloji" class="bk-kronoloji">Kronoloji</a><a href="#konular" class="bk-konular">Konular</a><a href="#sahislar" class="bk-sahislar">Şahıslar</a><a href="#mekanlar" class="bk-mekanlar">Mekânlar</a><a href="#konuklar" class="bk-konuklar">Konuklar</a><a href="#hilalshow" class="bk-hs">HilalShow<span class="yz" aria-hidden="true">★</span></a><a href="#gazino" class="bk-gz">Gazin<span class="o">o<svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M6.2 9.2Q12 7.2 17.8 9.2L19.3 20.2Q12 21.9 4.7 20.2Z"/><path class="p" d="M12 8.3C14.6 5.9 17.6 6.2 18.9 9.4L19.2 14.2M18.4 14l-.5 2.4M19.2 14.1v2.5M20 14l.5 2.3"/></svg></span></a><a href="#hakkinda" class="bk-hakkinda bk-tam">Hakkında</a></nav>
+ <nav class="bpan" id="bpan" aria-label="Bütün bölümler" hidden><a href="#giris" class="bk-giris">Ana Sayfa</a><a href="#videolar" class="bk-videolar">Videolar</a><a href="#kaynaklar" class="bk-kaynaklar">Kaynaklar</a><a href="#kronoloji" class="bk-kronoloji">Kronoloji</a><a href="#konular" class="bk-konular">Konular</a><a href="#sahislar" class="bk-sahislar">Şahıslar</a><a href="#mekanlar" class="bk-mekanlar">Mekânlar</a><a href="#konuklar" class="bk-konuklar">Konuklar</a><a href="#hilalshow" class="bk-hs">HilalShow<span class="yz" aria-hidden="true">★</span></a><a href="#gazino" class="bk-gz">Gazin<span class="o">o<svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M6.2 9.2Q12 7.2 17.8 9.2L19.3 20.2Q12 21.9 4.7 20.2Z"/><path class="p" d="M12 8.3C14.6 5.9 17.6 6.2 18.9 9.4L19.2 14.2M18.4 14l-.5 2.4M19.2 14.1v2.5M20 14l.5 2.3"/></svg></span></a><a href="#havadis" class="bk-havadis">Havadis</a><a href="#hakkinda" class="bk-hakkinda">Hakkında</a></nav>
  <div class="stripe"></div>
  <div class="wrap sub">
   <span class="tag" id="tag">Videolardaki kaynakların kataloğu</span>
@@ -882,7 +919,7 @@ const vh = id => "video-" + id.replace(/_/g,"--");
 const LIVE = !/claude|localhost|127\.0\.0\.1/.test(location.hostname);
 const thumb = id => ISP(id) ? `background:var(--ink) url(${BYID[id].pd.img||"pod/_kapak.jpg"}) center/cover;` : LIVE ? `background:var(--ink) url(https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg) center/cover;` : "background:var(--ink);";
 const unvh = h => h.slice(6).replace(/--/g,"_");
-const PAPER = {acaib:"#e6d6b0",ad:"#eda48a",konu:"#a9c896",kunye:"#b9b6ad",giris:"#ebb82f",videolar:"#e6d6b0",belgeseller:"#e6d6b0",video:"#e6d6b0",kaynaklar:"#b9b6ad",sahislar:"#eda48a",konular:"#a9c896",mekanlar:"#d6bf8e",kronoloji:"#f1ebdd",konuklar:"#8fc1bd",konuk:"#8fc1bd",konukoldugum:"#8fc1bd",ara:"#ebb82f",hakkinda:"#dcd0b8",hilalshow:"#e3b3c3",gazino:"#f6e2bf"};
+const PAPER = {acaib:"#e6d6b0",ad:"#eda48a",konu:"#a9c896",kunye:"#b9b6ad",giris:"#ebb82f",videolar:"#e6d6b0",belgeseller:"#e6d6b0",video:"#e6d6b0",kaynaklar:"#b9b6ad",sahislar:"#eda48a",konular:"#a9c896",mekanlar:"#d6bf8e",kronoloji:"#f1ebdd",konuklar:"#8fc1bd",konuk:"#8fc1bd",konukoldugum:"#8fc1bd",ara:"#ebb82f",hakkinda:"#dcd0b8",hilalshow:"#e3b3c3",gazino:"#f6e2bf",havadis:"#efe6d2"};
 const VAR = {a:"aâáàä",i:"iıîíİI",o:"oöôó",u:"uüûú",s:"sş",c:"cç",g:"gğ",e:"eéê"};
 function hlRe(q){
   const ws = fold(q).split(/\s+/).filter(w=>w.length>1);
@@ -917,7 +954,7 @@ function giris(){
   const v=YV[0], nk=ALLS.length, ne=ALLE.length;
   const withCh = YV.filter(x=>x.ch.length>3); const rv = withCh[Math.floor(Math.random()*withCh.length)];
   const rc = rv.ch[1+Math.floor(Math.random()*(rv.ch.length-2))];
-  const gates=[["VİDEOLAR","#videolar",PAPER.videolar,`${YV.length} video · ${PD.length} podcast`],["KAYNAKLAR","#kaynaklar",PAPER.kaynaklar,`${WORKS.length} eser`],["KRONOLOJİ","#kronoloji",PAPER.kronoloji,`${V.filter(v=>v.p).length} video, ${ne} tarihli anma`],["KONULAR","#konular",PAPER.konular,`${KN.konular.length} konu`],["ŞAHISLAR","#sahislar",PAPER.sahislar,DZOK?`${DZ.filter(x=>x.t==="P").length} kişi`:"kişiler"],["MEKÂNLAR","#mekanlar",PAPER.mekanlar,DZOK?`${DZ.filter(x=>x.t==="M").length} yer`:"yerler"],["KONUKLAR","#konuklar",PAPER.konuklar,KG.length?`${KG.length} konuk`:"konuklar"],["HİLALSHOW","#hilalshow",PAPER.hilalshow,`${HS?HS.oneriler.length:""} öneri`],["HAKKINDA","#hakkinda",PAPER.hakkinda,"kanal ve katalog"]];
+  const gates=[["VİDEOLAR","#videolar",PAPER.videolar,`${YV.length} video · ${PD.length} podcast`],["KAYNAKLAR","#kaynaklar",PAPER.kaynaklar,`${WORKS.length} eser`],["KRONOLOJİ","#kronoloji",PAPER.kronoloji,`${V.filter(v=>v.p).length} video, ${ne} tarihli anma`],["KONULAR","#konular",PAPER.konular,`${KN.konular.length} konu`],["ŞAHISLAR","#sahislar",PAPER.sahislar,DZOK?`${DZ.filter(x=>x.t==="P").length} kişi`:"kişiler"],["MEKÂNLAR","#mekanlar",PAPER.mekanlar,DZOK?`${DZ.filter(x=>x.t==="M").length} yer`:"yerler"],["KONUKLAR","#konuklar",PAPER.konuklar,KG.length?`${KG.length} konuk`:"konuklar"],["HİLALSHOW","#hilalshow",PAPER.hilalshow,`${HS?HS.oneriler.length:""} öneri`],["HAVADİS","#havadis",PAPER.havadis,HV.length?`${HV.length} haber`:"haberler"],["HAKKINDA","#hakkinda",PAPER.hakkinda,"kanal ve katalog"]];
   return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;align-items:center">
    <div style="display:flex;flex-direction:column;gap:16px">
     <h1 class="af" style="margin:0;font-size:clamp(32px,5vw,56px);line-height:1.02">Videolarda geçen her kitap, kişi, yer ve tarih — dakikasıyla.</h1>
@@ -948,6 +985,7 @@ function giris(){
    ${(()=>{ if(!HS||!HS.oneriler) return ""; const O=HS.oneriler.filter(o=>o[3]==="Öneriyor"&&o[5]&&o[5].length); if(!O.length) return ""; const o=O[Math.floor(Math.random()*O.length)], [vid,t]=o[5][0], vv=BYID[vid];
       return `<div class="hso"><span class="hso-s">ÖNERİYOR</span><span class="ak-t" style="color:var(--ink);opacity:.7">HİLALSHOW · ${esc(o[0].toLocaleUpperCase("tr"))}</span><span class="hso-a">${esc(o[1])}</span>${o[2]?`<span class="muted">${esc(o[2])}</span>`:""}${o[4]?`<span style="font-size:15px">${/^[“"]/.test(o[4])?esc(o[4]):`“${esc(o[4])}”`}</span>`:""}<span style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px">${vv?`<a class="hso-l" href="${yt(vid,t)}"><i class=ip></i>${mmss(t)} · izle</a>`:""}<a class="hso-l" href="#hilalshow">Bütün öneriler →</a></span></div>`; })()}
   </div>
+  ${havadisSerit()}
   <a class="gzk" href="#gazino" aria-label="LH Gazinosu">
    <img src="gazino-lacivert-600.webp" width="600" height="400" alt="" loading="lazy">
    <span class="gzk-ad"><span class="gzk-lex">LEX HISTORIAE</span><span class="gzk-t">Gazinosu</span></span>
@@ -955,9 +993,9 @@ function giris(){
    <span class="gzk-sag"><em>Mustafa B. Bozkurt iftiharla sunar...</em><b>Dinle →</b></span>
   </a>
   <div class="sec">SİTENİN BÖLÜMLERİ</div>
-  <div class="icindekiler">${gates.map(([t,h,c,n])=>`<a href="${h}"><i style="background:${c}"></i><b>${({"VİDEOLAR":"Videolar","KAYNAKLAR":"Kaynaklar","KRONOLOJİ":"Kronoloji","KONULAR":"Konular","ŞAHISLAR":"Şahıslar","MEKÂNLAR":"Mekânlar","KONUKLAR":"Konuklar","HİLALSHOW":"HilalShow","HAKKINDA":"Hakkında"})[t]||t}</b><span class="dots"></span><em>${esc(h==="#kronoloji"?`${ne} tarihli anma`:n).replace(/(\d+)/g,"<strong>$1</strong>")}</em></a>`).join("")}</div>`;
+  <div class="icindekiler">${gates.map(([t,h,c,n])=>`<a href="${h}"><i style="background:${c}"></i><b>${({"VİDEOLAR":"Videolar","KAYNAKLAR":"Kaynaklar","KRONOLOJİ":"Kronoloji","KONULAR":"Konular","ŞAHISLAR":"Şahıslar","MEKÂNLAR":"Mekânlar","KONUKLAR":"Konuklar","HİLALSHOW":"HilalShow","HAVADİS":"Havadis","HAKKINDA":"Hakkında"})[t]||t}</b><span class="dots"></span><em>${esc(h==="#kronoloji"?`${ne} tarihli anma`:n).replace(/(\d+)/g,"<strong>$1</strong>")}</em></a>`).join("")}</div>`;
 }
-let SK=null, ET=[];
+let SK=null, ET=[], HV=[];
 const YBAD=new Set(["m-apollon-galerisi", "m-auschwitz", "m-avignon", "m-bastille", "m-berlin", "m-cambridge", "m-capitolini-muzesi", "m-cienaga", "m-circus-maximus", "m-conciergerie", "m-delhi", "m-dubai", "m-edinburgh", "m-florida", "m-fujian", "m-giralda", "m-guatavita", "m-illinois", "m-indiana", "m-lancashire", "m-le-chat-noir", "m-madrid", "m-mainz", "m-messina", "m-milano", "m-mississippi", "m-missouri", "m-monte-cassino", "m-moulin-rouge", "m-mountain-meadows", "m-nag-hammadi", "m-napoli", "m-nerudova-caddesi", "m-niagara", "m-notre-dame-katedrali", "m-ohio", "m-orloj-saati", "m-paris", "m-paris-ulu-camii", "m-paris-universitesi", "m-pere-lachaise", "m-philadelphia", "m-piombi-hapishanesi", "m-pisa", "m-pistoia", "m-place-dauphine", "m-pompeii", "m-saint-germain-des-pres", "m-sainte-chapelle", "m-salt-lake-city", "m-san-francisco", "m-san-gimignano", "m-sant-angelo-kalesi", "m-santa-maria-novella", "m-santiago-de-compostela", "m-senigallia", "m-shangri-la", "m-siena", "m-siracusa", "m-tel-aviv", "m-villa-nobel", "m-virginia", "m-washington", "m-windsor", "m-zlata-ulicka", "s-abraham-abulafia", "s-adam-smith", "s-adolf-hitler", "s-adriana-de-mila", "s-africanus-constantinus", "s-agatha-christie", "s-albert-de-pouvourville", "s-albert-einstein", "s-aldus-manutius", "s-ambrosius", "s-amin-maalouf", "s-andreas-vesalius", "s-annie-besant", "s-antonio-salieri", "s-aragonlu-ferdinand", "s-armin-vambery", "s-arsinoe", "s-arthur-miller", "s-augustinus", "s-averell-harriman", "s-aziz-bonifacius", "s-aziz-hieronymus", "s-aziz-petrus", "s-baruch-spinoza", "s-ben-gurion", "s-benito-mussolini", "s-benjamin-franklin", "s-boabdil", "s-borgia-ailesi", "s-boris-johnson", "s-brian-klaas", "s-brigham-young", "s-caesarion", "s-caligula", "s-canterburyli-anselmus", "s-capistranolu-giovanni", "s-caravaggio", "s-carlo-ginzburg", "s-catherine-nixey", "s-cesare-borgia", "s-chaim-weizmann", "s-charles-baudelaire", "s-charles-darwin", "s-charles-dickens", "s-charles-king", "s-charpillon", "s-christopher-nolan", "s-cicero", "s-clovis", "s-cristiano-ronaldo", "s-dalai-lama", "s-david-chalmers", "s-david-graeber", "s-denis-diderot", "s-diego-velazquez", "s-diocletianus", "s-dona-gracia", "s-edward-gibbon", "s-el-cid", "s-elia-kazan", "s-eliezer-ben-yehuda", "s-elijah-muhammad", "s-elizabeth-bathory", "s-emile-zola", "s-eric-hobsbawm", "s-erich-von-daniken", "s-erich-von-falkenhayn", "s-eugene-delacroix", "s-farah-diba", "s-francesco-borgia", "s-francisco-de-vitoria", "s-francisco-de-zurbaran", "s-francisco-goya", "s-franklin-d-roosevelt", "s-friedrich-nietzsche", "s-frithjof-schuon", "s-fulvia", "s-gabriel-garcia-marquez", "s-george-adamski", "s-george-gurdjieff", "s-george-king", "s-giacomo-casanova", "s-gilles-de-rais", "s-giordano-bruno", "s-giotto", "s-giovanni-boccaccio", "s-giovanni-falcone", "s-giovanni-sforza", "s-giulia-farnese", "s-giuseppe-arcimboldo", "s-hannibal", "s-haruki-murakami", "s-heinrich-schliemann", "s-horatius", "s-huston-smith", "s-hypatia", "s-i-justinianus", "s-ii-julius", "s-ii-pius", "s-ii-wilhelm", "s-iii-calixtus", "s-itamar-ben-avi", "s-iv-henri", "s-iv-sixtus", "s-ivan-agueli", "s-jacques-louis-david", "s-jane-digby", "s-jared-diamond", "s-jason-steinhauer", "s-javier-bardem", "s-jiddu-krishnamurti", "s-jofre-borgia", "s-john-mandeville", "s-john-william-polidori", "s-joseph-smith", "s-josephine", "s-juan-borgia", "s-julianus", "s-julius-evola", "s-kardinal-acquaviva", "s-klaus-barbie", "s-lady-flora-hastings", "s-leo-africanus", "s-leonard-bernstein", "s-leonardo-da-vinci", "s-leonardo-dicaprio", "s-lionel-messi", "s-louis-farrakhan", "s-louisa-may-alcott", "s-lucien-febvre", "s-lucrezia-borgia", "s-malipiero", "s-marcantonio-bragadin", "s-marcus-antonius", "s-marcus-aurelius", "s-marie-antoinette", "s-mario-puzo", "s-mark-sedgwick", "s-marquis-de-sade", "s-marsilio-ficino", "s-martin-harris", "s-martin-lings", "s-martin-luther", "s-medici-ailesi", "s-mel-robbins", "s-mendel-beilis", "s-menocchio", "s-michael-jackson", "s-michel-foucault", "s-michelangelo", "s-miguel-de-cervantes", "s-mike-tyson", "s-milman-parry", "s-mircea-eliade", "s-montesquieu", "s-moroni", "s-moses-finley", "s-nabonidus", "s-nahmanides", "s-nelly-clifden", "s-niall-ferguson", "s-niccolo-machiavelli", "s-nikola-tesla", "s-noble-drew-ali", "s-octavianus", "s-oliver-cromwell", "s-olivia-colman", "s-orde-wingate", "s-orsino-orsini", "s-oscar-wilde", "s-osiris", "s-otto-dix", "s-ovidius", "s-owen-davies", "s-pablo-picasso", "s-pamela-digby", "s-paolo-borsellino", "s-papa-francis", "s-paul-pelliot", "s-paul-wittek", "s-pedro-luis-de-borja", "s-philipp-michael-de-newlinski", "s-philippe-pot", "s-pico-della-mirandola", "s-pierre-bourdieu", "s-pieter-bruegel", "s-pompeius", "s-prens-philip", "s-renee-pelagie", "s-richard-wagner", "s-richelieu", "s-robert-oppenheimer", "s-robert-pattinson", "s-robin-hood", "s-rodrigo-borgia", "s-rothschild-ailesi", "s-ryan-gosling", "s-saadia-gaon", "s-salvatore-riina", "s-sandro-botticelli", "s-serapis", "s-sigmund-freud", "s-simon-bolivar", "s-simonetta-vespucci", "s-tacitus", "s-tertullianus", "s-theodosius", "s-thomas-aquinas", "s-thomas-edison", "s-tiberius", "s-titus-burckhardt", "s-titus-livius", "s-vannozza-dei-cattanei", "s-vergilius", "s-victor-hugo", "s-victor-jacobson", "s-viii-innocentius", "s-vincent-van-gogh", "s-vito-cascioferro", "s-vito-genovese", "s-vivant-denon", "s-vladimir-nabokov", "s-voltaire", "s-wallis-simpson", "s-walter-raleigh", "s-william-blake", "s-william-lilly", "s-william-schaw", "s-william-shakespeare", "s-william-wallace", "s-winston-churchill", "s-woodrow-wilson", "s-xiv-louis", "s-yuval-noah-harari", "s-ze-ev-jabotinsky"]);
 const TRK=new Set("Caddesi Camii Kalesi Katedrali Hapishanesi Galerisi Saati ailesi Kardinal Aziz Papa Dr. Tiyatrosu Ulu Emiri Prens Prenses Müzesi Müzeleri Üniversitesi Kilisesi Sarayı Sultan Efendi Bey Paşa Han".split(" "));
 const UPAD=(s,id)=>/^@/.test(s)?s:YBAD.has(id)?s.split(/(\s+)/).map(w=>TRK.has(w)?w.toLocaleUpperCase("tr"):w.toUpperCase()).join(""):s.toLocaleUpperCase("tr");
@@ -1043,6 +1081,38 @@ function kampanyaHTML(){
    ["https://www.otuken.com.tr/ugursuz-rivayetler-10-kitap","kafter","Kafter","Uğursuz Rivayetler setinde (10 kitap)"],
    ["https://www.otuken.com.tr/tahra-beyin-akillara-durgunluk-veren-maceralari","tahra-bey","Tahra Bey’in Akıllara Durgunluk Veren Maceraları","Hayatıhakikiye Tefrikaları · yayına hazırlayan"]];
   return `<section class="kmp" aria-label="Ötüken Neşriyat indirimi"><div><div class="kmp-h"><span>ÖTÜKEN NEŞRİYAT · 15–25 ARALIK</span><em>${durum}</em></div><p class="kmp-k">Mustafa B. Bozkurt’un Ötüken’den çıkan kitapları</p><div class="kmp-b"><b>%50</b><span>İNDİRİM</span></div><p class="kmp-n">otuken.com.tr ve Ötüken mobil uygulamasında · kampanya 50.000 kitapla sınırlıdır</p><a class="kmp-a" href="https://www.otuken.com.tr/yazar/mustafa-b-bozkurt-1814" target="_blank" rel="noopener">Ötüken’de kitaplarım<i class=ix></i></a></div><div class="kmp-r">${K.map(([u,f,t,a])=>`<a href="${u}" target="_blank" rel="noopener"><img src="kampanya/${f}.webp" alt="${esc(t)} kapağı" width="259" height="420" loading="lazy"><b>${esc(t)}</b><span>${esc(a)}</span></a>`).join("")}</div></section>`;
+}
+/* ---------- Havadis: sitedeki yenilikler ve haberler (havadis.json) ---------- */
+const HV_AY=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+const hvBag=(x,c,yazi)=>!x.link?"":/^#/.test(x.link)?`<a class="${c}" href="${esc(x.link)}">${esc(yazi||x.dugme||"Göz at")} →</a>`:`<a class="${c}" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(yazi||x.dugme||"Aç")}<i class=ix></i></a>`;
+/* Havadis: masaüstü üst satırda katalog cümlesiyle sırayla dönen son haberler */
+function hvKayan(){
+  const tg=$("#tag"); if(!tg||!HV.length) return;
+  const bugun=new Date(Date.now()+3*36e5).toISOString().slice(0,10);
+  const L=HV.filter(x=>(Date.parse(bugun)-Date.parse(x.t))/864e5<=60).slice(0,3); if(!L.length) return;
+  const kisa=d=>{ const [y,m,g]=d.split("-"); return `${+g} ${HV_AY[+m-1].slice(0,3)}`; };
+  const P=[...L.map(x=>`<a class="tg-hv" href="#havadis" title="${esc(x.ad)}"><b>HAVADİS</b><span>${kisa(x.t)} · ${esc(x.k||x.ad)}</span></a>`)];
+  tg.innerHTML=`<span class="tg-ic">${P[0]}</span>`; tg.classList.add("tg-kay"); if(P.length<2) return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let i=0, dur=false; tg.addEventListener("mouseenter",()=>dur=true); tg.addEventListener("mouseleave",()=>dur=false);
+  tg.addEventListener("focusin",()=>dur=true); tg.addEventListener("focusout",()=>dur=false);
+  setInterval(()=>{ if(dur||document.hidden) return; const ic=tg.firstElementChild; ic.classList.add("cik");
+    setTimeout(()=>{ i=(i+1)%P.length; ic.innerHTML=P[i]; ic.classList.remove("cik"); ic.classList.add("gir"); requestAnimationFrame(()=>requestAnimationFrame(()=>ic.classList.remove("gir"))); },380); }, 7000);
+}
+function havadisSerit(){
+  if(!HV.length) return "";
+  const bugun=new Date(Date.now()+3*36e5).toISOString().slice(0,10);
+  if((Date.parse(bugun)-Date.parse(HV[0].t))/864e5>60) return "";
+  const kisa=d=>{ const [y,m,g]=d.split("-"); return `${+g} ${HV_AY[+m-1].slice(0,3).toLocaleUpperCase("tr")}`; };
+  return `<section class="hvd" aria-label="Havadis"><a class="hvd-h" href="#havadis">HAVADİS</a><div class="hvd-l">${HV.slice(0,3).map(x=>{ const h=x.link||"#havadis", d=/^#/.test(h);
+    return `<a class="hvd-i" href="${esc(h)}"${d?"":` target="_blank" rel="noopener"`}><em>${kisa(x.t)} · ${esc(x.tur)}</em><b>${esc(x.ad)}${d?"":` <i class=ix></i>`}</b></a>`; }).join("")}</div><a class="hvd-t" href="#havadis">Tümü →</a></section>`;
+}
+function havadis(){
+  const G=new Map(); HV.forEach(x=>{ const k=x.t.slice(0,7); (G.get(k)||G.set(k,[]).get(k)).push(x); });
+  return `<div class="hvb"><span class="hvb-u">LEX HISTORIAE’DEN</span><h1 class="hvb-a">Havadis</h1><span class="hvb-c">Sitedeki yenilikler, konukluklar ve haberler</span></div>
+  ${HV.length?[...G].map(([k,L])=>{ const [y,m]=k.split("-");
+    return `<div class="sec">${HV_AY[+m-1].toLocaleUpperCase("tr")} ${y}</div><div class="hvs">${L.map(x=>{ const g=+x.t.slice(8);
+      return `<article class="hv"><div class="hv-d"><b>${g}</b><i>${HV_AY[+m-1].slice(0,3).toLocaleUpperCase("tr")}</i></div><div class="hv-m"><span class="hv-t">${esc(x.tur)}</span><h2 class="hv-a">${esc(x.ad)}</h2>${x.not?`<p>${esc(x.not)}</p>`:""}${hvBag(x,"hv-l")}</div></article>`; }).join("")}</div>`; }).join(""):`<p class="muted">Henüz haber yok.</p>`}`;
 }
 function neredeHTML(){
   const bugun=new Date(Date.now()+3*36e5).toISOString().slice(0,10);
@@ -1476,7 +1546,7 @@ function route(){
   $("#hs").style.visibility = key==="giris" ? "hidden" : "";
   const app=$("#app");
   if(!DETOK&&/^(video|kunye|kronoloji|ara)$/.test(key)){ app.innerHTML=`<p class="loading">Ayrıntılar yükleniyor…</p>`; document.title="Lex Historiae | Arşiv"; return; }
-  app.innerHTML = (key==="giris"||h==="numune")?giris():key==="videolar"?(VF.k!=="yt"&&(VF={...VF,k:"yt",y:"Hepsi",sr:"Hepsi",q:"",n:24}),videolar()):key==="belgeseller"?(VF.k!=="bel"&&(VF={...VF,k:"bel",y:"Hepsi",sr:"Hepsi",bib:false,q:"",n:24}),videolar()):key==="acaib"?(VF.k!=="pod"&&(VF={...VF,k:"pod",y:"Hepsi",sr:"Hepsi",bib:false,q:"",n:24}),videolar()):key==="video"?video(unvh(h)):key==="kunye"?kunye(h.slice(6)):key==="kaynaklar"?kaynaklar():key==="kronoloji"?kronoloji():key==="ara"?ara():key==="hakkinda"?hakkinda():key==="hilalshow"?hilalshow():key==="gazino"?gazino():key==="konular"?konular():key==="konu"?konu(h.slice(5)):key==="sahislar"?dizinListe("P"):key==="mekanlar"?dizinListe("M"):key==="ad"?dizinAd(h.slice(3)):key==="konuklar"?konuklar():key==="konukoldugum"?konukOldugum():key==="konuk"?konukSayfa(h.slice(6)):hazir(key);
+  app.innerHTML = (key==="giris"||h==="numune")?giris():key==="videolar"?(VF.k!=="yt"&&(VF={...VF,k:"yt",y:"Hepsi",sr:"Hepsi",q:"",n:24}),videolar()):key==="belgeseller"?(VF.k!=="bel"&&(VF={...VF,k:"bel",y:"Hepsi",sr:"Hepsi",bib:false,q:"",n:24}),videolar()):key==="acaib"?(VF.k!=="pod"&&(VF={...VF,k:"pod",y:"Hepsi",sr:"Hepsi",bib:false,q:"",n:24}),videolar()):key==="video"?video(unvh(h)):key==="kunye"?kunye(h.slice(6)):key==="kaynaklar"?kaynaklar():key==="kronoloji"?kronoloji():key==="ara"?ara():key==="hakkinda"?hakkinda():key==="hilalshow"?hilalshow():key==="gazino"?gazino():key==="havadis"?havadis():key==="konular"?konular():key==="konu"?konu(h.slice(5)):key==="sahislar"?dizinListe("P"):key==="mekanlar"?dizinListe("M"):key==="ad"?dizinAd(h.slice(3)):key==="konuklar"?konuklar():key==="konukoldugum"?konukOldugum():key==="konuk"?konukSayfa(h.slice(6)):hazir(key);
   document.title = (key==="giris"?"":(key==="video"?(BYID[unvh(h)]?.t||"Video"):key==="hakkinda"?"Hakkında":key==="acaib"?"Acâib ve Garâib":key==="hilalshow"?"HilalShow":key==="gazino"?"LH Gazinosu":key==="kunye"?(plain(WBY[h.slice(6)]?.raw||"Künye").slice(0,60)):key==="konu"?KAD(h.slice(5)):key==="ad"?(DZBY[h.slice(3)]?.ad||"Dizin"):key==="konuk"?(KGBY[h.slice(6)]?.ad||"Konuk"):key==="sahislar"?"Şahıslar":key==="mekanlar"?"Mekânlar":key[0].toLocaleUpperCase("tr")+key.slice(1))+" · ")+"Lex Historiae | Arşiv";
 }
 const NEEDDET=/^#(video-|kunye-|kronoloji|ara)/;
@@ -1598,7 +1668,7 @@ document.addEventListener("submit",async e=>{ const f=e.target; if(!f||f.id!=="g
 { const _r2=route; route=function(){ _r2(); try{ dzKapa(); dzYerlestir(); gzOneri(); }catch(e){ console.error(e); } }; }
 
 const H0=location.hash; const DETP=NEEDDET.test(H0)?fetch("detay.json").then(r=>r.json()):null; const DZP=/^#(sahislar|mekanlar|ad-)/.test(H0)?fetch("dizin.json").then(r=>r.json()):null;
-Promise.all([getJSON("data.json", n=>{ $("#ld").textContent=`Katalog yükleniyor… ${Math.round(n/1024)} KB`; }), fetch("donem.json").then(r=>r.json()).catch(()=>({})), fetch("hilal.json").then(r=>r.json()).catch(()=>null), fetch("kunye.json").then(r=>r.json()).catch(()=>({})), fetch("konu.json").then(r=>r.json()).catch(()=>({konular:[],v:{}})), fetch("konuk.json").then(r=>r.json()).catch(()=>[]), fetch("seri.json").then(r=>r.json()).catch(()=>({ad:{}})), fetch("secki.json").then(r=>r.json()).catch(()=>null), fetch("etkinlik.json").then(r=>r.json()).catch(()=>[])]).then(([d,P,H,KUj,KNj,KGj,SRj,SKj,ETj])=>{ SERI=SRj.ad||{}; SERION=SRj.on||[]; SK=SKj; ET=ETj||[]; HS=H; KU=KUj; KN=KNj; KG=KGj; KG.forEach(g=>{ KGBY[g.id]=g; g.v.forEach(vid=>(VKG[vid]=VKG[vid]||[]).push(g)); }); loadDizin();
+Promise.all([getJSON("data.json", n=>{ $("#ld").textContent=`Katalog yükleniyor… ${Math.round(n/1024)} KB`; }), fetch("donem.json").then(r=>r.json()).catch(()=>({})), fetch("hilal.json").then(r=>r.json()).catch(()=>null), fetch("kunye.json").then(r=>r.json()).catch(()=>({})), fetch("konu.json").then(r=>r.json()).catch(()=>({konular:[],v:{}})), fetch("konuk.json").then(r=>r.json()).catch(()=>[]), fetch("seri.json").then(r=>r.json()).catch(()=>({ad:{}})), fetch("secki.json").then(r=>r.json()).catch(()=>null), fetch("etkinlik.json").then(r=>r.json()).catch(()=>[]), fetch("havadis.json").then(r=>r.json()).catch(()=>[])]).then(([d,P,H,KUj,KNj,KGj,SRj,SKj,ETj,HVj])=>{ HV=(HVj||[]).slice().sort((a,b)=>b.t.localeCompare(a.t)); SERI=SRj.ad||{}; SERION=SRj.on||[]; SK=SKj; ET=ETj||[]; HS=H; KU=KUj; KN=KNj; KG=KGj; KG.forEach(g=>{ KGBY[g.id]=g; g.v.forEach(vid=>(VKG[vid]=VKG[vid]||[]).push(g)); }); loadDizin();
   d.forEach(v=>{ if(P[v.id]) v.p=P[v.id]; v.k=KN.v[v.id]||[]; const cm=/^🔴\s*canl[ıi]\s*\|\s*/i.exec(v.t||""); if(cm){ v.cn=1; v.t=v.t.slice(cm[0].length); } });
   V=d; V.forEach(v=>{ BYID[v.id]=v; v.in=[]; v.sr=v.sr||[]; v.s.forEach((s,j)=>s.i=j);
     v.s=v.s.filter(s=>{ const K=fold(s.raw).replace(/[^a-z0-9]/g,""), r=KU[K]; s.orig=s.raw; s.okey=K; if(!r) return true; if(r.x) return false;
@@ -1609,6 +1679,7 @@ Promise.all([getJSON("data.json", n=>{ $("#ld").textContent=`Katalog yükleniyor
     if(s.kind==="Kaynakça") w.kind="Kaynakça"; else if(s.kind==="İleri okuma"&&w.kind==="Videoda anılan") w.kind="İleri okuma"; (s.nm||[]).forEach(n=>w.nm.add(n)); w.uses.push(s); s.w=w; });
   WORKS.forEach(w=>{ const kc={}; w.uses.forEach(s=>s.v.k.forEach((k,j)=>kc[k]=(kc[k]||0)+(j?1:2))); w.ks=Object.keys(kc).sort((a,b)=>kc[b]-kc[a]||KIX(a)-KIX(b)); w.k1=w.ks[0]||""; w.key=fold(w.raw+" "+w.uses.map(s=>s.v.t).join(" ")+" "+w.ks.map(KAD).join(" ")); w.mc=w.uses.reduce((a,s)=>a+(s.mc||0),0); });
   $("#tag").innerHTML=`Videolardaki kaynakların kataloğu<span class="tg-say"> · ${V.filter(v=>!v.pd).length} video · ${V.filter(v=>v.pd).length} podcast bölümü · ${WORKS.length} eser</span>`;
+  try{ hvKayan(); }catch(e){}
   $("#upd").textContent=`Son güncelleme: ${fdate(V[0].d)} tarihli videoya kadar.`;
   route(); loadDetay(); loadKO(); loadYZ(); ozUygula(); { const y=document.getElementById("telif-yil"); if(y) y.textContent=Math.max(2026,new Date().getFullYear()); }
 }).catch(()=>{ $("#ld").textContent="Katalog yüklenemedi. Sayfayı yenileyin."; });
