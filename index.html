@@ -994,6 +994,7 @@ function giris(){
    ${PD.length?`<div><div class="sec">ACÂİB VE GARÂİB · SON BÖLÜM</div><a class="acs" href="#${vh(PD[0].id)}"><span class="acs-k" style="${thumb(PD[0].id)}"></span><span class="acs-i"><span class="acs-d">${fdate(PD[0].d).toLocaleUpperCase("tr")}</span><span class="acs-t">${esc(PD[0].t)}</span><span class="acs-g">Bölüme git →</span></span></a>
     ${PD.slice(1,3).map(x=>`<a class="row" href="#${vh(x.id)}" style="text-decoration:none"><span class="muted">${fdate(x.d)}</span><b>${esc(x.t)}</b></a>`).join("")}<p><a class="af" href="#acaib" style="text-decoration:none">Bütün bölümler →</a></p></div>`:""}
   </div>
+  ${havadisSerit()}
   <div class="sec" style="margin-top:36px">ARŞİVDEN</div>
   <div class="arsv">
    <div class="arsv-an"><span class="ak-t" style="color:#ebb82f">BİR AN</span><div class="af" style="font-size:22px;line-height:1.12">${esc(rc[1])}</div><div class="muted" style="color:inherit;opacity:.75">${esc(rv.t)} · ${mmss(rc[0])}</div><a href="${yt(rv.id,rc[0])}" class="af arsv-git"><i class=ip></i>O ana git</a></div>
@@ -1002,7 +1003,6 @@ function giris(){
    ${(()=>{ if(!HS||!HS.oneriler) return ""; const O=HS.oneriler.filter(o=>o[3]==="Öneriyor"&&o[5]&&o[5].length); if(!O.length) return ""; const o=O[Math.floor(Math.random()*O.length)], [vid,t]=o[5][0], vv=BYID[vid];
       return `<div class="hso"><span class="hso-s">ÖNERİYOR</span><span class="ak-t" style="color:var(--ink);opacity:.7">HİLALSHOW · ${esc(o[0].toLocaleUpperCase("tr"))}</span><span class="hso-a">${esc(o[1])}</span>${o[2]?`<span class="muted">${esc(o[2])}</span>`:""}${o[4]?`<span style="font-size:15px">${/^[“"]/.test(o[4])?esc(o[4]):`“${esc(o[4])}”`}</span>`:""}<span style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px">${vv?`<a class="hso-l" href="${yt(vid,t)}"><i class=ip></i>${mmss(t)} · izle</a>`:""}<a class="hso-l" href="#hilalshow">Bütün öneriler →</a></span></div>`; })()}
   </div>
-  ${havadisSerit()}
   <a class="gzk" href="#gazino" aria-label="LH Gazinosu">
    <img src="gazino-lacivert-600.webp" width="600" height="400" alt="" loading="lazy">
    <span class="gzk-ad"><span class="gzk-lex">LEX HISTORIAE</span><span class="gzk-t">Gazinosu</span></span>
