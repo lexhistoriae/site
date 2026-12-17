@@ -583,7 +583,7 @@ a.hsl:hover{border-color:var(--ink)}
  .bpan .bk-gz svg .p{fill:none;stroke:#ebb82f;stroke-width:1.5;stroke-linecap:round}
 }
 @media(min-width:761px) and (max-width:1340px){header{--ml:clamp(22px,calc(6vw - 26px),54px);--ms:clamp(122px,calc(7.4vw + 67px),168px)} .sub{padding-left:calc(var(--ml) + var(--ms) + 18px)}}
-@media(min-width:761px) and (max-width:1100px){.sub .tg-say{display:none} .sub .tag{white-space:nowrap} form.s input{width:200px}}
+@media(min-width:761px) and (max-width:1100px){.tg-d{min-width:14px;flex-basis:14px;margin:0 8px}.tg-hv>b{margin-right:6px} .sub .tg-say{display:none} .sub .tag{white-space:nowrap} form.s input{width:200px}}
 .kyr{display:grid;grid-template-columns:78px repeat(10,minmax(0,1fr)) 34px;gap:2px;align-items:center;min-height:20px}
 .kyr-y{font:400 12px/1 "Alfa Slab One",Rockwell,serif;white-space:nowrap}
 .kyr-n{font:italic 12px/1 "Old Standard TT",serif;text-align:right;color:#6b5f4c}
@@ -652,13 +652,15 @@ a.hsl:hover{border-color:var(--ink)}
 .gzon .gzok{grid-column:1/-1;text-align:center;font:400 18px/1.2 "Alfa Slab One",Rockwell,serif}
 @media(max-width:760px){.gzon form{grid-template-columns:1fr}}
 /* Havadis */
-.sub .tag.tg-kay{flex:1;min-width:0;overflow:hidden;height:1.5em;position:relative}
-.tg-ic{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .38s ease,opacity .38s ease}
+.sub .tag.tg-kay{flex:1;min-width:0;overflow:hidden;height:1.6em;position:relative;font-style:normal}
+.tg-hv{text-decoration:none;display:flex;align-items:center;height:100%;min-width:0}
+.tg-hv>b{flex:none;font:400 12px/1 "Alfa Slab One",Rockwell,serif;letter-spacing:.08em;background:var(--ink);color:var(--paper);padding:3px 6px 2px;margin-right:9px}
+.tg-ic{flex:1;min-width:0;display:flex;align-items:center;transition:transform .38s ease,opacity .38s ease}
 .tg-ic.cik{transform:translateY(-100%);opacity:0}.tg-ic.gir{transform:translateY(100%);opacity:0;transition:none}
-.tg-hv{text-decoration:none;font-style:normal}
-.tg-hv b{font:400 12px/1 "Alfa Slab One",Rockwell,serif;letter-spacing:.08em;background:var(--ink);color:var(--paper);padding:3px 6px 2px;margin-right:8px;vertical-align:2px}
-.tg-hv span{font-style:italic}
-.tg-hv:hover span{color:var(--red)}
+.tg-x{font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
+.tg-d{flex:1 1 30px;min-width:30px;border-bottom:2px dotted currentColor;opacity:.55;margin:0 10px 0 12px;transform:translateY(3px)}
+.tg-t{font:400 13px/1 "Alfa Slab One",Rockwell,serif;font-style:normal;white-space:nowrap;flex:none;padding-right:2px}
+.tg-hv:hover .tg-x,.tg-hv:hover .tg-t{color:var(--red)}
 
 .hvd{margin:30px 0 4px;border-top:4px double var(--ink);border-bottom:4px double var(--ink);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:stretch}
 .hvd-h{background:var(--ink);color:var(--paper);font:400 21px/1 "Alfa Slab One",Rockwell,serif;letter-spacing:.06em;padding:0 18px;display:flex;align-items:center;text-decoration:none;margin:6px 0}
@@ -1091,12 +1093,12 @@ function hvKayan(){
   const bugun=new Date(Date.now()+3*36e5).toISOString().slice(0,10);
   const L=HV.filter(x=>(Date.parse(bugun)-Date.parse(x.t))/864e5<=60).slice(0,3); if(!L.length) return;
   const kisa=d=>{ const [y,m,g]=d.split("-"); return `${+g} ${HV_AY[+m-1].slice(0,3)}`; };
-  const P=[...L.map(x=>`<a class="tg-hv" href="#havadis" title="${esc(x.ad)}"><b>HAVADİS</b><span>${kisa(x.t)} · ${esc(x.k||x.ad)}</span></a>`)];
-  tg.innerHTML=`<span class="tg-ic">${P[0]}</span>`; tg.classList.add("tg-kay"); if(P.length<2) return;
+  const P=L.map(x=>`<span class="tg-x" title="${esc(x.ad)}">${kisa(x.t)} · ${esc(x.k||x.ad)}</span><i class="tg-d"></i><i class="tg-t">${esc(x.tur)} →</i>`);
+  tg.innerHTML=`<a class="tg-hv" href="#havadis" aria-label="Havadis"><b>HAVADİS</b><span class="tg-ic">${P[0]}</span></a>`; tg.classList.add("tg-kay"); if(P.length<2) return;
   if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let i=0, dur=false; tg.addEventListener("mouseenter",()=>dur=true); tg.addEventListener("mouseleave",()=>dur=false);
   tg.addEventListener("focusin",()=>dur=true); tg.addEventListener("focusout",()=>dur=false);
-  setInterval(()=>{ if(dur||document.hidden) return; const ic=tg.firstElementChild; ic.classList.add("cik");
+  setInterval(()=>{ if(dur||document.hidden) return; const ic=tg.querySelector(".tg-ic"); ic.classList.add("cik");
     setTimeout(()=>{ i=(i+1)%P.length; ic.innerHTML=P[i]; ic.classList.remove("cik"); ic.classList.add("gir"); requestAnimationFrame(()=>requestAnimationFrame(()=>ic.classList.remove("gir"))); },380); }, 7000);
 }
 function havadisSerit(){
