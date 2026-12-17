@@ -651,6 +651,10 @@ a.hsl:hover{border-color:var(--ink)}
 .gzon button{grid-column:1/-1;justify-self:center;font:400 16px/1 "Alfa Slab One",Rockwell,serif;background:var(--fk);color:var(--fkt);border:2px solid #1f1c19;padding:12px 22px;cursor:pointer;box-shadow:3px 3px 0 #1f1c19}
 .gzon .gzok{grid-column:1/-1;text-align:center;font:400 18px/1.2 "Alfa Slab One",Rockwell,serif}
 @media(max-width:760px){.gzon form{grid-template-columns:1fr}}
+.ana-say{margin:-4px 0 2px;font:italic 400 19px/1.35 "Old Standard TT",serif}
+.ana-say span{white-space:nowrap}
+.ana-say b{font:400 21px/1 "Alfa Slab One",Rockwell,serif;font-style:normal;color:var(--red)}
+@media(max-width:760px){.ana-say{font-size:17px}.ana-say b{font-size:19px}}
 /* Havadis */
 .sub .tag.tg-kay{flex:1;min-width:0;overflow:hidden;height:1.6em;position:relative;font-style:normal}
 .tg-hv{text-decoration:none;display:flex;align-items:center;height:100%;min-width:0}
@@ -960,6 +964,7 @@ function giris(){
   return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px;align-items:center">
    <div style="display:flex;flex-direction:column;gap:16px">
     <h1 class="af" style="margin:0;font-size:clamp(32px,5vw,56px);line-height:1.02">Videolarda geçen her kitap, kişi, yer ve tarih — dakikasıyla.</h1>
+    <p class="ana-say"><span><b>${YV.length}</b> video</span> · <span><b>${PD.length}</b> podcast bölümü</span> · <span><b>${WORKS.length}</b> eser</span> · <span><b>${ne}</b> tarihli anma</span></p>
     <form class="s" id="bs" role="search"><input id="bq" type="search" placeholder="Eser, kişi, yer, yıl ya da konu ara" aria-label="Ara" style="width:100%;font-size:22px;padding:12px 14px"><button style="font-size:20px;padding:0 20px">ARA</button></form>
     <div class="chips"><span class="muted" style="align-self:center">Örnek:</span>${["Harran","Kara Veba","Frazer","1453","İskenderiye"].map(q=>`<button class="chip" data-q="${q}">${q}</button>`).join("")}</div>
    </div>
