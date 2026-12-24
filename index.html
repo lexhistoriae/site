@@ -1042,7 +1042,7 @@ const YBAD=new Set(["m-apollon-galerisi", "m-auschwitz", "m-avignon", "m-bastill
 const TRK=new Set("Caddesi Camii Kalesi Katedrali Hapishanesi Galerisi Saati ailesi Kardinal Aziz Papa Dr. Tiyatrosu Ulu Emiri Prens Prenses Müzesi Müzeleri Üniversitesi Kilisesi Sarayı Sultan Efendi Bey Paşa Han".split(" "));
 const UPAD=(s,id)=>/^@/.test(s)?s:YBAD.has(id)?s.split(/(\s+)/).map(w=>TRK.has(w)?w.toLocaleUpperCase("tr"):w.toUpperCase()).join(""):s.toLocaleUpperCase("tr");
 const OZ=[
- {id:"yilbasi",g:md=>md>="12-31"||md<="01-01",b:y=>"MUTLU YILLAR!",x:(y,md)=>`${md>="12-31"?y+1:y} hepimize sağlık ve huzur getirsin.`,raf:"yilbasi"},
+ {id:"yilbasi",g:md=>md>="12-25"||md<="01-02",b:y=>"MUTLU YILLAR!",x:(y,md)=>`${md>="12-25"?y+1:y} hepimize sağlık ve huzur getirsin.`,raf:"yilbasi"},
  {id:"ramazan",g:(md,d)=>d>="2027-03-08"&&d<="2027-03-11",b:()=>"RAMAZAN BAYRAMINIZ MÜBAREK OLSUN!",v:"pb120fc191a",l:"Nerede O Eski Ramazanlar?"},
  {id:"23nisan",g:md=>md==="04-23",b:()=>"23 NİSAN ULUSAL EGEMENLİK VE ÇOCUK BAYRAMI KUTLU OLSUN!",v:"pb51a48fae8",l:"Çocukluğun İcadı"},
  {id:"1mayis",g:md=>md==="05-01",b:()=>"1 MAYIS EMEK VE DAYANIŞMA GÜNÜ KUTLU OLSUN!",v:"YhHcL4zm_TY",l:"Tarihte Kölelik, İsviçreli Çocuk İşçiler"},
